@@ -23,7 +23,7 @@ function sawJobs() {
       <div class="card kpi flat" style="--k:var(--good)"><div class="kpi-top"><span class="kpi-ic">${ic('check')}</span></div><div class="kpi-l">${t('Ready for pickup')}</div><div class="kpi-v">${ready.length}</div><div class="kpi-s">${money(ready.reduce((a, j) => a + j.cft * j.rate, 0))} ${t('to bill')}</div></div>
       <div class="card kpi flat" style="--k:var(--acc)"><div class="kpi-top"><span class="kpi-ic">${ic('cash')}</span></div><div class="kpi-l">${t('Sawing income this month')}</div><div class="kpi-v">${money(income)}</div><div class="kpi-s">${t('from sawing charges on invoices')}</div></div></section>
     <div class="toolbar"><p class="muted" style="margin:0">${t("Customers bring their own logs. Measure, saw, then bill the sawing by the CFT.")}</p><span class="sp"></span><button class="btn pri" data-act="job-new">${ic('plus')}${t('New saw job')}</button></div>
-    <section class="kan">${SAW_ST.map(([st, l]) => `<div class="kcol"><h4>${t(l)}<span>${jobs.filter(j => j.status === st).length}</span></h4>${col(st).map(card).join('') || `<p class="kempty">${t('Nothing here')}</p>`}</div>`).join('')}</section>`;
+    <section class="kan">${SAW_ST.map(([st, l]) => `<div class="kcol"><h2 class="h4">${t(l)}<span>${jobs.filter(j => j.status === st).length}</span></h2>${col(st).map(card).join('') || `<p class="kempty">${t('Nothing here')}</p>`}</div>`).join('')}</section>`;
 }
 function workshop() {
   const today = isoDay(), orders = store.s.orders.slice().sort((a, b) => a.due.localeCompare(b.due)), open = orders.filter(o => o.status !== 'done');
@@ -37,14 +37,14 @@ function workshop() {
       <div class="acts">${next && o.status !== 'ready' ? `<button class="btn sm pri" data-act="wo-next" data-id="${o.id}" data-to="${next[0]}">${ic('next')}${t(next[1])}</button>` : ''}
         ${o.status === 'ready' ? `<button class="btn sm pri" data-act="wo-next" data-id="${o.id}" data-to="done">${ic('truck')}${t('Mark delivered')}</button><button class="btn sm" data-act="wo-tell" data-id="${o.id}">${ic('wa')}${t('Tell customer')}</button>` : ''}
         <button class="btn sm" data-act="wo-sheet" data-id="${o.id}">${ic('print')}${t('Job sheet')}</button><button class="btn sm" data-act="add-design" data-to="order" data-id="${o.id}">${ic('image')}${t('Design')}</button>
-        ${o.invoiceId ? `<button class="btn sm" data-open="${o.invoiceId}">${ic('file')}</button>` : ''}</div>`); };
+        ${o.invoiceId ? `<button class="btn sm" data-open="${o.invoiceId}" aria-label="${t('Invoice')}" title="${t('Invoice')}">${ic('file')}</button>` : ''}</div>`); };
   return `<section class="kpis">
       <div class="card kpi flat" style="--k:var(--acc)"><div class="kpi-top"><span class="kpi-ic">${ic('hammer')}</span></div><div class="kpi-l">${t('Orders in the workshop')}</div><div class="kpi-v">${open.length}</div><div class="kpi-s">${t('made to order')}</div></div>
       <div class="card kpi flat" style="--k:var(--warn)"><div class="kpi-top"><span class="kpi-ic">${ic('clock')}</span></div><div class="kpi-l">${t('Due in the next 2 days')}</div><div class="kpi-v">${open.filter(o => o.due >= today && o.due <= plus(today, 2)).length}</div><div class="kpi-s">${t('{n} already late', { n: open.filter(o => o.due < today && o.status !== 'ready').length })}</div></div>
       <div class="card kpi flat" style="--k:var(--good)"><div class="kpi-top"><span class="kpi-ic">${ic('check')}</span></div><div class="kpi-l">${t('Ready to deliver')}</div><div class="kpi-v">${orders.filter(o => o.status === 'ready').length}</div><div class="kpi-s">${t('tell the customer or book delivery')}</div></div>
       <div class="card kpi flat" style="--k:var(--gold2)"><div class="kpi-top"><span class="kpi-ic">${ic('image')}</span></div><div class="kpi-l">${t("With customer's design")}</div><div class="kpi-v">${open.filter(o => o.designs.length).length}</div><div class="kpi-s">${t('photos or sketches attached')}</div></div></section>
     <div class="toolbar"><p class="muted" style="margin:0">${t('Each order carries the design, instructions and ready-by date. Print a job sheet for the workshop wall.')}</p><span class="sp"></span><button class="btn pri" data-act="wo-new">${ic('plus')}${t('New workshop order')}</button></div>
-    <section class="kan five">${WS_ST.map(([st, l]) => `<div class="kcol"><h4>${t(l)}<span>${orders.filter(o => o.status === st).length}</span></h4>${orders.filter(o => o.status === st).slice(0, st === 'done' ? 4 : 99).map(card).join('') || `<p class="kempty">${t('Nothing here')}</p>`}</div>`).join('')}</section>`;
+    <section class="kan five">${WS_ST.map(([st, l]) => `<div class="kcol"><h2 class="h4">${t(l)}<span>${orders.filter(o => o.status === st).length}</span></h2>${orders.filter(o => o.status === st).slice(0, st === 'done' ? 4 : 99).map(card).join('') || `<p class="kempty">${t('Nothing here')}</p>`}</div>`).join('')}</section>`;
 }
 function jobModal() {
   S.jm = { logs: [{ g: '', l: '' }, { g: '', l: '' }, { g: '', l: '' }] };

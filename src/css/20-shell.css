@@ -15,7 +15,7 @@
 .nav a:hover{background:var(--side2);color:var(--side-ink)}
 .nav a.on{background:var(--side3);color:var(--amb);font-weight:600}
 .nav .badge{margin-left:auto;background:#3A1D14;color:#FB923C;border-radius:99px;font:600 11px/1 var(--f-ui);padding:4px 7px}
-.navgrp.tg{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:#5F656D;padding:12px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.navgrp.tg{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--side-muted);padding:12px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .navgrp.tg .ic{width:14px;height:14px} .navgrp.tg .ic:last-child{margin-left:auto;transform:rotate(90deg);transition:transform .15s} .navgrp.tg.open .ic:last-child{transform:rotate(-90deg)}
 .navgrp.tg:hover{color:var(--side-ink)}
 .navlock{display:flex;gap:10px;align-items:center;padding:8px 10px;color:var(--amb)!important;font-size:13px}

@@ -8,8 +8,8 @@
 .btn.big{padding:13px 20px;font-size:15px;border-radius:13px}
 .btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
 .btn.sm .ic{width:15px;height:15px}
-.btn.ghost,.btn.glass{background:transparent}
-.btn.wa{background:#1F9D55;border-color:#1F9D55;color:#fff}
+.btn.ghost,.btn.glass{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.wa{background:#137A3E;border-color:#137A3E;color:#fff}
 .btn.dangerb{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line2))} .btn.dangerb.sure{background:var(--bad);color:#fff;border-color:var(--bad)}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 .ibtn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink2);flex:none;padding:0}
@@ -27,7 +27,7 @@
 .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-weight:600;font-size:13px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
 .chip:hover{border-color:var(--line2)}
 .chip em{font-style:normal;color:var(--muted);font-weight:500}
-.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)} .chip.on em{color:inherit;opacity:.7}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)} .chip.on em{color:inherit}
 :root[data-theme="dark"] .chip.on{background:var(--amb-soft);border-color:transparent;color:var(--amb)}
 .seg2{display:inline-flex;background:var(--fill);border-radius:10px;padding:3px;gap:2px}
 .seg2 button{border:0;background:none;border-radius:7px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
@@ -103,7 +103,7 @@
 .delta,.chg-pill{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .delta .ic{width:13px;height:13px}
 .delta.up,.chg-pill.up{background:var(--good-soft);color:var(--good)} .delta.down,.chg-pill.down{background:var(--bad-soft);color:var(--bad)} .delta.flat,.chg-pill.flat{background:var(--fill);color:var(--muted)}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--f-ui);flex:none;background:color-mix(in srgb,var(--h,#888) 18%,var(--card));color:color-mix(in srgb,var(--h,#888) 75%,var(--ink))}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--f-ui);flex:none;background:color-mix(in srgb,var(--h,#888) 18%,var(--card));color:color-mix(in srgb,var(--h,#888) 50%,var(--ink))}
 .who{display:flex;gap:12px;align-items:center;min-width:0}
 .who>div{min-width:0}
 .who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -137,4 +137,18 @@
   .seg2 button,.tabs3 button{min-height:38px}
   .fld input,.fld select{min-height:46px;font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* for screen readers only */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* section titles keep their size whatever their level */
+.sec-h h2.h3{font-size:16px;font-weight:700;line-height:1.3} .kcol h2.h4{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;padding:2px 4px;margin:0} .kcol h2.h4 span{background:var(--card);border-radius:99px;padding:1px 9px;font:500 12px var(--f-num);color:var(--muted)}
+.bill-h h2.h3{font-size:16px;font-weight:700;margin:0} h2.dayh2{margin:4px 2px 10px}
+
+/* phones: comfortable tap sizes without changing the look */
+@media (max-width:920px){
+  .att{width:38px;height:38px}
+  .mbiz button{min-height:38px}
+  .lnk{padding:10px 6px;margin:-10px -6px}
+  .rm{width:38px;height:38px}
+  .sfopen{padding:8px 0;margin:-8px 0}
+}

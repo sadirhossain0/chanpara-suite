@@ -57,7 +57,7 @@ function renderBill() {
       <div class="ctl">${ctl}<span class="rate">× ৳<input data-rate="${i}" inputmode="decimal" value="${esc(l.rate)}" aria-label="${t('Rate')}"></span><button class="rm" data-act="rm" data-i="${i}" aria-label="${t('Remove')}">${ic('trash')}</button></div>
       ${over ? `<div class="warn">${t('Only {q} {u} in stock', { q: num(availFor(it)), u: unitT(it.unit) })}</div>` : ''}</div>`; }).join('');
   const drivers = [...new Set([...DRIVERS, ...store.s.deliveries.map(d => d.driver).filter(Boolean)])];
-  el.innerHTML = `<div class="bill-h"><div><h3>${t(c.edit ? 'Changing invoice' : 'Current bill')}</h3><small>${c.edit ? c.edit.no + ' · ' + dateT(c.edit.date) : store.nextNo(S.biz) + ' · ' + dateT(isoDay())}</small></div><div class="r"><div class="seg2" role="group" aria-label="${t('Invoice language')}"><button data-blang="bn" class="${c.lang === 'bn' ? 'on' : ''}">বাংলা</button><button data-blang="en" class="${c.lang === 'en' ? 'on' : ''}">English</button></div><button class="ibtn" data-act="close-bill" aria-label="${t('Close')}">${ic('x')}</button></div></div>
+  el.innerHTML = `<div class="bill-h"><div><h2 class="h3">${t(c.edit ? 'Changing invoice' : 'Current bill')}</h2><small>${c.edit ? c.edit.no + ' · ' + dateT(c.edit.date) : store.nextNo(S.biz) + ' · ' + dateT(isoDay())}</small></div><div class="r"><div class="seg2" role="group" aria-label="${t('Invoice language')}"><button data-blang="bn" class="${c.lang === 'bn' ? 'on' : ''}">বাংলা</button><button data-blang="en" class="${c.lang === 'en' ? 'on' : ''}">English</button></div><button class="ibtn" data-act="close-bill" aria-label="${t('Close')}">${ic('x')}</button></div></div>
     ${c.edit ? `<div class="jobtag edit">${ic('pen')}<span>${t('Changing {n}. When you save, stock moves only by the difference.', { n: c.edit.no })}</span><button class="lnk" data-act="stop-edit">${t('Stop')}</button></div>` : ''}
     ${c.quoteId ? `<div class="jobtag">${ic('file')}${t('Changing quote {n}', { n: (store.s.quotes.find(q => q.id === c.quoteId) || {}).no || '' })}</div>` : ''}
     ${c.jobId ? `<div class="jobtag">${ic('saw')}${t('Billing saw job {n}', { n: (store.s.jobs.find(j => j.id === c.jobId) || {}).no || '' })}</div>` : ''}
@@ -161,6 +161,6 @@ async function saveSale() {
   if (c.quoteId) store.updateQuote(c.quoteId, { status: 'accepted', invoiceId: made.id });
   if (c.workshop) store.addOrder({ customer: { name: made.customer.name, phone: made.customer.phone }, invoiceId: made.id, title: c.wtitle || made.lines.map(l => (l.qty > 1 ? l.qty + ' × ' : '') + l.en).join(', '), note: c.note, designs: c.designs, due: c.wdue || plus(isoDay(), 7), carpenter: c.wcarp });
   carts[S.biz] = newCart(); S.billOpen = false; render(); openInvoice(made.id);
-  toast(t('Invoice {n} saved · stock updated', { n: made.no }) + (c.workshop ? ' · ' + t('sent to workshop') : ''));
+  done(); toast(t('Invoice {n} saved · stock updated', { n: made.no }) + (c.workshop ? ' · ' + t('sent to workshop') : ''));
   if (S.askSend) setTimeout(() => sendModal(made.id, true), 250);
 }

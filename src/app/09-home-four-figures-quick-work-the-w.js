@@ -32,7 +32,7 @@ PAGES.home = function () {
       + tile('deliveries', 'truck', t('Deliveries'), bd.deliveries ? t('{n} to do today', { n: bd.deliveries }) : t('Nothing due today')) + tile('stock', 'recv', t('Stock'), t('Check or receive stock')) + tile('', 'search', t('Search'), t('Customer, invoice, item, setting…'), '', 'search')}</section>`;
   const more = ws ? '' : `<div class="moretools"><span>${t('More tools')}</span><button data-act="go-quote">${ic('file')}${t('Make a quote')}</button><button data-act="scan-memo">${ic('image')}${t('Scan paper memo')}</button><a href="#logbook">${ic('ruler')}${t('Log book')}</a><a href="#catalogue">${ic('share')}${t('Price list')}</a></div>`;
   const todo = homeTodo(ws);
-  const recent = ws ? '' : `<section class="card recent"><div class="sec-h"><h3>${t('Recent invoices')}</h3><a class="lnk" href="#invoices">${t('All invoices')} ${ic('chev')}</a></div>${invTable(store.invoices(S.biz).slice(0, 5))}</section>`;
+  const recent = ws ? '' : `<section class="card recent"><div class="sec-h"><h2 class="h3">${t('Recent invoices')}</h2><a class="lnk" href="#invoices">${t('All invoices')} ${ic('chev')}</a></div>${invTable(store.invoices(S.biz).slice(0, 5))}</section>`;
   return `<div class="homeg"><div class="hmain">${kpis}${acts}${more}${recent}</div>
-    <aside class="hrail">${ws ? '' : weekCard()}<section class="card todocard"><div class="sec-h"><h3>${t("Today's to-do")}</h3>${todo.length ? `<span class="hcount">${num(todo.length)}</span>` : ''}</div><div class="todo">${todo.join('') || `<p class="empty">${t('Nothing pending.')}</p>`}</div></section></aside></div>`;
+    <aside class="hrail">${ws ? '' : weekCard()}<section class="card todocard"><div class="sec-h"><h2 class="h3">${t("Today's to-do")}</h2>${todo.length ? `<span class="hcount">${num(todo.length)}</span>` : ''}</div><div class="todo">${todo.join('') || `<p class="empty">${t('Nothing pending.')}</p>`}</div></section></aside></div>`;
 };

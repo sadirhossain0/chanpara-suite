@@ -53,7 +53,7 @@ document.addEventListener('click', e => {
     case 'close': closeOv(a.closest('#ov2') ? '#ov2' : '#ov'); break;
     case 'print': printAs('doc'); break;
     case 'print-page': printAs('page'); break;
-    case 'pay': { const got = store.pay(id, n0($('#pay-amt').value), $('#pay-m').value, ($('#pay-trx') || {}).value?.trim()); render(); openInvoice(id); toast(got ? t('{a} recorded', { a: money(got) }) : t('Enter an amount above zero')); break; }
+    case 'pay': { const got = store.pay(id, n0($('#pay-amt').value), $('#pay-m').value, ($('#pay-trx') || {}).value?.trim()); render(); openInvoice(id); if (got) done(); toast(got ? t('{a} recorded', { a: money(got) }) : t('Enter an amount above zero')); break; }
     case 'save-note': { const inv = store.s.invoices.find(v => v.id === id); inv.note = $('#inote').value.trim(); inv.noteBn = ''; inv.designPrint = $('#idp').checked; store.save(); refreshDoc(); toast(t('Saved')); break; }
     case 'send': sendModal(id); break;
     case 'send-wa': doSend('wa'); break; case 'send-sms': doSend('sms'); break; case 'send-pdf': doSend('pdf'); break; case 'send-share': doSend('share'); break;
@@ -85,7 +85,7 @@ document.addEventListener('click', e => {
       store.addItem(o); closeOv(); render(); toast(t('{x} added', { x: en })); break;
     }
     case 'collect': collectModal(+a.dataset.k); break;
-    case 'collect-ok': { const cu = CUST[+a.dataset.k], m = ($('[data-cm].on') || {}).dataset?.cm || 'Cash', got = store.payCustomer(S.biz, cu.name, n0($('#ca').value), m, ($('#ca-trx') || {}).value?.trim()); closeOv(); render(); toast(got ? t('{a} received from {x}', { a: money(got), x: cName(cu) }) : t('Enter an amount above zero')); break; }
+    case 'collect-ok': { const cu = CUST[+a.dataset.k], m = ($('[data-cm].on') || {}).dataset?.cm || 'Cash', got = store.payCustomer(S.biz, cu.name, n0($('#ca').value), m, ($('#ca-trx') || {}).value?.trim()); closeOv(); render(); if (got) done(); toast(got ? t('{a} received from {x}', { a: money(got), x: cName(cu) }) : t('Enter an amount above zero')); break; }
     case 'cust-inv': S.iq = CUST[+a.dataset.k].name; S.istat = 'all'; location.hash = 'invoices'; break;
     case 'remind': { const cu = CUST[+a.dataset.k]; waBn(cu.phone, `প্রিয় ${cu.nameBn || toBangla(cu.name)},\n${BIZ[S.biz].bn}-এ আপনার বাকি ${toBn(money(cu.due))}। সুবিধামতো সময়ে পরিশোধ করার অনুরোধ রইল।\nধন্যবাদ। মোবাঃ ${toBn(OWNER.mobile)}`); break; }
     case 'add-expense': expenseModal(); break;

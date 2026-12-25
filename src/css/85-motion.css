@@ -1,0 +1,95 @@
+/* ---------- motion: quick, calm, never in the way ----------
+   One curve that starts fast and settles softly for everything that arrives, a quicker one for things that leave.
+   People who ask their phone for less motion still get soft fades, but nothing slides, zooms or counts. */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.4,0,1,1);--t-fast:120ms;--t-mid:220ms;--t-slow:320ms}
+
+/* a new screen: the page fades up, its blocks follow one after another */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fadein{from{opacity:0}}
+.page.enter>*{animation:rise var(--t-slow) var(--ease-out) both}
+.page.enter>*:nth-child(2){animation-delay:40ms} .page.enter>*:nth-child(3){animation-delay:80ms} .page.enter>*:nth-child(4){animation-delay:120ms}
+.page.enter>*:nth-child(5){animation-delay:160ms} .page.enter>*:nth-child(n+6){animation-delay:190ms}
+.page.enter .homeg .kpi,.page.enter .homeg .act,.page.enter .kpis>.kpi,.page.enter .sgrid>.scard,.page.enter .cgrid>.ccard,.page.enter .pgrid>.pcard{animation:rise var(--t-slow) var(--ease-out) both}
+.page.enter .kpis>:nth-child(2),.page.enter .acts>:nth-child(2),.page.enter .pgrid>:nth-child(2),.page.enter .sgrid>:nth-child(2),.page.enter .cgrid>:nth-child(2){animation-delay:60ms}
+.page.enter .kpis>:nth-child(3),.page.enter .acts>:nth-child(3),.page.enter .pgrid>:nth-child(3),.page.enter .sgrid>:nth-child(3),.page.enter .cgrid>:nth-child(3){animation-delay:100ms}
+.page.enter .kpis>:nth-child(4),.page.enter .acts>:nth-child(4),.page.enter .pgrid>:nth-child(4),.page.enter .sgrid>:nth-child(4),.page.enter .cgrid>:nth-child(4){animation-delay:140ms}
+.page.enter .acts>:nth-child(n+5),.page.enter .pgrid>:nth-child(n+5),.page.enter .sgrid>:nth-child(n+5),.page.enter .cgrid>:nth-child(n+5){animation-delay:170ms}
+.page.enter .tbl tbody tr{animation:fadein var(--t-mid) var(--ease-out) both}
+.page.enter .tbl tbody tr:nth-child(n+2){animation-delay:60ms} .page.enter .tbl tbody tr:nth-child(n+4){animation-delay:110ms} .page.enter .tbl tbody tr:nth-child(n+8){animation-delay:150ms}
+.top.enter h1,.top.enter .sub{animation:rise var(--t-mid) var(--ease-out) both}
+
+/* every tap answers: things press in a little and come back */
+.btn,.ibtn,.chip,.act,.pcard,.meth,.catb,.choice,.itab,.att,.tabbar a,.nav a,.bsw button,.mbiz button,.seg2 button,.tabs3 button,.moretools a,.moretools button,.kpi{transition:transform var(--t-fast) var(--ease-out),background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast),box-shadow var(--t-fast),filter var(--t-fast)}
+.btn:active,.ibtn:active,.chip:active,.act:active,.meth:active,.catb:active,.choice:active,.itab:active,.att:active,.moretools a:active,.moretools button:active,.bsw button:active,.mbiz button:active,.seg2 button:active,.tabs3 button:active,a.kpi:active{transform:scale(.97)}
+.pcard:active{transform:scale(.98)}
+.tabbar a:active .ic{transform:scale(.88)} .tabbar a .ic{transition:transform var(--t-fast) var(--ease-out)}
+.tabbar a.on .ic{animation:tabpop var(--t-mid) var(--ease-out)}
+@keyframes tabpop{40%{transform:scale(1.14)}}
+.tabbar a.fab:active .ic{transform:scale(.92)}
+.toggle::after{transition:transform var(--t-mid) var(--ease-out)}
+
+/* windows and the invoice drawer arrive; on closing, a copy leaves quickly while the app carries on */
+.ov:not([hidden]):not(.ghost){animation:fadein var(--t-mid) var(--ease-out)}
+.ov:not(.ghost)>.modal{animation:pop var(--t-slow) var(--ease-out)}
+.ov:not(.ghost)>.drawer{animation:slidein var(--t-slow) var(--ease-out)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes slidein{from{transform:translateX(56px);opacity:0}}
+.ov.ghost{pointer-events:none;animation:fadeout 160ms var(--ease-in) forwards}
+.ov.ghost>.modal{animation:popout 160ms var(--ease-in) forwards}
+.ov.ghost>.drawer{animation:slideout 180ms var(--ease-in) forwards}
+@keyframes fadeout{to{opacity:0}}
+@keyframes popout{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes slideout{to{transform:translateX(48px);opacity:0}}
+@media (max-width:920px){
+  .ov:not(.ghost)>.modal{animation-name:sheetup}
+  .ov.ghost>.modal{animation-name:sheetdown}
+  .bill.open{animation:sheetup var(--t-slow) var(--ease-out)}
+}
+@keyframes sheetup{from{transform:translateY(28px);opacity:0}}
+@keyframes sheetdown{to{transform:translateY(24px);opacity:0}}
+
+/* messages slide up; the tick draws itself */
+.toast.in{animation:toastin var(--t-slow) var(--ease-out)}
+.toast.ghost{pointer-events:none;animation:toastout 160ms var(--ease-in) forwards}
+@keyframes toastin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes toastout{to{opacity:0;transform:translateY(8px)}}
+.toast i .ic path,.toast i .ic polyline{stroke-dasharray:30;stroke-dashoffset:30;animation:draw 360ms 80ms var(--ease-out) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* done: a big tick for the moments that matter (sale saved, payment, check-in, sign-in) */
+.done{position:fixed;inset:0;z-index:95;display:grid;place-items:center;pointer-events:none}
+.done span{width:108px;height:108px;border-radius:32px;display:grid;place-items:center;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);box-shadow:var(--sh2);animation:donein 260ms var(--ease-out) both}
+.done svg{width:62px;height:62px}
+.done circle{fill:none;stroke:var(--good);stroke-width:2.4;stroke-dasharray:152;stroke-dashoffset:152;animation:draw 420ms var(--ease-out) forwards}
+.done path{fill:none;stroke:var(--good);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw 300ms 260ms var(--ease-out) forwards}
+.done.out span{animation:doneout 200ms var(--ease-in) forwards}
+@keyframes donein{from{opacity:0;transform:scale(.86)}}
+@keyframes doneout{to{opacity:0;transform:scale(.94)}}
+
+/* small signals */
+.bump{animation:bump 300ms var(--ease-out)}
+@keyframes bump{35%{transform:scale(1.04)}}
+.flashrow{animation:flashrow 900ms var(--ease-out)}
+@keyframes flashrow{from{background:color-mix(in srgb,var(--amb) 22%,transparent)}}
+.clkbtn{transition:transform var(--t-fast) var(--ease-out),background-color var(--t-mid),color var(--t-mid)}
+.clockcard.in{transition:background-color var(--t-slow),border-color var(--t-slow)}
+.navsub:not([hidden]){animation:fadein var(--t-mid) var(--ease-out)}
+.sfsec[open]>.f2{animation:rise var(--t-mid) var(--ease-out)}
+
+/* waiting: grey shapes that shimmer where the content will appear */
+.skel{display:grid;gap:10px;padding:16px}
+.skel i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--fill) 0%,color-mix(in srgb,var(--fill) 55%,var(--card)) 45%,var(--fill) 90%);background-size:220% 100%;animation:shimmer 1.3s linear infinite}
+.skel i:nth-child(1){width:60%;height:18px} .skel i:nth-child(2){width:92%} .skel i:nth-child(3){width:80%} .skel i:nth-child(4){width:70%}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* less motion asked for: keep soft fades, drop movement, zoom, counting and shimmer */
+@media (prefers-reduced-motion:reduce){
+  .page.enter>*,.page.enter .homeg .kpi,.page.enter .homeg .act,.page.enter .kpis>.kpi,.page.enter .sgrid>.scard,.page.enter .cgrid>.ccard,.page.enter .pgrid>.pcard,.top.enter h1,.top.enter .sub,.sfsec[open]>.f2{animation:fadein 160ms linear both!important;animation-delay:0ms!important}
+  .page.enter .tbl tbody tr{animation:none}
+  .btn:active,.ibtn:active,.chip:active,.act:active,.meth:active,.catb:active,.choice:active,.itab:active,.att:active,.moretools a:active,.moretools button:active,.bsw button:active,.mbiz button:active,.seg2 button:active,.tabs3 button:active,a.kpi:active,.pcard:active,.tabbar a:active .ic,.tabbar a.fab:active .ic{transform:none;scale:none}
+  .tabbar a.on .ic,.bump,.navsub:not([hidden]){animation:none}
+  .ov:not(.ghost)>.modal,.ov:not(.ghost)>.drawer,.bill.open,.toast.in,.done span{animation:fadein 160ms linear}
+  .ov.ghost>.modal,.ov.ghost>.drawer,.toast.ghost,.done.out span{animation:fadeout 140ms linear forwards}
+  .skel i{animation:none}
+  .pcard:hover{transform:none} .pcard:hover .padd{transform:none}
+}

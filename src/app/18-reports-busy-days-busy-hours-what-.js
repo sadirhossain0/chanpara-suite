@@ -46,20 +46,20 @@ PAGES.reports = function () {
       ${kp('var(--bad)', 'receipt', t('Expenses'), money(exp), null, t('vs {a} before', { a: money(pexp) }))}
       ${kp('var(--acc)', 'wallet', t('Profit after expenses'), money(gp - exp), null, t('gross profit minus expenses'))}
     </section>
-    <section class="card"><div class="sec-h"><div><h3>${t('Sales over time')}</h3><p>${t(days > 30 ? 'Week by week' : 'Day by day')} · ${scope === 'both' ? t('Both businesses') : bizShort(scope)}</p></div></div>
+    <section class="card"><div class="sec-h"><div><h2 class="h3">${t('Sales over time')}</h2><p>${t(days > 30 ? 'Week by week' : 'Day by day')} · ${scope === 'both' ? t('Both businesses') : bizShort(scope)}</p></div></div>
       <div class="chartbox"><div class="chart" id="rchart">${barChart(series, 'r')}</div><div class="ctip" hidden></div></div></section>
     <section class="g-main">
-      <div class="card"><div class="sec-h"><div><h3>${t('Busy and quiet hours')}</h3><p>${t('Number of sales by day and hour')}</p></div></div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Busy and quiet hours')}</h2><p>${t('Number of sales by day and hour')}</p></div></div>
         <div class="hmw chartbox"><div class="hm" id="hm"><span></span>${hours.map(h => `<span class="h">${hshort(h)}</span>`).join('')}
           ${WEEK.map(w => `<span class="d">${dayName(w, true)}</span>` + hours.map(h => { const n = heat[w + '-' + h] || 0, p = n ? [12, 28, 46, 68, 92][Math.min(4, Math.floor(n / hMax * 4.999))] : 0; return `<span class="c" style="--p:${p}%" data-tip="${esc(`<div class='d'>${dayName(w)}, ${hlabel(h)}</div><div><span>${t('Sales')}</span><b>${n}</b></div><div><span>${t('Value')}</span><b>${money(heatV[w + '-' + h] || 0)}</b></div>`)}"></span>`; }).join('')).join('')}</div><div class="ctip" hidden></div></div>
         <div class="hleg"><span>${t('Quiet')}</span>${[0, 12, 28, 46, 68, 92].map(p => `<i style="--p:${p}%"></i>`).join('')}<span>${t('Busy')}</span></div></div>
-      <div class="card"><div class="sec-h"><div><h3>${t('Busiest days')}</h3><p>${t('Average sales by weekday')}</p></div></div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Busiest days')}</h2><p>${t('Average sales by weekday')}</p></div></div>
         <div class="wdays">${WEEK.map(w => `<div class="wd ${w === busy ? 'best' : ''} ${w === quiet ? 'low' : ''}"><span>${dayName(w)}</span><span class="bar"><i style="width:${wdAvg[w] / wdMax * 100}%"></i></span><b>${short(wdAvg[w])}</b></div>`).join('')}</div></div>
     </section>
-    <section class="card"><div class="sec-h"><div><h3>${t("What's selling")}</h3><p>${t('Compared with the previous {n} days', { n: days })}</p></div>${falling && falling.ch < -.1 ? `<span class="muted">${t('Slowing down: {x}', { x: `<b>${esc(iName(falling.it))}</b> ${chgPill(falling.ch)}` })}</span>` : ''}</div>
+    <section class="card"><div class="sec-h"><div><h2 class="h3">${t("What's selling")}</h2><p>${t('Compared with the previous {n} days', { n: days })}</p></div>${falling && falling.ch < -.1 ? `<span class="muted">${t('Slowing down: {x}', { x: `<b>${esc(iName(falling.it))}</b> ${chgPill(falling.ch)}` })}</span>` : ''}</div>
       <div class="tblw"><table class="tbl"><thead><tr><th>${t('Item')}</th><th class="r">${t('Sold')}</th><th class="r">${t('Sales')}</th><th class="r hide-s">${t('Profit')}</th><th class="hide-s">${t('Share')}</th><th class="r">${t('Change')}</th></tr></thead><tbody>
       ${rows.slice(0, 10).map(r => `<tr><td><div class="who">${thumb(r.it, 'th sm')}<div><b>${esc(iName(r.it))}</b><small>${esc(iSub(r.it))}</small></div></div></td><td class="r">${num(r.qty)} ${unitT(r.it.unit)}</td><td class="r amt">${money(r.rev)}</td><td class="r hide-s">${money(r.rev - r.cost)}<small>${r.rev ? Math.round((r.rev - r.cost) / r.rev * 100) : 0}%</small></td><td class="hide-s"><span class="share"><i style="width:${r.rev / totRev * 100}%"></i></span></td><td class="r">${r.prev ? chgPill(r.ch) : `<span class="chg-pill up">${t('New')}</span>`}</td></tr>`).join('') || `<tr><td colspan="6" class="empty">${t('No sales in this period.')}</td></tr>`}</tbody></table></div></section>
-    <section class="card"><div class="sec-h"><div><h3>${t('How customers paid')}</h3><p>${t('Last {n} days', { n: days })}</p></div></div>
+    <section class="card"><div class="sec-h"><div><h2 class="h3">${t('How customers paid')}</h2><p>${t('Last {n} days', { n: days })}</p></div></div>
       <div class="mix">${METHODS.map(m => `<div class="mrow"><span class="mi" style="--m:${METH[m].c}">${ic(METH[m].ic)}</span><b>${methT(m)}</b><span class="v">${money(pm[m] || 0)}</span><span class="bar"><i style="width:${(pm[m] || 0) / pmMax * 100}%"></i></span></div>`).join('')}</div></section>`;
 };
 function bindReports() {

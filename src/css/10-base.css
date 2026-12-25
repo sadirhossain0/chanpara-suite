@@ -22,11 +22,3 @@ td,.num{font-variant-numeric:tabular-nums lining-nums}
 .flash{outline:2px solid var(--amb);outline-offset:3px;transition:outline-color 1.2s}
 .print-h{display:none}
 ::selection{background:var(--amb);color:var(--amb-ink)}
-@media (prefers-reduced-motion:no-preference){
-  .ov{animation:fade .18s ease}
-  .modal{animation:pop .24s cubic-bezier(.2,.9,.3,1.1)}
-  .drawer{animation:slide .26s cubic-bezier(.2,.8,.2,1)}
-  @keyframes fade{from{opacity:0}}
-  @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}}
-  @keyframes slide{from{transform:translateX(40px);opacity:0}}
-}

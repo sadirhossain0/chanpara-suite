@@ -51,7 +51,7 @@ async function lgDone(r) {
   S.unlocked = false; S.view = 'home'; LG.sent = null; LG.mode = 'pass';
   logIt('login', t('{x} signed in on this device', { x: SYNC.who() }));
   try { localStorage.removeItem(LOCAL_KEY); } catch (e) {}
-  render(); if (r === 'empty') firstConnectModal(); else toast(t('Welcome, {x}', { x: firstName() }));
+  render(); done(); if (r === 'empty') firstConnectModal(); else toast(t('Welcome, {x}', { x: firstName() }));
   if (isStaff()) meLoad();
 }
 const lgErr = e => /Invalid login|invalid_grant/.test(e.message) ? t('Wrong email or password.') : /not allowed|Signups|user not found|422/i.test(e.message) ? t('No account with that number or email. Ask the owner to add you.') : /expired|invalid/i.test(e.message) ? t('That code is wrong or has expired. Send a new one.') : t('Could not sign in: {m}', { m: e.message });

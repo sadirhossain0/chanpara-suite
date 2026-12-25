@@ -12,10 +12,10 @@
    One family for English and Bangla (Hind Siliguri). Figures that matter use a monospace for easy reading (JetBrains Mono). */
 :root{
   --bg:#F5F4F1;--bg2:#ECEAE5;--card:#FFFFFF;--card2:#F7F6F3;--fill:#EFEDE8;
-  --ink:#17191C;--ink2:#3B3F45;--muted:#737880;--line:#E7E4DE;--line2:#D8D4CC;
-  --side:#15181B;--side2:#1E2226;--side3:#2A2410;--side-ink:#ECEAE6;--side-muted:#8A9099;--side-line:#262A2F;
-  --amb:#F5A524;--amb-ink:#1A1408;--amb-text:#A86600;--amb-soft:#FCEFD6;
-  --good:#15803D;--good-soft:#DCF3E4;--warn:#B45309;--warn-soft:#FDF0D8;--bad:#C2410C;--bad-soft:#FDE6DA;
+  --ink:#17191C;--ink2:#3B3F45;--muted:#62676F;--line:#E7E4DE;--line2:#D8D4CC;
+  --side:#15181B;--side2:#1E2226;--side3:#2A2410;--side-ink:#ECEAE6;--side-muted:#9097A0;--side-line:#262A2F;
+  --amb:#F5A524;--amb-ink:#1A1408;--amb-text:#8F5600;--amb-soft:#FCEFD6;
+  --good:#116530;--good-soft:#DCF3E4;--warn:#9A4A07;--warn-soft:#FDF0D8;--bad:#A8380A;--bad-soft:#FDE6DA;
   --tim:#3B82F6;--fur:#D97706;
   --sh1:0 1px 2px rgb(20 20 20 / .04);--sh2:0 8px 28px rgb(20 20 20 / .10);--sh3:0 30px 80px rgb(0 0 0 / .35);
   --r:14px;--r-lg:18px;--r-xl:22px;
@@ -27,7 +27,7 @@
 :root[data-theme="dark"]{
   --bg:#0F1113;--bg2:#131619;--card:#171A1D;--card2:#1D2125;--fill:#1D2125;
   --ink:#E8E6E1;--ink2:#C3C7CD;--muted:#8A9099;--line:#24282D;--line2:#30353B;
-  --side:#131619;--side2:#1D2125;--side3:#2A2410;--side-ink:#E8E6E1;--side-muted:#7D838B;--side-line:#24282D;
+  --side:#131619;--side2:#1D2125;--side3:#2A2410;--side-ink:#E8E6E1;--side-muted:#9097A0;--side-line:#24282D;
   --amb:#F5A524;--amb-ink:#141414;--amb-text:#F5A524;--amb-soft:#2A2410;
   --good:#4ADE80;--good-soft:#12301F;--warn:#FBBF24;--warn-soft:#33270F;--bad:#FB923C;--bad-soft:#3A1D14;
   --tim:#60A5FA;--fur:#F5A524;
@@ -62,14 +62,6 @@ td,.num{font-variant-numeric:tabular-nums lining-nums}
 .flash{outline:2px solid var(--amb);outline-offset:3px;transition:outline-color 1.2s}
 .print-h{display:none}
 ::selection{background:var(--amb);color:var(--amb-ink)}
-@media (prefers-reduced-motion:no-preference){
-  .ov{animation:fade .18s ease}
-  .modal{animation:pop .24s cubic-bezier(.2,.9,.3,1.1)}
-  .drawer{animation:slide .26s cubic-bezier(.2,.8,.2,1)}
-  @keyframes fade{from{opacity:0}}
-  @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}}
-  @keyframes slide{from{transform:translateX(40px);opacity:0}}
-}
 
 /* ---------- frame: charcoal side menu, quiet top bar, page ---------- */
 .app{display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100%}
@@ -88,7 +80,7 @@ td,.num{font-variant-numeric:tabular-nums lining-nums}
 .nav a:hover{background:var(--side2);color:var(--side-ink)}
 .nav a.on{background:var(--side3);color:var(--amb);font-weight:600}
 .nav .badge{margin-left:auto;background:#3A1D14;color:#FB923C;border-radius:99px;font:600 11px/1 var(--f-ui);padding:4px 7px}
-.navgrp.tg{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:#5F656D;padding:12px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.navgrp.tg{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;color:var(--side-muted);padding:12px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .navgrp.tg .ic{width:14px;height:14px} .navgrp.tg .ic:last-child{margin-left:auto;transform:rotate(90deg);transition:transform .15s} .navgrp.tg.open .ic:last-child{transform:rotate(-90deg)}
 .navgrp.tg:hover{color:var(--side-ink)}
 .navlock{display:flex;gap:10px;align-items:center;padding:8px 10px;color:var(--amb)!important;font-size:13px}
@@ -184,8 +176,8 @@ td,.num{font-variant-numeric:tabular-nums lining-nums}
 .btn.big{padding:13px 20px;font-size:15px;border-radius:13px}
 .btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
 .btn.sm .ic{width:15px;height:15px}
-.btn.ghost,.btn.glass{background:transparent}
-.btn.wa{background:#1F9D55;border-color:#1F9D55;color:#fff}
+.btn.ghost,.btn.glass{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.wa{background:#137A3E;border-color:#137A3E;color:#fff}
 .btn.dangerb{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line2))} .btn.dangerb.sure{background:var(--bad);color:#fff;border-color:var(--bad)}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 .ibtn{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink2);flex:none;padding:0}
@@ -203,7 +195,7 @@ td,.num{font-variant-numeric:tabular-nums lining-nums}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-weight:600;font-size:13px;color:var(--ink2);display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
 .chip:hover{border-color:var(--line2)}
 .chip em{font-style:normal;color:var(--muted);font-weight:500}
-.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)} .chip.on em{color:inherit;opacity:.7}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)} .chip.on em{color:inherit}
 :root[data-theme="dark"] .chip.on{background:var(--amb-soft);border-color:transparent;color:var(--amb)}
 .seg2{display:inline-flex;background:var(--fill);border-radius:10px;padding:3px;gap:2px}
 .seg2 button{border:0;background:none;border-radius:7px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--muted)}
@@ -279,7 +271,7 @@ td,.num{font-variant-numeric:tabular-nums lining-nums}
 .delta,.chg-pill{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .delta .ic{width:13px;height:13px}
 .delta.up,.chg-pill.up{background:var(--good-soft);color:var(--good)} .delta.down,.chg-pill.down{background:var(--bad-soft);color:var(--bad)} .delta.flat,.chg-pill.flat{background:var(--fill);color:var(--muted)}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--f-ui);flex:none;background:color-mix(in srgb,var(--h,#888) 18%,var(--card));color:color-mix(in srgb,var(--h,#888) 75%,var(--ink))}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--f-ui);flex:none;background:color-mix(in srgb,var(--h,#888) 18%,var(--card));color:color-mix(in srgb,var(--h,#888) 50%,var(--ink))}
 .who{display:flex;gap:12px;align-items:center;min-width:0}
 .who>div{min-width:0}
 .who b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -313,7 +305,21 @@ td,.num{font-variant-numeric:tabular-nums lining-nums}
   .seg2 button,.tabs3 button{min-height:38px}
   .fld input,.fld select{min-height:46px;font-size:16px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* for screen readers only */
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* section titles keep their size whatever their level */
+.sec-h h2.h3{font-size:16px;font-weight:700;line-height:1.3} .kcol h2.h4{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:600;padding:2px 4px;margin:0} .kcol h2.h4 span{background:var(--card);border-radius:99px;padding:1px 9px;font:500 12px var(--f-num);color:var(--muted)}
+.bill-h h2.h3{font-size:16px;font-weight:700;margin:0} h2.dayh2{margin:4px 2px 10px}
+
+/* phones: comfortable tap sizes without changing the look */
+@media (max-width:920px){
+  .att{width:38px;height:38px}
+  .mbiz button{min-height:38px}
+  .lnk{padding:10px 6px;margin:-10px -6px}
+  .rm{width:38px;height:38px}
+  .sfopen{padding:8px 0;margin:-8px 0}
+}
 
 /* ---------- figures ---------- */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -668,7 +674,7 @@ dl.calc dd{margin:0;text-align:right;font-weight:600;font-family:var(--f-num);fo
 .slowtag{font-size:12.5px;font-weight:600;color:var(--warn);margin:2px 0}
 .ring{grid-row:1/4;grid-column:2;align-self:start;border-radius:99px;background:var(--good-soft);color:var(--good);padding:4px 11px;white-space:nowrap}
 .ring svg{display:none}
-.ring span{display:block;font:600 13px var(--f-num)} .ring span small{font:500 11px var(--f-ui);color:inherit;opacity:.8}
+.ring span{display:block;font:600 13px var(--f-num)} .ring span small{font:500 11px var(--f-ui);color:inherit}
 .ring.low{background:var(--warn-soft);color:var(--warn)} .ring.out{background:var(--bad-soft);color:var(--bad)}
 .sft{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 16px;margin-top:auto;flex-wrap:wrap}
 .sft .p{font:600 16px var(--f-num)} .sft .p em{font:500 12px var(--f-ui);font-style:normal;color:var(--muted)}
@@ -857,6 +863,7 @@ dl.calc dd{margin:0;text-align:right;font-weight:600;font-family:var(--f-num);fo
   .upl{grid-template-columns:84px minmax(0,1fr)} .upl .pic{width:84px}
 }
 @media (max-width:520px){.sfph{height:88px}.sfph.round{flex-basis:88px}}
+@media (max-width:920px){.stafft .att{width:38px;height:38px}}
 
 /* ---------- windows, the invoice drawer, the search window, messages ---------- */
 .ov{position:fixed;inset:0;z-index:70;background:rgb(6 7 8 / .6);backdrop-filter:blur(3px);display:grid;place-items:start center;padding:20px 16px;overflow:auto}
@@ -954,6 +961,102 @@ dl.calc dd{margin:0;text-align:right;font-weight:600;font-family:var(--f-num);fo
 .updst.ok>.ic{background:var(--good-soft);color:var(--good)} .updst.new>.ic{background:var(--amb-soft);color:var(--amb-text)} .updst.bad>.ic{background:var(--bad-soft);color:var(--bad)}
 .updnotes h4{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px} .updnotes p{font-size:14px;line-height:1.6}
 [data-act=settings].hasupd{position:relative} [data-act=settings].hasupd::after{content:"";position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--amb)}
+
+/* ---------- motion: quick, calm, never in the way ----------
+   One curve that starts fast and settles softly for everything that arrives, a quicker one for things that leave.
+   People who ask their phone for less motion still get soft fades, but nothing slides, zooms or counts. */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.4,0,1,1);--t-fast:120ms;--t-mid:220ms;--t-slow:320ms}
+
+/* a new screen: the page fades up, its blocks follow one after another */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fadein{from{opacity:0}}
+.page.enter>*{animation:rise var(--t-slow) var(--ease-out) both}
+.page.enter>*:nth-child(2){animation-delay:40ms} .page.enter>*:nth-child(3){animation-delay:80ms} .page.enter>*:nth-child(4){animation-delay:120ms}
+.page.enter>*:nth-child(5){animation-delay:160ms} .page.enter>*:nth-child(n+6){animation-delay:190ms}
+.page.enter .homeg .kpi,.page.enter .homeg .act,.page.enter .kpis>.kpi,.page.enter .sgrid>.scard,.page.enter .cgrid>.ccard,.page.enter .pgrid>.pcard{animation:rise var(--t-slow) var(--ease-out) both}
+.page.enter .kpis>:nth-child(2),.page.enter .acts>:nth-child(2),.page.enter .pgrid>:nth-child(2),.page.enter .sgrid>:nth-child(2),.page.enter .cgrid>:nth-child(2){animation-delay:60ms}
+.page.enter .kpis>:nth-child(3),.page.enter .acts>:nth-child(3),.page.enter .pgrid>:nth-child(3),.page.enter .sgrid>:nth-child(3),.page.enter .cgrid>:nth-child(3){animation-delay:100ms}
+.page.enter .kpis>:nth-child(4),.page.enter .acts>:nth-child(4),.page.enter .pgrid>:nth-child(4),.page.enter .sgrid>:nth-child(4),.page.enter .cgrid>:nth-child(4){animation-delay:140ms}
+.page.enter .acts>:nth-child(n+5),.page.enter .pgrid>:nth-child(n+5),.page.enter .sgrid>:nth-child(n+5),.page.enter .cgrid>:nth-child(n+5){animation-delay:170ms}
+.page.enter .tbl tbody tr{animation:fadein var(--t-mid) var(--ease-out) both}
+.page.enter .tbl tbody tr:nth-child(n+2){animation-delay:60ms} .page.enter .tbl tbody tr:nth-child(n+4){animation-delay:110ms} .page.enter .tbl tbody tr:nth-child(n+8){animation-delay:150ms}
+.top.enter h1,.top.enter .sub{animation:rise var(--t-mid) var(--ease-out) both}
+
+/* every tap answers: things press in a little and come back */
+.btn,.ibtn,.chip,.act,.pcard,.meth,.catb,.choice,.itab,.att,.tabbar a,.nav a,.bsw button,.mbiz button,.seg2 button,.tabs3 button,.moretools a,.moretools button,.kpi{transition:transform var(--t-fast) var(--ease-out),background-color var(--t-fast),border-color var(--t-fast),color var(--t-fast),box-shadow var(--t-fast),filter var(--t-fast)}
+.btn:active,.ibtn:active,.chip:active,.act:active,.meth:active,.catb:active,.choice:active,.itab:active,.att:active,.moretools a:active,.moretools button:active,.bsw button:active,.mbiz button:active,.seg2 button:active,.tabs3 button:active,a.kpi:active{transform:scale(.97)}
+.pcard:active{transform:scale(.98)}
+.tabbar a:active .ic{transform:scale(.88)} .tabbar a .ic{transition:transform var(--t-fast) var(--ease-out)}
+.tabbar a.on .ic{animation:tabpop var(--t-mid) var(--ease-out)}
+@keyframes tabpop{40%{transform:scale(1.14)}}
+.tabbar a.fab:active .ic{transform:scale(.92)}
+.toggle::after{transition:transform var(--t-mid) var(--ease-out)}
+
+/* windows and the invoice drawer arrive; on closing, a copy leaves quickly while the app carries on */
+.ov:not([hidden]):not(.ghost){animation:fadein var(--t-mid) var(--ease-out)}
+.ov:not(.ghost)>.modal{animation:pop var(--t-slow) var(--ease-out)}
+.ov:not(.ghost)>.drawer{animation:slidein var(--t-slow) var(--ease-out)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes slidein{from{transform:translateX(56px);opacity:0}}
+.ov.ghost{pointer-events:none;animation:fadeout 160ms var(--ease-in) forwards}
+.ov.ghost>.modal{animation:popout 160ms var(--ease-in) forwards}
+.ov.ghost>.drawer{animation:slideout 180ms var(--ease-in) forwards}
+@keyframes fadeout{to{opacity:0}}
+@keyframes popout{to{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes slideout{to{transform:translateX(48px);opacity:0}}
+@media (max-width:920px){
+  .ov:not(.ghost)>.modal{animation-name:sheetup}
+  .ov.ghost>.modal{animation-name:sheetdown}
+  .bill.open{animation:sheetup var(--t-slow) var(--ease-out)}
+}
+@keyframes sheetup{from{transform:translateY(28px);opacity:0}}
+@keyframes sheetdown{to{transform:translateY(24px);opacity:0}}
+
+/* messages slide up; the tick draws itself */
+.toast.in{animation:toastin var(--t-slow) var(--ease-out)}
+.toast.ghost{pointer-events:none;animation:toastout 160ms var(--ease-in) forwards}
+@keyframes toastin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes toastout{to{opacity:0;transform:translateY(8px)}}
+.toast i .ic path,.toast i .ic polyline{stroke-dasharray:30;stroke-dashoffset:30;animation:draw 360ms 80ms var(--ease-out) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* done: a big tick for the moments that matter (sale saved, payment, check-in, sign-in) */
+.done{position:fixed;inset:0;z-index:95;display:grid;place-items:center;pointer-events:none}
+.done span{width:108px;height:108px;border-radius:32px;display:grid;place-items:center;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);box-shadow:var(--sh2);animation:donein 260ms var(--ease-out) both}
+.done svg{width:62px;height:62px}
+.done circle{fill:none;stroke:var(--good);stroke-width:2.4;stroke-dasharray:152;stroke-dashoffset:152;animation:draw 420ms var(--ease-out) forwards}
+.done path{fill:none;stroke:var(--good);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw 300ms 260ms var(--ease-out) forwards}
+.done.out span{animation:doneout 200ms var(--ease-in) forwards}
+@keyframes donein{from{opacity:0;transform:scale(.86)}}
+@keyframes doneout{to{opacity:0;transform:scale(.94)}}
+
+/* small signals */
+.bump{animation:bump 300ms var(--ease-out)}
+@keyframes bump{35%{transform:scale(1.04)}}
+.flashrow{animation:flashrow 900ms var(--ease-out)}
+@keyframes flashrow{from{background:color-mix(in srgb,var(--amb) 22%,transparent)}}
+.clkbtn{transition:transform var(--t-fast) var(--ease-out),background-color var(--t-mid),color var(--t-mid)}
+.clockcard.in{transition:background-color var(--t-slow),border-color var(--t-slow)}
+.navsub:not([hidden]){animation:fadein var(--t-mid) var(--ease-out)}
+.sfsec[open]>.f2{animation:rise var(--t-mid) var(--ease-out)}
+
+/* waiting: grey shapes that shimmer where the content will appear */
+.skel{display:grid;gap:10px;padding:16px}
+.skel i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--fill) 0%,color-mix(in srgb,var(--fill) 55%,var(--card)) 45%,var(--fill) 90%);background-size:220% 100%;animation:shimmer 1.3s linear infinite}
+.skel i:nth-child(1){width:60%;height:18px} .skel i:nth-child(2){width:92%} .skel i:nth-child(3){width:80%} .skel i:nth-child(4){width:70%}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* less motion asked for: keep soft fades, drop movement, zoom, counting and shimmer */
+@media (prefers-reduced-motion:reduce){
+  .page.enter>*,.page.enter .homeg .kpi,.page.enter .homeg .act,.page.enter .kpis>.kpi,.page.enter .sgrid>.scard,.page.enter .cgrid>.ccard,.page.enter .pgrid>.pcard,.top.enter h1,.top.enter .sub,.sfsec[open]>.f2{animation:fadein 160ms linear both!important;animation-delay:0ms!important}
+  .page.enter .tbl tbody tr{animation:none}
+  .btn:active,.ibtn:active,.chip:active,.act:active,.meth:active,.catb:active,.choice:active,.itab:active,.att:active,.moretools a:active,.moretools button:active,.bsw button:active,.mbiz button:active,.seg2 button:active,.tabs3 button:active,a.kpi:active,.pcard:active,.tabbar a:active .ic,.tabbar a.fab:active .ic{transform:none;scale:none}
+  .tabbar a.on .ic,.bump,.navsub:not([hidden]){animation:none}
+  .ov:not(.ghost)>.modal,.ov:not(.ghost)>.drawer,.bill.open,.toast.in,.done span{animation:fadein 160ms linear}
+  .ov.ghost>.modal,.ov.ghost>.drawer,.toast.ghost,.done.out span{animation:fadeout 140ms linear forwards}
+  .skel i{animation:none}
+  .pcard:hover{transform:none} .pcard:hover .padd{transform:none}
+}
 
 /* ---------- printed paper: the invoice, job sheet, statement and price list. Kept exactly as they print today. ---------- */
 .pic{position:relative;justify-self:end;width:200px;aspect-ratio:1;border-radius:50%;overflow:hidden;background-size:cover;background-position:center;display:grid;place-items:center;color:#FFF1DE}
@@ -1114,7 +1217,7 @@ dl.calc dd{margin:0;text-align:right;font-weight:600;font-family:var(--f-num);fo
 </head>
 <body>
 <div class="app">
-  <aside class="side">
+  <aside class="side" aria-label="Side menu">
     <div class="brand"><span class="mark" id="mark"></span><b>Chanpara</b></div>
     <div class="bsw" id="bsw" role="group" aria-label="Business"></div>
     <nav class="nav" id="nav" aria-label="Main"></nav>
@@ -1135,7 +1238,7 @@ dl.calc dd{margin:0;text-align:right;font-weight:600;font-family:var(--f-num);fo
     </header>
     <main class="page" id="page"></main>
   </div>
-  <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+  <nav class="tabbar" id="tabbar" aria-label="Bottom menu"></nav>
 </div>
 <div class="billbar" id="billbarw"><button id="billbar" data-act="open-bill"></button></div>
 <div class="ov" id="ov" hidden></div>
@@ -3431,9 +3534,9 @@ PAGES.home = function () {
       + tile('deliveries', 'truck', t('Deliveries'), bd.deliveries ? t('{n} to do today', { n: bd.deliveries }) : t('Nothing due today')) + tile('stock', 'recv', t('Stock'), t('Check or receive stock')) + tile('', 'search', t('Search'), t('Customer, invoice, item, setting…'), '', 'search')}</section>`;
   const more = ws ? '' : `<div class="moretools"><span>${t('More tools')}</span><button data-act="go-quote">${ic('file')}${t('Make a quote')}</button><button data-act="scan-memo">${ic('image')}${t('Scan paper memo')}</button><a href="#logbook">${ic('ruler')}${t('Log book')}</a><a href="#catalogue">${ic('share')}${t('Price list')}</a></div>`;
   const todo = homeTodo(ws);
-  const recent = ws ? '' : `<section class="card recent"><div class="sec-h"><h3>${t('Recent invoices')}</h3><a class="lnk" href="#invoices">${t('All invoices')} ${ic('chev')}</a></div>${invTable(store.invoices(S.biz).slice(0, 5))}</section>`;
+  const recent = ws ? '' : `<section class="card recent"><div class="sec-h"><h2 class="h3">${t('Recent invoices')}</h2><a class="lnk" href="#invoices">${t('All invoices')} ${ic('chev')}</a></div>${invTable(store.invoices(S.biz).slice(0, 5))}</section>`;
   return `<div class="homeg"><div class="hmain">${kpis}${acts}${more}${recent}</div>
-    <aside class="hrail">${ws ? '' : weekCard()}<section class="card todocard"><div class="sec-h"><h3>${t("Today's to-do")}</h3>${todo.length ? `<span class="hcount">${num(todo.length)}</span>` : ''}</div><div class="todo">${todo.join('') || `<p class="empty">${t('Nothing pending.')}</p>`}</div></section></aside></div>`;
+    <aside class="hrail">${ws ? '' : weekCard()}<section class="card todocard"><div class="sec-h"><h2 class="h3">${t("Today's to-do")}</h2>${todo.length ? `<span class="hcount">${num(todo.length)}</span>` : ''}</div><div class="todo">${todo.join('') || `<p class="empty">${t('Nothing pending.')}</p>`}</div></section></aside></div>`;
 };
 
 /* ================= owner overview (the full dashboard) ================= */
@@ -3478,25 +3581,25 @@ PAGES.overview = function () {
     ${kpi('var(--good)', 'box', t('Stock value'), money(value), t('{n} items at selling price', { n: stocked.length }), s.low.length ? `<span class="delta down">${ic('alert')}${t('{n} low', { n: s.low.length })}</span>` : '', `<div class="meterk"><div class="bar"><i style="width:${stocked.length ? healthy / stocked.length * 100 : 0}%"></i><i style="flex:1"></i></div><small><span>${t('{a} of {b} well stocked', { a: healthy, b: stocked.length })}</span></small></div>`)}
   </section>
   <section class="g-main">
-    <div class="card"><div class="sec-h"><div><h3>${t('Sales, last 14 days')}</h3><p>${t('Both businesses, day by day')}</p></div><div class="legend"><span><i style="background:var(--tim)"></i>${t('Timber')} <b>${money(store.stats('timber').series.reduce((a, d) => a + d.total, 0))}</b></span><span><i style="background:var(--fur)"></i>${t('Furniture')} <b>${money(store.stats('furniture').series.reduce((a, d) => a + d.total, 0))}</b></span></div></div>
+    <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Sales, last 14 days')}</h2><p>${t('Both businesses, day by day')}</p></div><div class="legend"><span><i style="background:var(--tim)"></i>${t('Timber')} <b>${money(store.stats('timber').series.reduce((a, d) => a + d.total, 0))}</b></span><span><i style="background:var(--fur)"></i>${t('Furniture')} <b>${money(store.stats('furniture').series.reduce((a, d) => a + d.total, 0))}</b></span></div></div>
       <div class="chartbox"><div class="chart" id="chart">${areaChart()}</div><div class="ctip" id="ctip" hidden></div></div></div>
-    <div class="card"><div class="sec-h"><div><h3>${t('How customers paid')}</h3><p>${t('This month')}, ${bizShort(S.biz)}</p></div></div>
+    <div class="card"><div class="sec-h"><div><h2 class="h3">${t('How customers paid')}</h2><p>${t('This month')}, ${bizShort(S.biz)}</p></div></div>
       <div class="mix">${METHODS.map(m => `<div class="mrow"><span class="mi" style="--m:${METH[m].c}">${ic(METH[m].ic)}</span><b>${methT(m)}</b><span class="v">${money(pm[m] || 0)}</span><span class="bar"><i style="width:${(pm[m] || 0) / pmMax * 100}%"></i></span></div>`).join('')}
         <div class="tot"><span>${t('Received this month')}</span><b>${money(pmTot)}</b></div></div></div>
   </section>
   <section class="g-3">
-    <div class="card"><div class="sec-h"><div><h3>${t('Best sellers')}</h3><p>${t('This month by sales value')}</p></div><a class="lnk" href="#reports">${t('Reports')} ${ic('chev')}</a></div><div class="list">${tops.length ? tops.map(([id, x]) => { const it = store.item(id); return `<div class="li">${thumb(it)}<b>${esc(iName(it))}</b><span class="v">${money(x.rev)}</span><small>${t('{q} {u} sold', { q: num(x.qty), u: unitT(it.unit) })}</small><span class="bar"><i style="width:${x.rev / topMax * 100}%"></i></span></div>`; }).join('') : `<p class="empty">${t('No sales yet this month.')}</p>`}</div></div>
-    <div class="card"><div class="sec-h"><div><h3>${t('Running low')}</h3><p>${t('At or below reorder level')}</p></div><a class="lnk" href="#stock">${t('Stock')} ${ic('chev')}</a></div><div class="list">${low.length ? low.map(it => `<div class="li">${thumb(it)}<b>${esc(iName(it))}</b><span class="v"><button class="btn sm" data-act="receive" data-id="${it.id}">${ic('recv')}${t('Receive')}</button></span><small>${it.stock <= 0 ? t('Out of stock') : t('{q} {u} left', { q: num(it.stock), u: unitT(it.unit) })}</small><span class="bar"><i class="${it.stock <= 0 ? 'out' : 'low'}" style="width:${Math.max(3, Math.min(100, it.stock / (it.reorder || 1) * 100))}%"></i></span></div>`).join('') : `<p class="empty">${t('Everything is well stocked.')}</p>`}</div></div>
-    <div class="card"><div class="sec-h"><div><h3>${t('Waiting for payment')}</h3><p>${t('Customers with money due')}</p></div><a class="lnk" href="#customers">${t('All')} ${ic('chev')}</a></div><div class="list">${dues.length ? dues.map(c => `<div class="li"><span style="grid-row:span 2;display:grid;place-items:center">${avatar(c.name)}</span><b>${esc(cName(c))}</b><span class="v" style="color:var(--bad)">${money(c.due)}</span><small>${esc(c.phone)}</small></div>`).join('') : `<p class="empty">${t('Nobody owes money.')}</p>`}</div></div>
+    <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Best sellers')}</h2><p>${t('This month by sales value')}</p></div><a class="lnk" href="#reports">${t('Reports')} ${ic('chev')}</a></div><div class="list">${tops.length ? tops.map(([id, x]) => { const it = store.item(id); return `<div class="li">${thumb(it)}<b>${esc(iName(it))}</b><span class="v">${money(x.rev)}</span><small>${t('{q} {u} sold', { q: num(x.qty), u: unitT(it.unit) })}</small><span class="bar"><i style="width:${x.rev / topMax * 100}%"></i></span></div>`; }).join('') : `<p class="empty">${t('No sales yet this month.')}</p>`}</div></div>
+    <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Running low')}</h2><p>${t('At or below reorder level')}</p></div><a class="lnk" href="#stock">${t('Stock')} ${ic('chev')}</a></div><div class="list">${low.length ? low.map(it => `<div class="li">${thumb(it)}<b>${esc(iName(it))}</b><span class="v"><button class="btn sm" data-act="receive" data-id="${it.id}">${ic('recv')}${t('Receive')}</button></span><small>${it.stock <= 0 ? t('Out of stock') : t('{q} {u} left', { q: num(it.stock), u: unitT(it.unit) })}</small><span class="bar"><i class="${it.stock <= 0 ? 'out' : 'low'}" style="width:${Math.max(3, Math.min(100, it.stock / (it.reorder || 1) * 100))}%"></i></span></div>`).join('') : `<p class="empty">${t('Everything is well stocked.')}</p>`}</div></div>
+    <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Waiting for payment')}</h2><p>${t('Customers with money due')}</p></div><a class="lnk" href="#customers">${t('All')} ${ic('chev')}</a></div><div class="list">${dues.length ? dues.map(c => `<div class="li"><span style="grid-row:span 2;display:grid;place-items:center">${avatar(c.name)}</span><b>${esc(cName(c))}</b><span class="v" style="color:var(--bad)">${money(c.due)}</span><small>${esc(c.phone)}</small></div>`).join('') : `<p class="empty">${t('Nobody owes money.')}</p>`}</div></div>
   </section>
-  <section class="card"><div class="sec-h"><div><h3>${t('Recent invoices')}</h3><p>${bizShort(S.biz)}</p></div><a class="lnk" href="#invoices">${t('All invoices')} ${ic('chev')}</a></div>${invTable(inv.slice(0, 6))}</section>`;
+  <section class="card"><div class="sec-h"><div><h2 class="h3">${t('Recent invoices')}</h2><p>${bizShort(S.biz)}</p></div><a class="lnk" href="#invoices">${t('All invoices')} ${ic('chev')}</a></div>${invTable(inv.slice(0, 6))}</section>`;
 };
 
 /* ================= invoices list ================= */
 function itemsSummary(i) { const f = i.lines[0]; return f ? esc(lName(f).split(',')[0]) + (i.lines.length > 1 ? ` <span class="muted">${t('+{n} more', { n: i.lines.length - 1 })}</span>` : '') : ''; }
 function invTable(list) {
   if (!list.length) return `<p class="empty" style="padding:30px">${t('No invoices match.')}</p>`;
-  return `<div class="tblw"><table class="tbl"><thead><tr><th>${t('Invoice')}</th><th>${t('Customer')}</th><th class="hide-s">${t('Items')}</th><th class="r">${t('Total')}</th><th class="r hide-s">${t('Due')}</th><th>${t('Status')}</th><th class="hide-s"></th></tr></thead><tbody>${list.map(i => { const x = totals(i), dv = store.deliveryFor(i.id);
+  return `<div class="tblw"><table class="tbl"><thead><tr><th>${t('Invoice')}</th><th>${t('Customer')}</th><th class="hide-s">${t('Items')}</th><th class="r">${t('Total')}</th><th class="r hide-s">${t('Due')}</th><th>${t('Status')}</th><th class="hide-s"><span class="vh">${t('Open')}</span></th></tr></thead><tbody>${list.map(i => { const x = totals(i), dv = store.deliveryFor(i.id);
     return `<tr data-open="${i.id}" tabindex="0"><td class="no">${i.no}<small>${dateT(i.date)}</small></td><td><div class="who">${avatar(i.customer.name)}<div><b>${esc(isWalkIn(i.customer.name) ? t('Walk-in customer') : cName(i.customer))}</b><small>${esc(i.customer.phone)}</small></div></div></td><td class="hide-s">${itemsSummary(i)}${dv ? ` <span class="mini">${ic('truck')}</span>` : ''}${(i.designs || []).length ? ` <span class="mini">${ic('image')}</span>` : ''}</td><td class="r amt">${money(x.total)}</td><td class="r hide-s">${x.due ? `<b style="color:var(--bad)">${money(x.due)}</b>` : '<span class="muted">–</span>'}</td><td><span class="pill ${x.status}">${STATUS[x.status][S.ui]}</span></td><td class="hide-s chev">${ic('chev')}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function ilistHtml() {
@@ -3662,7 +3765,7 @@ function renderBill() {
       <div class="ctl">${ctl}<span class="rate">× ৳<input data-rate="${i}" inputmode="decimal" value="${esc(l.rate)}" aria-label="${t('Rate')}"></span><button class="rm" data-act="rm" data-i="${i}" aria-label="${t('Remove')}">${ic('trash')}</button></div>
       ${over ? `<div class="warn">${t('Only {q} {u} in stock', { q: num(availFor(it)), u: unitT(it.unit) })}</div>` : ''}</div>`; }).join('');
   const drivers = [...new Set([...DRIVERS, ...store.s.deliveries.map(d => d.driver).filter(Boolean)])];
-  el.innerHTML = `<div class="bill-h"><div><h3>${t(c.edit ? 'Changing invoice' : 'Current bill')}</h3><small>${c.edit ? c.edit.no + ' · ' + dateT(c.edit.date) : store.nextNo(S.biz) + ' · ' + dateT(isoDay())}</small></div><div class="r"><div class="seg2" role="group" aria-label="${t('Invoice language')}"><button data-blang="bn" class="${c.lang === 'bn' ? 'on' : ''}">বাংলা</button><button data-blang="en" class="${c.lang === 'en' ? 'on' : ''}">English</button></div><button class="ibtn" data-act="close-bill" aria-label="${t('Close')}">${ic('x')}</button></div></div>
+  el.innerHTML = `<div class="bill-h"><div><h2 class="h3">${t(c.edit ? 'Changing invoice' : 'Current bill')}</h2><small>${c.edit ? c.edit.no + ' · ' + dateT(c.edit.date) : store.nextNo(S.biz) + ' · ' + dateT(isoDay())}</small></div><div class="r"><div class="seg2" role="group" aria-label="${t('Invoice language')}"><button data-blang="bn" class="${c.lang === 'bn' ? 'on' : ''}">বাংলা</button><button data-blang="en" class="${c.lang === 'en' ? 'on' : ''}">English</button></div><button class="ibtn" data-act="close-bill" aria-label="${t('Close')}">${ic('x')}</button></div></div>
     ${c.edit ? `<div class="jobtag edit">${ic('pen')}<span>${t('Changing {n}. When you save, stock moves only by the difference.', { n: c.edit.no })}</span><button class="lnk" data-act="stop-edit">${t('Stop')}</button></div>` : ''}
     ${c.quoteId ? `<div class="jobtag">${ic('file')}${t('Changing quote {n}', { n: (store.s.quotes.find(q => q.id === c.quoteId) || {}).no || '' })}</div>` : ''}
     ${c.jobId ? `<div class="jobtag">${ic('saw')}${t('Billing saw job {n}', { n: (store.s.jobs.find(j => j.id === c.jobId) || {}).no || '' })}</div>` : ''}
@@ -3766,7 +3869,7 @@ async function saveSale() {
   if (c.quoteId) store.updateQuote(c.quoteId, { status: 'accepted', invoiceId: made.id });
   if (c.workshop) store.addOrder({ customer: { name: made.customer.name, phone: made.customer.phone }, invoiceId: made.id, title: c.wtitle || made.lines.map(l => (l.qty > 1 ? l.qty + ' × ' : '') + l.en).join(', '), note: c.note, designs: c.designs, due: c.wdue || plus(isoDay(), 7), carpenter: c.wcarp });
   carts[S.biz] = newCart(); S.billOpen = false; render(); openInvoice(made.id);
-  toast(t('Invoice {n} saved · stock updated', { n: made.no }) + (c.workshop ? ' · ' + t('sent to workshop') : ''));
+  done(); toast(t('Invoice {n} saved · stock updated', { n: made.no }) + (c.workshop ? ' · ' + t('sent to workshop') : ''));
   if (S.askSend) setTimeout(() => sendModal(made.id, true), 250);
 }
 
@@ -3884,20 +3987,20 @@ PAGES.reports = function () {
       ${kp('var(--bad)', 'receipt', t('Expenses'), money(exp), null, t('vs {a} before', { a: money(pexp) }))}
       ${kp('var(--acc)', 'wallet', t('Profit after expenses'), money(gp - exp), null, t('gross profit minus expenses'))}
     </section>
-    <section class="card"><div class="sec-h"><div><h3>${t('Sales over time')}</h3><p>${t(days > 30 ? 'Week by week' : 'Day by day')} · ${scope === 'both' ? t('Both businesses') : bizShort(scope)}</p></div></div>
+    <section class="card"><div class="sec-h"><div><h2 class="h3">${t('Sales over time')}</h2><p>${t(days > 30 ? 'Week by week' : 'Day by day')} · ${scope === 'both' ? t('Both businesses') : bizShort(scope)}</p></div></div>
       <div class="chartbox"><div class="chart" id="rchart">${barChart(series, 'r')}</div><div class="ctip" hidden></div></div></section>
     <section class="g-main">
-      <div class="card"><div class="sec-h"><div><h3>${t('Busy and quiet hours')}</h3><p>${t('Number of sales by day and hour')}</p></div></div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Busy and quiet hours')}</h2><p>${t('Number of sales by day and hour')}</p></div></div>
         <div class="hmw chartbox"><div class="hm" id="hm"><span></span>${hours.map(h => `<span class="h">${hshort(h)}</span>`).join('')}
           ${WEEK.map(w => `<span class="d">${dayName(w, true)}</span>` + hours.map(h => { const n = heat[w + '-' + h] || 0, p = n ? [12, 28, 46, 68, 92][Math.min(4, Math.floor(n / hMax * 4.999))] : 0; return `<span class="c" style="--p:${p}%" data-tip="${esc(`<div class='d'>${dayName(w)}, ${hlabel(h)}</div><div><span>${t('Sales')}</span><b>${n}</b></div><div><span>${t('Value')}</span><b>${money(heatV[w + '-' + h] || 0)}</b></div>`)}"></span>`; }).join('')).join('')}</div><div class="ctip" hidden></div></div>
         <div class="hleg"><span>${t('Quiet')}</span>${[0, 12, 28, 46, 68, 92].map(p => `<i style="--p:${p}%"></i>`).join('')}<span>${t('Busy')}</span></div></div>
-      <div class="card"><div class="sec-h"><div><h3>${t('Busiest days')}</h3><p>${t('Average sales by weekday')}</p></div></div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Busiest days')}</h2><p>${t('Average sales by weekday')}</p></div></div>
         <div class="wdays">${WEEK.map(w => `<div class="wd ${w === busy ? 'best' : ''} ${w === quiet ? 'low' : ''}"><span>${dayName(w)}</span><span class="bar"><i style="width:${wdAvg[w] / wdMax * 100}%"></i></span><b>${short(wdAvg[w])}</b></div>`).join('')}</div></div>
     </section>
-    <section class="card"><div class="sec-h"><div><h3>${t("What's selling")}</h3><p>${t('Compared with the previous {n} days', { n: days })}</p></div>${falling && falling.ch < -.1 ? `<span class="muted">${t('Slowing down: {x}', { x: `<b>${esc(iName(falling.it))}</b> ${chgPill(falling.ch)}` })}</span>` : ''}</div>
+    <section class="card"><div class="sec-h"><div><h2 class="h3">${t("What's selling")}</h2><p>${t('Compared with the previous {n} days', { n: days })}</p></div>${falling && falling.ch < -.1 ? `<span class="muted">${t('Slowing down: {x}', { x: `<b>${esc(iName(falling.it))}</b> ${chgPill(falling.ch)}` })}</span>` : ''}</div>
       <div class="tblw"><table class="tbl"><thead><tr><th>${t('Item')}</th><th class="r">${t('Sold')}</th><th class="r">${t('Sales')}</th><th class="r hide-s">${t('Profit')}</th><th class="hide-s">${t('Share')}</th><th class="r">${t('Change')}</th></tr></thead><tbody>
       ${rows.slice(0, 10).map(r => `<tr><td><div class="who">${thumb(r.it, 'th sm')}<div><b>${esc(iName(r.it))}</b><small>${esc(iSub(r.it))}</small></div></div></td><td class="r">${num(r.qty)} ${unitT(r.it.unit)}</td><td class="r amt">${money(r.rev)}</td><td class="r hide-s">${money(r.rev - r.cost)}<small>${r.rev ? Math.round((r.rev - r.cost) / r.rev * 100) : 0}%</small></td><td class="hide-s"><span class="share"><i style="width:${r.rev / totRev * 100}%"></i></span></td><td class="r">${r.prev ? chgPill(r.ch) : `<span class="chg-pill up">${t('New')}</span>`}</td></tr>`).join('') || `<tr><td colspan="6" class="empty">${t('No sales in this period.')}</td></tr>`}</tbody></table></div></section>
-    <section class="card"><div class="sec-h"><div><h3>${t('How customers paid')}</h3><p>${t('Last {n} days', { n: days })}</p></div></div>
+    <section class="card"><div class="sec-h"><div><h2 class="h3">${t('How customers paid')}</h2><p>${t('Last {n} days', { n: days })}</p></div></div>
       <div class="mix">${METHODS.map(m => `<div class="mrow"><span class="mi" style="--m:${METH[m].c}">${ic(METH[m].ic)}</span><b>${methT(m)}</b><span class="v">${money(pm[m] || 0)}</span><span class="bar"><i style="width:${(pm[m] || 0) / pmMax * 100}%"></i></span></div>`).join('')}</div></section>`;
 };
 function bindReports() {
@@ -3926,10 +4029,10 @@ PAGES.expenses = function () {
       <div class="card kpi flat" style="--k:var(--gold2)"><div class="kpi-top"><span class="kpi-ic">${ic('cash')}</span></div><div class="kpi-l">${t('Paid in cash')}</div><div class="kpi-v">${money(cash)}</div><div class="kpi-s">${t('taken from the cash box')}</div></div></section>
     <div class="chips">${[['all', 'All'], ['timber', bizShort('timber')], ['furniture', bizShort('furniture')], ['both', 'Shared']].map(([k, l]) => `<button class="chip ${S.ef === k ? 'on' : ''}" data-ef="${k}">${t(l)}<em>${all.filter(e => k === 'all' || e.biz === k).length}</em></button>`).join('')}</div>
     <section class="exgrid">
-      <div class="card"><div class="tblw"><table class="tbl"><thead><tr><th>${t('Date')}</th><th>${t('Expense')}</th><th class="hide-s">${t('For')}</th><th class="hide-s">${t('Paid by')}</th><th class="r">${t('Amount')}</th><th></th></tr></thead><tbody>
+      <div class="card"><div class="tblw"><table class="tbl"><thead><tr><th>${t('Date')}</th><th>${t('Expense')}</th><th class="hide-s">${t('For')}</th><th class="hide-s">${t('Paid by')}</th><th class="r">${t('Amount')}</th><th><span class="vh">${t('Actions')}</span></th></tr></thead><tbody>
         ${list.slice(0, 80).map(e => { const c = EXC[e.cat] || EXC.other; return `<tr><td class="no" style="font-weight:600">${dateT(e.date)}</td><td><div class="who"><span class="eico" style="--c:${c[2]}">${ic(c[1])}</span><div><b>${t(c[0])}</b><small>${esc(e.note || '')}</small></div></div></td><td class="hide-s">${bizL(e.biz)}</td><td class="hide-s">${methT(e.method)}</td><td class="r amt">${money(e.amount)}</td><td class="r"><button class="rm" data-act="del-exp" data-id="${e.id}" aria-label="${t('Delete')}">${ic('trash')}</button></td></tr>`; }).join('') || `<tr><td colspan="6" class="empty">${t('No expenses yet.')}</td></tr>`}
       </tbody></table></div>${list.length > 80 ? `<p class="muted" style="padding:0 22px 16px">${t('Showing the latest 80 of {n}.', { n: list.length })}</p>` : ''}</div>
-      <div class="card"><div class="sec-h"><div><h3>${t('Where the money goes')}</h3><p>${t('By category')}</p></div></div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Where the money goes')}</h2><p>${t('By category')}</p></div></div>
         <div class="mix">${cats.map(([k, v]) => { const c = EXC[k] || EXC.other; return `<div class="mrow"><span class="mi" style="--m:${c[2]}">${ic(c[1])}</span><b>${t(c[0])}</b><span class="v">${money(v)}</span><span class="bar"><i style="width:${v / cmax * 100}%"></i></span></div>`; }).join('') || `<p class="empty">${t('No expenses yet.')}</p>`}
         <div class="tot"><span>${t('Total')}</span><b>${money(total)}</b></div></div></div>
     </section>`;
@@ -3970,7 +4073,7 @@ function sawJobs() {
       <div class="card kpi flat" style="--k:var(--good)"><div class="kpi-top"><span class="kpi-ic">${ic('check')}</span></div><div class="kpi-l">${t('Ready for pickup')}</div><div class="kpi-v">${ready.length}</div><div class="kpi-s">${money(ready.reduce((a, j) => a + j.cft * j.rate, 0))} ${t('to bill')}</div></div>
       <div class="card kpi flat" style="--k:var(--acc)"><div class="kpi-top"><span class="kpi-ic">${ic('cash')}</span></div><div class="kpi-l">${t('Sawing income this month')}</div><div class="kpi-v">${money(income)}</div><div class="kpi-s">${t('from sawing charges on invoices')}</div></div></section>
     <div class="toolbar"><p class="muted" style="margin:0">${t("Customers bring their own logs. Measure, saw, then bill the sawing by the CFT.")}</p><span class="sp"></span><button class="btn pri" data-act="job-new">${ic('plus')}${t('New saw job')}</button></div>
-    <section class="kan">${SAW_ST.map(([st, l]) => `<div class="kcol"><h4>${t(l)}<span>${jobs.filter(j => j.status === st).length}</span></h4>${col(st).map(card).join('') || `<p class="kempty">${t('Nothing here')}</p>`}</div>`).join('')}</section>`;
+    <section class="kan">${SAW_ST.map(([st, l]) => `<div class="kcol"><h2 class="h4">${t(l)}<span>${jobs.filter(j => j.status === st).length}</span></h2>${col(st).map(card).join('') || `<p class="kempty">${t('Nothing here')}</p>`}</div>`).join('')}</section>`;
 }
 function workshop() {
   const today = isoDay(), orders = store.s.orders.slice().sort((a, b) => a.due.localeCompare(b.due)), open = orders.filter(o => o.status !== 'done');
@@ -3984,14 +4087,14 @@ function workshop() {
       <div class="acts">${next && o.status !== 'ready' ? `<button class="btn sm pri" data-act="wo-next" data-id="${o.id}" data-to="${next[0]}">${ic('next')}${t(next[1])}</button>` : ''}
         ${o.status === 'ready' ? `<button class="btn sm pri" data-act="wo-next" data-id="${o.id}" data-to="done">${ic('truck')}${t('Mark delivered')}</button><button class="btn sm" data-act="wo-tell" data-id="${o.id}">${ic('wa')}${t('Tell customer')}</button>` : ''}
         <button class="btn sm" data-act="wo-sheet" data-id="${o.id}">${ic('print')}${t('Job sheet')}</button><button class="btn sm" data-act="add-design" data-to="order" data-id="${o.id}">${ic('image')}${t('Design')}</button>
-        ${o.invoiceId ? `<button class="btn sm" data-open="${o.invoiceId}">${ic('file')}</button>` : ''}</div>`); };
+        ${o.invoiceId ? `<button class="btn sm" data-open="${o.invoiceId}" aria-label="${t('Invoice')}" title="${t('Invoice')}">${ic('file')}</button>` : ''}</div>`); };
   return `<section class="kpis">
       <div class="card kpi flat" style="--k:var(--acc)"><div class="kpi-top"><span class="kpi-ic">${ic('hammer')}</span></div><div class="kpi-l">${t('Orders in the workshop')}</div><div class="kpi-v">${open.length}</div><div class="kpi-s">${t('made to order')}</div></div>
       <div class="card kpi flat" style="--k:var(--warn)"><div class="kpi-top"><span class="kpi-ic">${ic('clock')}</span></div><div class="kpi-l">${t('Due in the next 2 days')}</div><div class="kpi-v">${open.filter(o => o.due >= today && o.due <= plus(today, 2)).length}</div><div class="kpi-s">${t('{n} already late', { n: open.filter(o => o.due < today && o.status !== 'ready').length })}</div></div>
       <div class="card kpi flat" style="--k:var(--good)"><div class="kpi-top"><span class="kpi-ic">${ic('check')}</span></div><div class="kpi-l">${t('Ready to deliver')}</div><div class="kpi-v">${orders.filter(o => o.status === 'ready').length}</div><div class="kpi-s">${t('tell the customer or book delivery')}</div></div>
       <div class="card kpi flat" style="--k:var(--gold2)"><div class="kpi-top"><span class="kpi-ic">${ic('image')}</span></div><div class="kpi-l">${t("With customer's design")}</div><div class="kpi-v">${open.filter(o => o.designs.length).length}</div><div class="kpi-s">${t('photos or sketches attached')}</div></div></section>
     <div class="toolbar"><p class="muted" style="margin:0">${t('Each order carries the design, instructions and ready-by date. Print a job sheet for the workshop wall.')}</p><span class="sp"></span><button class="btn pri" data-act="wo-new">${ic('plus')}${t('New workshop order')}</button></div>
-    <section class="kan five">${WS_ST.map(([st, l]) => `<div class="kcol"><h4>${t(l)}<span>${orders.filter(o => o.status === st).length}</span></h4>${orders.filter(o => o.status === st).slice(0, st === 'done' ? 4 : 99).map(card).join('') || `<p class="kempty">${t('Nothing here')}</p>`}</div>`).join('')}</section>`;
+    <section class="kan five">${WS_ST.map(([st, l]) => `<div class="kcol"><h2 class="h4">${t(l)}<span>${orders.filter(o => o.status === st).length}</span></h2>${orders.filter(o => o.status === st).slice(0, st === 'done' ? 4 : 99).map(card).join('') || `<p class="kempty">${t('Nothing here')}</p>`}</div>`).join('')}</section>`;
 }
 function jobModal() {
   S.jm = { logs: [{ g: '', l: '' }, { g: '', l: '' }, { g: '', l: '' }] };
@@ -4043,7 +4146,7 @@ PAGES.deliveries = function () {
       <div class="meta"><span>${ic('clock')}${t(d.slot)}</span><span>${ic('truck')}${esc(d.driver || t('No driver yet'))}</span>${d.phone ? `<span class="ltr">${ic('phone')}${esc(d.phone)}</span>` : ''}${d.charge ? `<span>${ic('cash')}${money(d.charge)}</span>` : ''}</div>
       <div class="meta"><span>${ic('pin')}${esc(d.address || '—')}</span></div>
       <div class="kn">${inv.lines.map(l => (l.qty > 1 ? num(l.qty) + ' × ' : '') + esc(lName(l))).join(', ')}${d.note ? ' · <i>' + esc(d.note) + '</i>' : ''}</div>
-      <div class="acts">${next ? `<button class="btn sm pri" data-act="dv-next" data-id="${d.id}">${ic('next')}${t(next)}</button>` : ''}${d.status !== 'delivered' && d.phone ? `<button class="btn sm" data-act="dv-tell" data-id="${d.id}">${ic('wa')}${t(d.status === 'out' ? 'On the way message' : 'Confirm time')}</button>` : ''}<button class="btn sm" data-act="dv-edit" data-id="${d.id}">${ic('edit')}</button><button class="btn sm" data-open="${d.invoiceId}">${ic('file')}</button></div>`); };
+      <div class="acts">${next ? `<button class="btn sm pri" data-act="dv-next" data-id="${d.id}">${ic('next')}${t(next)}</button>` : ''}${d.status !== 'delivered' && d.phone ? `<button class="btn sm" data-act="dv-tell" data-id="${d.id}">${ic('wa')}${t(d.status === 'out' ? 'On the way message' : 'Confirm time')}</button>` : ''}<button class="btn sm" data-act="dv-edit" data-id="${d.id}" aria-label="${t('Edit')}" title="${t('Edit')}">${ic('edit')}</button><button class="btn sm" data-open="${d.invoiceId}" aria-label="${t('Invoice')}" title="${t('Invoice')}">${ic('file')}</button></div>`); };
   return `<section class="kpis">
       <div class="card kpi flat" style="--k:var(--acc)"><div class="kpi-top"><span class="kpi-ic">${ic('truck')}</span></div><div class="kpi-l">${t('To deliver today')}</div><div class="kpi-v">${all.filter(d => d.date <= today && d.status !== 'delivered').length}</div><div class="kpi-s">${t('{n} of them late', { n: all.filter(d => d.date < today && d.status !== 'delivered').length })}</div></div>
       <div class="card kpi flat" style="--k:var(--warn)"><div class="kpi-top"><span class="kpi-ic">${ic('next')}</span></div><div class="kpi-l">${t('On the way now')}</div><div class="kpi-v">${all.filter(d => d.status === 'out').length}</div><div class="kpi-s">${t('vans and trucks out')}</div></div>
@@ -4051,7 +4154,7 @@ PAGES.deliveries = function () {
       <div class="card kpi flat" style="--k:var(--gold2)"><div class="kpi-top"><span class="kpi-ic">${ic('cash')}</span></div><div class="kpi-l">${t('Delivery charges this month')}</div><div class="kpi-v">${money(charges)}</div><div class="kpi-s">${t('added to invoices')}</div></div></section>
     <div class="toolbar"><div class="chips">${[['today', 'Today & late'], ['out', 'On the way'], ['upcoming', 'Upcoming'], ['done', 'Delivered']].map(([k, l]) => `<button class="chip ${S.dv === k ? 'on' : ''}" data-dv="${k}">${t(l)}<em>${all.filter(tabs[k]).length}</em></button>`).join('')}</div><span class="sp"></span>
       <div class="chips">${[['all', 'All'], ['timber', bizShort('timber')], ['furniture', bizShort('furniture')]].map(([k, l]) => `<button class="chip ${S.df === k ? 'on' : ''}" data-df="${k}">${t(l)}</button>`).join('')}</div></div>
-    ${Object.keys(groups).length ? Object.entries(groups).map(([day, ds]) => `<section><h4 class="dayh2">${day === today ? t('Today') : day === plus(today, 1) ? t('Tomorrow') : dayName(new Date(day + 'T12:00').getDay()) + ', ' + dateT(day)}<span>${t('{n} deliveries', { n: ds.length })}</span></h4><div class="dvgrid">${ds.map(card).join('')}</div></section>`).join('')
+    ${Object.keys(groups).length ? Object.entries(groups).map(([day, ds]) => `<section><h2 class="dayh2">${day === today ? t('Today') : day === plus(today, 1) ? t('Tomorrow') : dayName(new Date(day + 'T12:00').getDay()) + ', ' + dateT(day)}<span>${t('{n} deliveries', { n: ds.length })}</span></h2><div class="dvgrid">${ds.map(card).join('')}</div></section>`).join('')
       : `<div class="card empty" style="padding:40px">${t('No deliveries here. Tap Delivery on a bill to add one.')}</div>`}`;
 };
 function deliveryModal(o) {
@@ -4087,17 +4190,17 @@ PAGES.close = function () {
     <div class="toolbar noprint"><label class="fs" style="max-width:200px">${ic('cal')}<input id="cdt" type="date" value="${date}" max="${isoDay()}" aria-label="${t('Date')}"></label>
       <div class="chips">${[['both', 'Both businesses'], ['timber', bizShort('timber')], ['furniture', bizShort('furniture')]].map(([k, l]) => `<button class="chip ${scope === k ? 'on' : ''}" data-cs="${k}">${t(l)}</button>`).join('')}</div><span class="sp"></span><button class="btn" data-act="sum-open">${ic('wa')}${t('Send summary')}</button><button class="btn" data-act="print-page">${ic('print')}${t('Print report')}</button></div>
     <section class="close"><div style="display:grid;gap:18px">
-      <div class="card"><div class="sec-h"><div><h3>${t('Sales')}</h3><p>${t('Invoices made on this day')}</p></div></div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Sales')}</h2><p>${t('Invoices made on this day')}</p></div></div>
         <table class="ctab"><thead><tr><th>${t('Business')}</th><th>${t('Invoices')}</th><th>${t('Sales')}</th><th>${t('Sold on credit')}</th></tr></thead><tbody>${rows.map(r => `<tr><td>${bizShort(r.b)}</td><td>${r.n}</td><td>${money(r.sales)}</td><td>${money(r.credit)}</td></tr>`).join('')}</tbody>
         ${rows.length > 1 ? `<tfoot><tr><td>${t('Total')}</td><td>${tot(rows.map(r => r.n))}</td><td>${money(tot(rows.map(r => r.sales)))}</td><td>${money(tot(rows.map(r => r.credit)))}</td></tr></tfoot>` : ''}</table></div>
-      <div class="card"><div class="sec-h"><div><h3>${t('Money received')}</h3><p>${t("Today's sales plus old dues")}</p></div></div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Money received')}</h2><p>${t("Today's sales plus old dues")}</p></div></div>
         <table class="ctab"><thead><tr><th>${t('Method')}</th><th>${t("Today's sales")}</th><th>${t('Old dues')}</th><th>${t('Total')}</th></tr></thead><tbody>${METHODS.map(m => `<tr><td><span class="who" style="gap:8px"><span class="mi sm" style="--m:${METH[m].c}">${ic(METH[m].ic)}</span>${methT(m)}</span></td><td>${money(recv[m].now)}</td><td>${money(recv[m].old)}</td><td><b>${money(recv[m].now + recv[m].old)}</b></td></tr>`).join('')}</tbody>
         <tfoot><tr><td>${t('Total')}</td><td>${money(tot(METHODS.map(m => recv[m].now)))}</td><td>${money(tot(METHODS.map(m => recv[m].old)))}</td><td>${money(tot(METHODS.map(m => recv[m].now + recv[m].old)))}</td></tr></tfoot></table></div>
-      <div class="card"><div class="sec-h"><div><h3>${t('Expenses paid')}</h3><p>${scope === 'both' ? '' : t('Shared expenses counted at half')}</p></div><button class="btn sm noprint" data-act="add-expense">${ic('plus')}${t('Add expense')}</button></div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Expenses paid')}</h2><p>${scope === 'both' ? '' : t('Shared expenses counted at half')}</p></div><button class="btn sm noprint" data-act="add-expense">${ic('plus')}${t('Add expense')}</button></div>
         <table class="ctab"><tbody>${exps.map(e => `<tr><td>${t((EXC[e.cat] || EXC.other)[0])}<small class="muted"> · ${esc(e.note || '')}</small></td><td>${methT(e.method)}</td><td><b>${money(expAmt(e))}</b></td></tr>`).join('') || `<tr><td class="muted">${t('No expenses on this day.')}</td></tr>`}</tbody>
         ${exps.length ? `<tfoot><tr><td>${t('Total')}</td><td></td><td>${money(exps.reduce((a, e) => a + expAmt(e), 0))}</td></tr></tfoot>` : ''}</table></div></div>
       <div style="display:grid;gap:18px;align-content:start">
-      <div class="card"><div class="sec-h"><div><h3>${t('Cash box')}</h3><p>${t('Count the cash and compare')}</p></div>${saved ? `<span class="pill paid">${t('Saved')}</span>` : ''}</div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Cash box')}</h2><p>${t('Count the cash and compare')}</p></div>${saved ? `<span class="pill paid">${t('Saved')}</span>` : ''}</div>
         <div class="drawerc"><div class="dl"><span>${t('Opening cash')}</span><input id="cop" inputmode="decimal" value="${opening}" aria-label="${t('Opening cash')}"></div>
           <div class="dl"><span>+ ${t('Cash received')}</span><b>${money(cashIn)}</b></div><div class="dl"><span>− ${t('Cash expenses')}</span><b>${money(expCash)}</b></div>${supCash ? `<div class="dl"><span>− ${t('Paid to suppliers in cash')}</span><b>${money(supCash)}</b></div>` : ''}${drawCash ? `<div class="dl"><span>− ${t('Taken home by the owner')}</span><b>${money(drawCash)}</b></div>` : ''}
           <div class="dl eq"><span>${t('Cash that should be in the box')}</span><b id="cexp">${money(opening + cashIn - cashOut)}</b></div>
@@ -4105,7 +4208,7 @@ PAGES.close = function () {
           <div id="cdiff"></div>
           <label class="fld">${t('Note')}<input id="cno" value="${esc(saved ? saved.note || '' : '')}" placeholder="${t('e.g. ৳500 given to the driver for fuel')}"></label>
           <button class="btn pri noprint" data-act="close-save">${ic('check')}${t(saved ? 'Update day close' : 'Save day close')}</button></div></div>
-      <div class="card noprint"><div class="sec-h"><div><h3>${t('Recent day closes')}</h3></div></div><table class="ctab"><thead><tr><th>${t('Date')}</th><th>${t('Expected')}</th><th>${t('Counted')}</th><th>${t('Difference')}</th></tr></thead><tbody>
+      <div class="card noprint"><div class="sec-h"><div><h2 class="h3">${t('Recent day closes')}</h2></div></div><table class="ctab"><thead><tr><th>${t('Date')}</th><th>${t('Expected')}</th><th>${t('Counted')}</th><th>${t('Difference')}</th></tr></thead><tbody>
         ${store.s.closings.filter(c => c.scope === scope).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 7).map(c => `<tr><td>${dateT(c.date)}</td><td>${money(c.expected)}</td><td>${money(c.counted)}</td><td style="color:var(--${c.counted - c.expected < 0 ? 'bad' : c.counted - c.expected > 0 ? 'warn' : 'good'})">${c.counted - c.expected > 0 ? '+' : ''}${money(c.counted - c.expected).replace('৳-', '−৳')}</td></tr>`).join('') || `<tr><td class="muted" colspan="4">${t('No day closes saved yet.')}</td></tr>`}</tbody></table></div></div></section>`;
 };
 function closeCalc() {
@@ -4187,7 +4290,7 @@ function settingsModal() {
   const row = b => `<div class="upl">${bizPic(b)}<div><b>${S.ui === 'bn' ? BIZ[b].bn : BIZ[b].en}</b><p>${PHOTOS[b] ? t('Your photo is used on invoices and the dashboard.') : t(b === 'timber' ? 'Using a drawing for now. Add a photo of your timber yard.' : 'Using a drawing for now. Add a photo of your showroom.')}</p><div class="cact" style="justify-content:flex-start"><button class="btn sm" data-act="pick-photo" data-b="${b}">${ic('image')}${t(PHOTOS[b] ? 'Change photo' : 'Add photo')}</button>${PHOTOS[b] ? `<button class="btn sm" data-act="rm-photo" data-b="${b}">${ic('trash')}${t('Remove')}</button>` : ''}</div></div></div>`;
   const online = on ? `<div class="olbox ok"><div class="sw-row"><span><b>${t('Connected')}</b><br><small class="muted">${esc(SYNC.email())} · ${t(roleLabel(roleNow()))}</small></span><span id="olstat" class="muted sm"></span></div>
       <div class="cact"><button class="btn sm" data-act="ol-sync">${ic('refresh')}${t('Sync now')}</button>${boss && open ? `<button class="btn sm" data-act="ol-code">${ic('share')}${t('Copy setup code for staff')}</button>` : ''}<button class="btn sm" data-act="ol-logout">${ic('lock')}${t('Sign out on this device')}</button></div>
-      ${boss && open ? `<h4>${t('Team')}</h4><div id="teamlist" class="team"><p class="muted sm">${t('Loading…')}</p></div><p class="muted sm">${t('Add people in Supabase under Authentication → Add user. They show up here as counter staff. Pick each person\'s role.')}</p>` : ''}</div>`
+      ${boss && open ? `<h4>${t('Team')}</h4><div id="teamlist" class="team"><div class="skel" role="status" aria-label="${t('Loading…')}"><i></i><i></i><i></i><i></i></div></div><p class="muted sm">${t('Add people in Supabase under Authentication → Add user. They show up here as counter staff. Pick each person\'s role.')}</p>` : ''}</div>`
     : pinSet() && !open ? `<p class="muted sm" style="margin:0">${t('Open the owner settings below to connect this device.')}</p>`
     : `<div class="olbox"><p class="muted sm" style="margin-top:0">${t('Everything is saved only on this device for now. Connect a free Supabase database and every phone and computer shares the same sales, stock and dues. It works without internet and catches up when the connection is back.')}</p>
       <div class="f2 plain"><label class="fld" style="grid-column:1/-1">${t('Setup code (from the owner)')}<input id="ol-codein" placeholder="${t('Paste the code, or fill in the two boxes below')}"></label>
@@ -4322,7 +4425,7 @@ document.addEventListener('click', e => {
     case 'close': closeOv(a.closest('#ov2') ? '#ov2' : '#ov'); break;
     case 'print': printAs('doc'); break;
     case 'print-page': printAs('page'); break;
-    case 'pay': { const got = store.pay(id, n0($('#pay-amt').value), $('#pay-m').value, ($('#pay-trx') || {}).value?.trim()); render(); openInvoice(id); toast(got ? t('{a} recorded', { a: money(got) }) : t('Enter an amount above zero')); break; }
+    case 'pay': { const got = store.pay(id, n0($('#pay-amt').value), $('#pay-m').value, ($('#pay-trx') || {}).value?.trim()); render(); openInvoice(id); if (got) done(); toast(got ? t('{a} recorded', { a: money(got) }) : t('Enter an amount above zero')); break; }
     case 'save-note': { const inv = store.s.invoices.find(v => v.id === id); inv.note = $('#inote').value.trim(); inv.noteBn = ''; inv.designPrint = $('#idp').checked; store.save(); refreshDoc(); toast(t('Saved')); break; }
     case 'send': sendModal(id); break;
     case 'send-wa': doSend('wa'); break; case 'send-sms': doSend('sms'); break; case 'send-pdf': doSend('pdf'); break; case 'send-share': doSend('share'); break;
@@ -4354,7 +4457,7 @@ document.addEventListener('click', e => {
       store.addItem(o); closeOv(); render(); toast(t('{x} added', { x: en })); break;
     }
     case 'collect': collectModal(+a.dataset.k); break;
-    case 'collect-ok': { const cu = CUST[+a.dataset.k], m = ($('[data-cm].on') || {}).dataset?.cm || 'Cash', got = store.payCustomer(S.biz, cu.name, n0($('#ca').value), m, ($('#ca-trx') || {}).value?.trim()); closeOv(); render(); toast(got ? t('{a} received from {x}', { a: money(got), x: cName(cu) }) : t('Enter an amount above zero')); break; }
+    case 'collect-ok': { const cu = CUST[+a.dataset.k], m = ($('[data-cm].on') || {}).dataset?.cm || 'Cash', got = store.payCustomer(S.biz, cu.name, n0($('#ca').value), m, ($('#ca-trx') || {}).value?.trim()); closeOv(); render(); if (got) done(); toast(got ? t('{a} received from {x}', { a: money(got), x: cName(cu) }) : t('Enter an amount above zero')); break; }
     case 'cust-inv': S.iq = CUST[+a.dataset.k].name; S.istat = 'all'; location.hash = 'invoices'; break;
     case 'remind': { const cu = CUST[+a.dataset.k]; waBn(cu.phone, `প্রিয় ${cu.nameBn || toBangla(cu.name)},\n${BIZ[S.biz].bn}-এ আপনার বাকি ${toBn(money(cu.due))}। সুবিধামতো সময়ে পরিশোধ করার অনুরোধ রইল।\nধন্যবাদ। মোবাঃ ${toBn(OWNER.mobile)}`); break; }
     case 'add-expense': expenseModal(); break;
@@ -4565,7 +4668,7 @@ PAGES.staff = function () {
       <div class="card kpi flat" style="--k:var(--warn)"><div class="kpi-top"><span class="kpi-ic">${ic('wallet')}</span></div><div class="kpi-l">${t('Advances this month')}</div><div class="kpi-v">${money(monthTx.filter(x => x.type === 'advance').reduce((a, x) => a + x.amount, 0))}</div><div class="kpi-s">${t('taken off their pay')}</div></div>
       <div class="card kpi flat" style="--k:var(--bad)"><div class="kpi-top"><span class="kpi-ic">${ic('receipt')}</span></div><div class="kpi-l">${t('Still to pay')}</div><div class="kpi-v">${money(list.reduce((a, p) => a + Math.max(0, calc[p.id].toPay), 0))}</div><div class="kpi-s">${t('this week (daily) and this month (salary)')}</div></div></section>
     <div class="toolbar"><div class="chips">${[['all', 'All'], ['timber', bizShort('timber')], ['furniture', bizShort('furniture')]].map(([k, l]) => `<button class="chip ${(S.stf || 'all') === k ? 'on' : ''}" data-stf="${k}">${t(l)}</button>`).join('')}</div><span class="sp"></span><button class="btn pri" data-act="staff-new">${ic('plus')}${t('Add staff')}</button></div>
-    <section class="card"><div class="tblw"><table class="tbl stafft"><thead><tr><th>${t('Staff')}</th>${days.map(d => `<th class="c ${d === today ? 'today' : ''}">${dayName(new Date(d + 'T12:00').getDay(), true)}<small>${+d.slice(8)}</small></th>`).join('')}<th class="r">${t('Earned')}</th><th class="r hide-s">${t('Advance')}</th><th class="r">${t('To pay')}</th><th></th></tr></thead><tbody>
+    <section class="card"><div class="tblw"><table class="tbl stafft"><thead><tr><th>${t('Staff')}</th>${days.map(d => `<th class="c ${d === today ? 'today' : ''}">${dayName(new Date(d + 'T12:00').getDay(), true)}<small>${+d.slice(8)}</small></th>`).join('')}<th class="r">${t('Earned')}</th><th class="r hide-s">${t('Advance')}</th><th class="r">${t('To pay')}</th><th><span class="vh">${t('Actions')}</span></th></tr></thead><tbody>
       ${list.map(p => { const k = calc[p.id]; return `<tr><td><div class="who sfopen" data-act="staff-edit" data-id="${p.id}" role="button" tabindex="0">${p.photo && FILES.get(p.photo) ? `<img class="sfav" src="${FILES.get(p.photo).data}" alt="">` : avatar(p.name)}<div><b>${esc(p.name)}</b><small>${esc(t(p.role))} · ${p.pay === 'monthly' ? t('{a}/month', { a: money(p.rate) }) : t('{a}/day', { a: money(p.rate) })}</small></div></div></td>${days.map(d => `<td class="c">${cell(d, p)}</td>`).join('')}
         <td class="r">${money(k.earned)}${p.pay !== 'monthly' ? `<small>${t('{n} days', { n: num(k.days) })}</small>` : `<small>${t('salary')}</small>`}</td><td class="r hide-s">${k.adv ? money(k.adv) : '–'}</td><td class="r amt" style="color:var(--${k.toPay > 0 ? 'ink' : 'muted'})">${money(k.toPay)}</td>
         <td class="r"><div class="inl"><button class="btn sm" data-act="st-adv" data-id="${p.id}">${t('Advance')}</button><button class="btn sm pri" data-act="st-pay" data-id="${p.id}" ${k.toPay > 0 ? '' : 'disabled'}>${t('Pay')}</button></div></td></tr>`; }).join('')}</tbody></table></div>
@@ -4650,10 +4753,10 @@ PAGES.catalogue = function () {
   S.clang = S.clang || 'bn'; S.cmode = S.cmode || 'text'; if (S.cstock === undefined) S.cstock = true;
   return `<div class="toolbar"><div class="chips"><button class="chip ${S.cmode === 'text' ? 'on' : ''}" data-cmode="text">${ic('sms')}${t('Price list message')}</button><button class="chip ${S.cmode === 'pdf' ? 'on' : ''}" data-cmode="pdf">${ic('image')}${t('Photo catalogue (PDF)')}</button></div><span class="sp"></span>
       <div class="seg2"><button data-clang="bn" class="${S.clang === 'bn' ? 'on' : ''}">বাংলা</button><button data-clang="en" class="${S.clang === 'en' ? 'on' : ''}">English</button></div><label class="chk"><input type="checkbox" id="cstock" ${S.cstock ? 'checked' : ''}> ${t('Show stock')}</label></div>
-    <section class="catw"><div class="card"><div class="sec-h"><div><h3>${t('Choose items')}</h3><p>${t('{n} chosen', { n: sel.length })}</p></div><div class="cact"><button class="btn sm" data-act="cat-all">${t('All')}</button><button class="btn sm" data-act="cat-none">${t('None')}</button></div></div>
+    <section class="catw"><div class="card"><div class="sec-h"><div><h2 class="h3">${t('Choose items')}</h2><p>${t('{n} chosen', { n: sel.length })}</p></div><div class="cact"><button class="btn sm" data-act="cat-all">${t('All')}</button><button class="btn sm" data-act="cat-none">${t('None')}</button></div></div>
       <div class="catpick">${items.map(it => `<label class="cpk ${sel.includes(it.id) ? 'on' : ''}"><input type="checkbox" data-cpk="${it.id}" ${sel.includes(it.id) ? 'checked' : ''}>${thumb(it, 'th sm')}<span><b>${esc(iName(it))}</b><small>${money(it.rate)} / ${unitT(it.unit)}</small></span></label>`).join('')}</div></div>
-      <div class="card catprev"><div class="sec-h"><div><h3>${t(S.cmode === 'text' ? 'Message to send' : 'Catalogue preview')}</h3><p>${t(S.cmode === 'text' ? 'Send it to a customer or post it in your WhatsApp group' : 'A one-page PDF with pictures and prices')}</p></div></div>
-        ${S.cmode === 'text' ? `<div class="mb"><textarea id="cattext" rows="14">${esc(priceList())}</textarea><div class="cact"><button class="btn wa" data-act="cat-wa">${ic('wa')}${t('Send on WhatsApp')}</button><button class="btn" data-act="cat-copy">${ic('file')}${t('Copy')}</button></div></div>`
+      <div class="card catprev"><div class="sec-h"><div><h2 class="h3">${t(S.cmode === 'text' ? 'Message to send' : 'Catalogue preview')}</h2><p>${t(S.cmode === 'text' ? 'Send it to a customer or post it in your WhatsApp group' : 'A one-page PDF with pictures and prices')}</p></div></div>
+        ${S.cmode === 'text' ? `<div class="mb"><textarea id="cattext" rows="14" aria-label="${t('Price list')}">${esc(priceList())}</textarea><div class="cact"><button class="btn wa" data-act="cat-wa">${ic('wa')}${t('Send on WhatsApp')}</button><button class="btn" data-act="cat-copy">${ic('file')}${t('Copy')}</button></div></div>`
         : `<div class="mb"><div class="catscale">${catalogueDoc()}</div><div class="cact"><button class="btn wa" data-act="cat-pdf-wa">${ic('wa')}${t('Send on WhatsApp')}</button><button class="btn" data-act="cat-pdf">${ic('download')}${t('Download PDF')}</button></div><p class="muted sm" id="catstat"></p></div>`}</div></section>`;
 };
 async function catalogueSend(kind) {
@@ -5526,7 +5629,7 @@ PAGES.mistri = function () {
       <div class="card kpi flat" style="--k:var(--good)"><div class="kpi-top"><span class="kpi-ic">${ic('cash')}</span></div><div class="kpi-l">${t('Paid this month')}</div><div class="kpi-v">${money(mPaid)}</div><div class="kpi-s">${t('also counted in Expenses')}</div></div>
       <div class="card kpi flat" style="--k:var(--gold2)"><div class="kpi-top"><span class="kpi-ic">${ic('users')}</span></div><div class="kpi-l">${t('Mistris and contractors')}</div><div class="kpi-v">${ms.length}</div><div class="kpi-s">${t('add one from any bill')}</div></div></section>
     <div class="toolbar"><p class="muted" style="margin:0">${t('Tap “Mistri” on a bill to attach one. If the bill changes or gets cancelled, the commission follows it.')}</p><span class="sp"></span><button class="btn pri" data-act="mi-new">${ic('plus')}${t('Add mistri')}</button></div>
-    <section class="card"><div class="tblw"><table class="tbl"><thead><tr><th>${t('Mistri')}</th><th class="r">${t('Bills')}</th><th class="r hide-s">${t('Sales brought')}</th><th class="r">${t('Earned')}</th><th class="r hide-s">${t('Paid')}</th><th class="r">${t('Owed')}</th><th></th></tr></thead><tbody>
+    <section class="card"><div class="tblw"><table class="tbl"><thead><tr><th>${t('Mistri')}</th><th class="r">${t('Bills')}</th><th class="r hide-s">${t('Sales brought')}</th><th class="r">${t('Earned')}</th><th class="r hide-s">${t('Paid')}</th><th class="r">${t('Owed')}</th><th><span class="vh">${t('Actions')}</span></th></tr></thead><tbody>
       ${ms.map(m => { const k = st[m.id]; return `<tr><td><div class="who">${avatar(m.name)}<div><b>${esc(m.name)}</b><small>${esc(m.phone || '')}${m.pct ? ' · ' + t('usually {p}%', { p: m.pct }) : ''}</small></div></div></td><td class="r">${k.l.length}</td><td class="r hide-s">${money(k.sales)}</td><td class="r">${money(k.earned)}</td><td class="r hide-s">${money(k.paid)}</td><td class="r amt" style="color:var(--${k.owed > 0 ? 'bad' : 'muted'})">${money(k.owed)}</td>
         <td class="r"><div class="inl"><button class="btn sm" data-act="mi-open" data-id="${m.id}">${t(open === m.id ? 'Hide' : 'History')}</button><button class="btn sm pri" data-act="mi-pay" data-id="${m.id}" ${k.owed > 0 ? '' : 'disabled'}>${t('Pay')}</button></div></td></tr>
         ${open === m.id ? `<tr class="mhist"><td colspan="7"><div class="mh">${[...k.l.map(i => ({ d: i.date, h: `<button class="lnk" data-open="${i.id}">${i.no}</button> · ${esc(cName(i.customer))} · ${money(totals(i).total)}`, a: '+' + money(commOf(i)) })), ...k.pays.map(p => ({ d: p.date, h: `${t('Paid')} · ${methT(p.method)}${p.note ? ' · ' + esc(p.note) : ''}`, a: '−' + money(p.amount) }))].sort((a, b) => b.d.localeCompare(a.d)).map(r => `<div><span class="muted">${dateT(r.d)}</span><span>${r.h}</span><b>${r.a}</b></div>`).join('') || `<p class="muted">${t('Nothing yet.')}</p>`}</div></td></tr>` : ''}`; }).join('') || `<tr><td colspan="7" class="empty">${t('No mistris yet.')}</td></tr>`}</tbody></table></div></section>`;
@@ -5548,7 +5651,7 @@ function mistriPayModal(id) {
 const _expPage = PAGES.expenses;
 PAGES.expenses = function () {
   const [from, to] = expRange(), list = store.s.draws.filter(d => d.date >= from && d.date <= to).sort((a, b) => b.date.localeCompare(a.date)), tot = sumOf(list, d => d.amount);
-  return _expPage() + `<section class="card drawc"><div class="sec-h"><div><h3>${t('Taken home by the owner')}</h3><p>${t('Kept out of shop expenses, so profit stays right')}</p></div><button class="btn sm pri" data-act="draw-new">${ic('plus')}${t('Money taken home')}</button></div>
+  return _expPage() + `<section class="card drawc"><div class="sec-h"><div><h2 class="h3">${t('Taken home by the owner')}</h2><p>${t('Kept out of shop expenses, so profit stays right')}</p></div><button class="btn sm pri" data-act="draw-new">${ic('plus')}${t('Money taken home')}</button></div>
     <div class="tblw"><table class="tbl"><tbody>${list.map(d => `<tr><td class="no" style="font-weight:600">${dateT(d.date)}</td><td>${esc(d.note || '')}<small class="muted"> · ${d.biz === 'both' ? t('Shared') : bizShort(d.biz)}</small></td><td class="hide-s">${methT(d.method)}</td><td class="r amt">${money(d.amount)}</td><td class="r"><button class="rm" data-act="draw-del" data-id="${d.id}" aria-label="${t('Delete')}">${ic('trash')}</button></td></tr>`).join('') || `<tr><td class="empty">${t('Nothing taken home in this period.')}</td></tr>`}</tbody>
     ${list.length ? `<tfoot><tr><td colspan="3">${t('Total')}</td><td class="r amt">${money(tot)}</td><td></td></tr></tfoot>` : ''}</table></div></section>`;
 };
@@ -5583,7 +5686,7 @@ function countLines() { return Object.entries(S.cnt.v).filter(([, v]) => String(
 /* ---------- saw job: measure each log, print a slip ---------- */
 function jobLogsHtml() {
   const L = S.jm.logs;
-  return `<table class="lgt"><thead><tr><th>#</th><th>${t('Girth / বেড় (inch)')}</th><th>${t('Length (feet)')}</th><th class="r">CFT</th><th></th></tr></thead><tbody>${L.map((x, k) => { const v = n0(x.g) > 0 && n0(x.l) > 0 ? logCFT(n0(x.g), n0(x.l), 1) : 0;
+  return `<table class="lgt"><thead><tr><th>#</th><th>${t('Girth / বেড় (inch)')}</th><th>${t('Length (feet)')}</th><th class="r">CFT</th><th><span class="vh">${t('Actions')}</span></th></tr></thead><tbody>${L.map((x, k) => { const v = n0(x.g) > 0 && n0(x.l) > 0 ? logCFT(n0(x.g), n0(x.l), 1) : 0;
     return `<tr><td>${k + 1}</td><td><input data-lg="${k}|g" inputmode="decimal" value="${esc(x.g)}" aria-label="${t('Girth')} ${k + 1}"></td><td><input data-lg="${k}|l" inputmode="decimal" value="${esc(x.l)}" aria-label="${t('Length')} ${k + 1}"></td><td class="r" id="lgv-${k}">${v ? num(v) : ''}</td><td>${L.length > 1 ? `<button class="rm" data-act="lg-rm" data-k="${k}" aria-label="${t('Remove')}">${ic('x')}</button>` : ''}</td></tr>`; }).join('')}</tbody></table>
     <button class="lnk addpay" data-act="lg-add">${ic('plus')}${t('Add another log')}</button><p class="muted sm" style="margin:2px 0 0" id="lgtot"></p>`;
 }
@@ -5630,8 +5733,8 @@ function attMonth() {
     <section class="card"><div class="tblw"><table class="tbl attm"><thead><tr><th>${t('Staff')}</th>${days.map(d => `<th class="c ${isFri(d) ? 'fri' : ''} ${d === today ? 'today' : ''}"><small>${dayName(new Date(d + 'T12:00').getDay(), true).slice(0, 2)}</small>${+d.slice(8)}</th>`).join('')}<th class="r">${t('P')}</th><th class="r">½</th><th class="r">${t('A')}</th></tr></thead><tbody>
       ${list.map(p => `<tr><td><b>${esc(p.name)}</b><small>${esc(t(p.role))}</small></td>${days.map(d => `<td class="c ${isFri(d) ? 'fri' : ''}">${cell(d, p)}</td>`).join('')}<td class="r">${C[p.id].p}</td><td class="r">${C[p.id].h}</td><td class="r ${C[p.id].a ? 'bad' : ''}">${C[p.id].a}</td></tr>`).join('')}</tbody></table></div>
       <p class="muted sm" style="padding:0 22px 14px">${t('Tap a box to change it: P = present, ½ = half day, A = absent. Fridays are shaded.')}</p></section>
-    <section class="abs2"><div class="card"><div class="sec-h"><div><h3>${t('Who was absent')}</h3><p>${t('Day by day')}</p></div></div><div class="absl">${byDay.map(x => `<div><b>${dayName(new Date(x.d + 'T12:00').getDay())}, ${dateT(x.d)}</b><span>${x.ab.map(p => `<em class="a">${esc(p.name)}</em>`).join('')}${x.hf.map(p => `<em class="h">${esc(p.name)} ½</em>`).join('')}</span></div>`).join('') || `<p class="empty">${t('Nobody was absent this month.')}</p>`}</div></div>
-      <div class="card"><div class="sec-h"><div><h3>${t('Absent days per person')}</h3><p>${ymLabel(ym)}</p></div></div><div class="absl">${list.filter(p => C[p.id].a).sort((a, b) => C[b.id].a - C[a.id].a).map(p => `<div><b>${esc(p.name)} · ${t('{n} days', { n: C[p.id].a })}</b><span class="muted">${C[p.id].ad.join(', ')}</span></div>`).join('') || `<p class="empty">${t('Nobody was absent this month.')}</p>`}</div></div></section>`;
+    <section class="abs2"><div class="card"><div class="sec-h"><div><h2 class="h3">${t('Who was absent')}</h2><p>${t('Day by day')}</p></div></div><div class="absl">${byDay.map(x => `<div><b>${dayName(new Date(x.d + 'T12:00').getDay())}, ${dateT(x.d)}</b><span>${x.ab.map(p => `<em class="a">${esc(p.name)}</em>`).join('')}${x.hf.map(p => `<em class="h">${esc(p.name)} ½</em>`).join('')}</span></div>`).join('') || `<p class="empty">${t('Nobody was absent this month.')}</p>`}</div></div>
+      <div class="card"><div class="sec-h"><div><h2 class="h3">${t('Absent days per person')}</h2><p>${ymLabel(ym)}</p></div></div><div class="absl">${list.filter(p => C[p.id].a).sort((a, b) => C[b.id].a - C[a.id].a).map(p => `<div><b>${esc(p.name)} · ${t('{n} days', { n: C[p.id].a })}</b><span class="muted">${C[p.id].ad.join(', ')}</span></div>`).join('') || `<p class="empty">${t('Nobody was absent this month.')}</p>`}</div></div></section>`;
 }
 
 /* ---------- activity log ---------- */
@@ -5671,7 +5774,7 @@ function stmtDoc(ym, scope) {
   const row = (label, fn, cls = '') => `<tr class="${cls}"><td>${label}</td>${F.f.map(x => `<td class="r">${fn(x)}</td>`).join('')}</tr>`;
   const pct = x => x.sales ? Math.round(x.net / x.sales * 100) + '%' : '–';
   return `<article class="jobsheet stmt"><header><div><small>${bn ? 'মেসার্স চনপাড়া' : 'M/S Chanpara'} · ${scope === 'both' ? t('Both businesses') : bizShort(scope)}</small><h2>${t('Profit statement')}</h2><small>${OWNER[bn ? 'bn' : 'en']} · ${OWNER.mobile}</small></div><div class="due">${t('Month')}<b>${ymLabel(ym)}</b></div></header>
-    <table class="st-t"><thead><tr><th></th>${hd}</tr></thead><tbody>
+    <table class="st-t"><thead><tr><th><span class="vh">${t('Actions')}</span></th>${hd}</tr></thead><tbody>
       ${row(t('Sales'), x => M(x.sales))}${row(t('Invoices'), x => x.n, 'muted')}
       ${row('− ' + t('Cost of the goods sold'), x => M(x.cogs))}
       ${row(t('Gross profit'), x => M(x.gp), 'sub')}
@@ -5840,7 +5943,7 @@ function memoReview() {
   const fld = (k, l, type = 'text', extra = '') => `<label class="fld">${t(l)}<input data-scf="${k}" type="${type}" value="${esc(d[k] ?? '')}" ${extra}></label>`;
   const form = `<div class="chips">${['timber', 'furniture'].map(b => `<button class="chip ${d.biz === b ? 'on' : ''}" data-scb="${b}">${bizShort(b)}</button>`).join('')}</div>
     <div class="f2 plain">${fld('no', 'Memo number on paper', 'text', 'inputmode="numeric"')}${fld('date', 'Date', 'date', `max="${isoDay()}"`)}${fld('name', 'Customer name')}${fld('phone', 'Mobile', 'tel')}</div>${fld('addr', 'Address')}
-    <table class="sclines"><thead><tr><th>${t('Item')}</th><th>${t('Qty')}</th><th>${t('Rate')}</th><th class="r">${t('Amount')}</th><th></th></tr></thead><tbody>
+    <table class="sclines"><thead><tr><th>${t('Item')}</th><th>${t('Qty')}</th><th>${t('Rate')}</th><th class="r">${t('Amount')}</th><th><span class="vh">${t('Actions')}</span></th></tr></thead><tbody>
       ${d.lines.map((l, k) => `<tr><td><select data-scl="${k}|itemId"><option value="">${t('Not a stock item')}</option>${items.map(i => `<option value="${i.id}" ${l.itemId === i.id ? 'selected' : ''}>${esc(iName(i))}</option>`).join('')}</select><input data-scl="${k}|desc" value="${esc(l.desc)}" placeholder="${t('As written')}"></td>
         <td><input data-scl="${k}|qty" inputmode="decimal" value="${esc(l.qty)}"></td><td><input data-scl="${k}|rate" inputmode="decimal" value="${esc(l.rate)}"></td><td class="r" id="sca-${k}">${money(n0(l.qty) * n0(l.rate))}</td><td><button class="rm" data-act="scl-rm" data-k="${k}" aria-label="${t('Remove')}">${ic('trash')}</button></td></tr>`).join('')}</tbody></table>
     <button class="lnk addpay" data-act="scl-add">${ic('plus')}${t('Add a line')}</button>
@@ -5890,7 +5993,7 @@ function logsReview() {
   const woodName = g => g.wood ? (S.ui === 'bn' ? WOOD[g.wood].bn : WOOD[g.wood].en) : (g.woodText || '–');
   const body = d.groups.map((g, gi) => edit ? `<section class="lggrp"><div class="f2 plain three"><label class="fld">${t('Date')}<input type="date" data-lgf="${gi}|date" value="${g.date}" max="${isoDay()}"></label><label class="fld">${t('Truck / vehicle number')}<input data-lgf="${gi}|truck" list="trl" value="${esc(g.truck)}"></label><label class="fld">${t('Supplier')}<input data-lgf="${gi}|supplier" list="spl" value="${esc(g.supplier)}"></label>
       <label class="fld">${t('Wood')}<select data-lgf="${gi}|wood"><option value="">${esc(g.woodText || t('Other'))}</option>${Object.keys(WOOD).filter(k => k !== 'none').map(k => `<option value="${k}" ${g.wood === k ? 'selected' : ''}>${S.ui === 'bn' ? WOOD[k].bn : WOOD[k].en}</option>`).join('')}</select></label><label class="fld wide">${t('Note')}<input data-lgf="${gi}|note" value="${esc(g.note)}"></label></div>
-      <table class="lgt"><thead><tr><th>#</th><th>${t('Girth / বেড় (inch)')}</th><th>${t('Length (feet)')}</th><th class="r">CFT</th><th></th></tr></thead><tbody>${g.logs.map((x, k) => `<tr><td>${k + 1}</td><td><input data-lgr="${gi}|${k}|g" inputmode="decimal" value="${esc(x.g)}"></td><td><input data-lgr="${gi}|${k}|l" inputmode="decimal" value="${esc(x.l)}"></td><td class="r" id="lgc-${gi}-${k}">${lcft(x) ? num(lcft(x)) : ''}</td><td><button class="rm" data-act="lgr-rm" data-g="${gi}" data-k="${k}" aria-label="${t('Remove')}">${ic('x')}</button></td></tr>`).join('')}</tbody></table>
+      <table class="lgt"><thead><tr><th>#</th><th>${t('Girth / বেড় (inch)')}</th><th>${t('Length (feet)')}</th><th class="r">CFT</th><th><span class="vh">${t('Actions')}</span></th></tr></thead><tbody>${g.logs.map((x, k) => `<tr><td>${k + 1}</td><td><input data-lgr="${gi}|${k}|g" inputmode="decimal" value="${esc(x.g)}"></td><td><input data-lgr="${gi}|${k}|l" inputmode="decimal" value="${esc(x.l)}"></td><td class="r" id="lgc-${gi}-${k}">${lcft(x) ? num(lcft(x)) : ''}</td><td><button class="rm" data-act="lgr-rm" data-g="${gi}" data-k="${k}" aria-label="${t('Remove')}">${ic('x')}</button></td></tr>`).join('')}</tbody></table>
       <div class="lgfoot"><button class="lnk addpay" data-act="lgr-add" data-g="${gi}">${ic('plus')}${t('Add another log')}</button><b id="lgt-${gi}">${t('{n} logs · {v} CFT', { n: g.logs.filter(lcft).length, v: num(gTotal(g)) })}</b></div>
       <label class="chk"><input type="checkbox" data-lgf="${gi}|stock" ${g.stock ? 'checked' : ''}> ${t('Add to stock as')}</label> <select data-lgf="${gi}|itemId">${logItems.map(i => `<option value="${i.id}" ${g.itemId === i.id ? 'selected' : ''}>${esc(iName(i))}</option>`).join('')}</select></section>`
     : `<section class="lggrp view"><div class="lgh"><b>${esc(g.truck || t('No truck number'))}</b><span>${esc(g.supplier || t('No supplier'))} · ${woodName(g)} · ${dateT(g.date)}</span></div>
@@ -5930,8 +6033,8 @@ PAGES.logbook = function () {
     <div class="toolbar"><div class="chips">${[['truck', 'By truck'], ['supplier', 'By supplier'], ['wood', 'By wood'], ['date', 'By date']].map(([k, l]) => `<button class="chip ${by === k ? 'on' : ''}" data-lgb="${k}">${t(l)}</button>`).join('')}</div>
       <label class="fs" style="max-width:260px">${ic('search')}<input id="lgq" type="search" value="${esc(S.lgq || '')}" placeholder="${t('Truck number, supplier, wood')}" aria-label="${t('Search the log book')}"></label><span class="sp"></span>
       <button class="btn" data-act="logs-manual">${ic('edit')}${t('Type in')}</button><button class="btn pri" data-act="scan-logs">${ic('image')}${t('Scan notebook page')}</button></div>
-    ${groups.map(g => `<section class="card lbg"><div class="sec-h"><div><h3>${esc(g.k)}</h3><p>${t('{n} loads · {m} logs · {v} CFT', { n: g.l.length, m: sumOf(g.l, l => l.logs.length), v: num(r2(sumOf(g.l, l => l.cft))) })}</p></div></div>
-      <div class="tblw"><table class="tbl"><thead><tr><th>${t('Date')}</th><th>${t(by === 'truck' ? 'Supplier' : 'Truck')}</th><th class="hide-s">${t('Wood')}</th><th class="r">${t('Logs')}</th><th class="r">CFT</th><th></th></tr></thead><tbody>
+    ${groups.map(g => `<section class="card lbg"><div class="sec-h"><div><h2 class="h3">${esc(g.k)}</h2><p>${t('{n} loads · {m} logs · {v} CFT', { n: g.l.length, m: sumOf(g.l, l => l.logs.length), v: num(r2(sumOf(g.l, l => l.cft))) })}</p></div></div>
+      <div class="tblw"><table class="tbl"><thead><tr><th>${t('Date')}</th><th>${t(by === 'truck' ? 'Supplier' : 'Truck')}</th><th class="hide-s">${t('Wood')}</th><th class="r">${t('Logs')}</th><th class="r">CFT</th><th><span class="vh">${t('Actions')}</span></th></tr></thead><tbody>
       ${g.l.map(l => `<tr data-load="${l.id}" tabindex="0"><td class="no">${dateT(l.date)}</td><td>${esc((by === 'truck' ? l.supplier : l.truck) || '–')}${by === 'date' ? `<small>${esc(l.supplier || '')}</small>` : ''}</td><td class="hide-s">${l.wood ? (S.ui === 'bn' ? WOOD[l.wood].bn : WOOD[l.wood].en) : esc(l.woodText || '–')}</td><td class="r">${l.logs.length}</td><td class="r amt">${num(l.cft)}</td><td class="r">${l.scan ? ic('image') : ''}${l.stocked ? `<span class="pill paid">${t('In stock')}</span>` : ''}</td></tr>`).join('')}</tbody></table></div></section>`).join('') || `<section class="card"><p class="empty">${t('No loads yet. Scan a page of your log notebook, or type one in.')}</p></section>`}`;
 };
 function loadView(id) {
@@ -6302,7 +6405,7 @@ async function clockNow(kind) {
   try {
     const pos = await here(), shop = PREFS.shopLoc;
     const r = await SYNC.http('/rest/v1/rpc/clock', { method: 'POST', body: { p_kind: kind, p_lat: pos ? pos.lat : null, p_lng: pos ? pos.lng : null, p_away: pos && shop ? metres(pos, shop) : null } });
-    toast(t(kind === 'in' ? 'Checked in at {t}' : 'Checked out at {t}', { t: hm(kind === 'in' ? r.inAt : r.outAt) }));
+    done(); toast(t(kind === 'in' ? 'Checked in at {t}' : 'Checked out at {t}', { t: hm(kind === 'in' ? r.inAt : r.outAt) }));
     await meLoad(); SYNC.sync && SYNC.sync();
   } catch (e) {
     const m = String(e.message || '');
@@ -6313,7 +6416,7 @@ async function clockNow(kind) {
 function staffHome() {
   const today = isoDay();
   if (!SYNC.on()) return `<section class="card clockcard"><span class="kpi-ic">${ic('lock')}</span><h2>${t('Sign in to start')}</h2><p class="muted">${t('Ask the owner for the setup code: in the owner app, Settings → Online database → Copy setup code for staff. Then sign in with your email and password.')}</p><button class="btn pri big" data-act="settings">${ic('unlock')}${t('Sign in')}</button></section>`;
-  if (!ME) { meLoad(); return `<section class="card clockcard"><p class="muted">${t('Loading…')}</p></section>`; }
+  if (!ME) { meLoad(); return `<section class="card"><div class="skel" role="status" aria-label="${t('Loading…')}"><i></i><i></i><i></i><i></i></div></section>`; }
   if (!ME.linked) return `<section class="card clockcard"><span class="kpi-ic" style="--k:var(--warn)">${ic('users')}</span><h2>${t('Almost ready')}</h2><p class="muted">${t('Your login is not linked to your name yet. Ask the owner to open Settings → Team and pick your name next to your email.')}</p><button class="btn" data-act="me-refresh">${ic('refresh')}${t('Check again')}</button></section>`;
   const days = ME.days || [], d = days.find(x => x.date === (ME.today || today)), inNow = d && d.inAt && !d.outAt;
   const mine = store.s.invoices.filter(i => i.date === today && i.by === SYNC.who() && !i.cancelled), sold = mine.reduce((a, i) => a + totals(i).total, 0);
@@ -6328,7 +6431,7 @@ function staffHome() {
       <div class="card kpi"><div class="kpi-l">${t('Late days')}</div><div class="kpi-v" style="color:${late ? 'var(--bad)' : 'inherit'}">${num(late)}</div><div class="kpi-s">${t('after {t}', { t: PREFS.startTime || '09:00' })}</div></div>
       <div class="card kpi"><div class="kpi-l">${t('Hours worked')}</div><div class="kpi-v">${Math.round(hrs / 3600000)}</div><div class="kpi-s">${t('this month')}</div></div></section>
     <section class="acts">${['sell', 'invoices'].map((k, i) => `<a href="#${k}" class="act ${i ? '' : 'main'}">${ic(i ? 'file' : 'plus')}<b>${t(i ? 'My sales today' : 'New sale')}</b><small>${i ? t('{n} bills · {a}', { n: num(mine.length), a: money(sold) }) : t('Make a bill')}</small></a>`).join('')}</section>
-    <section class="card"><div class="sec-h"><h3>${t('My attendance')}</h3><span class="muted sm">${ymLabel((S.mym || today).slice(0, 7))}</span></div>
+    <section class="card"><div class="sec-h"><h2 class="h3">${t('My attendance')}</h2><span class="muted sm">${ymLabel((S.mym || today).slice(0, 7))}</span></div>
       <div class="tblw"><table class="tbl"><thead><tr><th>${t('Date')}</th><th>${t('In')}</th><th>${t('Out')}</th><th class="r">${t('Hours')}</th></tr></thead><tbody>
       ${[...days].reverse().map(x => `<tr><td>${dayName(new Date(x.date + 'T12:00').getDay(), true)}, ${+x.date.slice(8)}</td><td>${hm(x.inAt)}${isLate(x) ? ` <em class="late">${t('Late')}</em>` : ''}</td><td>${x.outAt ? hm(x.outAt) : x.date === today && x.inAt ? t('working') : '–'}</td><td class="r">${x.inAt ? durT(worked(x)) : x.v === 0 ? t('Absent') : '–'}</td></tr>`).join('') || `<tr><td colspan="4" class="empty">${t('Nothing this month yet.')}</td></tr>`}</tbody></table></div></section>`;
 }
@@ -6434,7 +6537,7 @@ async function lgDone(r) {
   S.unlocked = false; S.view = 'home'; LG.sent = null; LG.mode = 'pass';
   logIt('login', t('{x} signed in on this device', { x: SYNC.who() }));
   try { localStorage.removeItem(LOCAL_KEY); } catch (e) {}
-  render(); if (r === 'empty') firstConnectModal(); else toast(t('Welcome, {x}', { x: firstName() }));
+  render(); done(); if (r === 'empty') firstConnectModal(); else toast(t('Welcome, {x}', { x: firstName() }));
   if (isStaff()) meLoad();
 }
 const lgErr = e => /Invalid login|invalid_grant/.test(e.message) ? t('Wrong email or password.') : /not allowed|Signups|user not found|422/i.test(e.message) ? t('No account with that number or email. Ask the owner to add you.') : /expired|invalid/i.test(e.message) ? t('That code is wrong or has expired. Send a new one.') : t('Could not sign in: {m}', { m: e.message });
@@ -6485,6 +6588,87 @@ document.addEventListener('keydown', e => {
   e.preventDefault(); if (LG.mode !== 'otp') loginGo(); else if (LG.sent) otpGo(); else otpSend();
 });
 document.addEventListener('input', e => { if (e.target.id === 'lg-otp' && e.target.value.replace(/\D/g, '').length === 6) otpGo(); }); // phones fill the code in by themselves
+
+/* ================= motion: screens arrive, windows leave smoothly, numbers count up, a tick for things done =================
+   Everything here only adds classes or short-lived copies; the app's own state changes at once, so nothing waits for an animation.
+   Phones set to "reduce motion" get soft fades only (see 85-motion.css), and no counting. */
+const MOTION = { view: null, gated: null, trig: {} };
+const lessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const replay = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+const leaveCopy = (el, cls, ms) => { // a copy plays the leaving animation; the real element is already gone or reused
+  if (!el || el.hidden || !el.innerHTML.trim()) return;
+  const g = el.cloneNode(true); g.removeAttribute('id'); g.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  g.classList.add('ghost'); g.setAttribute('aria-hidden', 'true'); g.inert = true; document.body.appendChild(g);
+  let gone = false; const end = () => { if (!gone) { gone = true; g.remove(); } };
+  g.addEventListener('animationend', e => { if (e.target === g) end(); }); setTimeout(end, ms);
+};
+
+/* a new screen: blocks rise in one after another, figures count up */
+const _render = render;
+render = function () {
+  const r = _render.apply(this, arguments), g = gated(), changed = S.view !== MOTION.view || g !== MOTION.gated;
+  MOTION.view = S.view; MOTION.gated = g;
+  if (changed) {
+    const p = $('#page'); replay(p, 'enter'); replay($('#top'), 'enter');
+    clearTimeout(MOTION.t); MOTION.t = setTimeout(() => { p.classList.remove('enter'); $('#top').classList.remove('enter'); }, 900);
+    if (!lessMotion()) countUp($$('#page .kpi-v, #page .wkcard > b'));
+  }
+  return r;
+};
+function countUp(els) {
+  els.forEach(el => {
+    const txt = el.textContent, m = txt.match(/\d[\d,]*(\.\d+)?/); if (!m || el.children.length) return;
+    const target = parseFloat(m[0].replace(/,/g, '')), dec = (m[1] || '').length - (m[1] ? 1 : 0); if (!(target > 0)) return;
+    const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN'), pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length);
+    const t0 = performance.now(), dur = target > 50 ? 700 : 420;
+    const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3); if (!el.isConnected) return; el.textContent = pre + fmt(target * e) + post; if (k < 1) requestAnimationFrame(step); else el.textContent = txt; };
+    el.textContent = pre + fmt(0) + post; requestAnimationFrame(step);
+  });
+}
+
+/* windows: remember what opened them, leave with a quick animation, give focus back */
+const _overlay = overlay, _closeOv = closeOv;
+overlay = function (html, cls = '', id = '#ov') {
+  const a = document.activeElement, o = $(id);
+  if (a && a !== document.body && !o.contains(a)) MOTION.trig[id] = a;
+  return _overlay.apply(this, arguments);
+};
+closeOv = function (id = '#ov') {
+  const o = $(id); if (o && !o.hidden) leaveCopy(o, 'ghost', 260);
+  const r = _closeOv.apply(this, arguments), back = MOTION.trig[id]; delete MOTION.trig[id];
+  if (back && back.isConnected && back.offsetParent !== null && (id === '#ov2' || $('#ov2').hidden)) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+  return r;
+};
+
+/* messages: slide up, tick draws itself, slide away */
+toast = function (m) {
+  const e = $('#toast'); clearTimeout(tt0);
+  if (!e.hidden) leaveCopy(e, 'ghost', 220);
+  e.innerHTML = `<i>${ic('check')}</i><span>${esc(m)}</span>`; e.setAttribute('role', 'status'); e.hidden = false; replay(e, 'in');
+  tt0 = setTimeout(() => { leaveCopy(e, 'ghost', 220); e.hidden = true; }, 3000);
+};
+
+/* done: the big tick for a saved sale, a payment, a check-in or a sign-in */
+function done() {
+  $$('.done').forEach(d => d.remove());
+  const d = document.createElement('div'); d.className = 'done'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<span><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span>';
+  document.body.appendChild(d);
+  setTimeout(() => { d.classList.add('out'); let gone = false; const end = () => { if (!gone) { gone = true; d.remove(); } }; d.addEventListener('animationend', end); setTimeout(end, 320); }, 820);
+}
+
+/* the bill: the total bumps when something is added, the new line glows briefly */
+const _renderBill = renderBill;
+renderBill = function () {
+  const r = _renderBill.apply(this, arguments), key = S.biz, after = (carts[key] || { lines: [] }).lines.length, before = MOTION.lines && MOTION.lines[key] !== undefined ? MOTION.lines[key] : after;
+  MOTION.lines = { ...(MOTION.lines || {}), [key]: after };
+  if (after > before && !lessMotion()) { replay($('#billbar'), 'bump'); const rows = $$('#bill .bl'); replay(rows[rows.length - 1], 'flashrow'); }
+  return r;
+};
+
+/* tables and grids that scroll sideways can be reached and scrolled with the keyboard */
+const _render2 = render;
+render = function () { const r = _render2.apply(this, arguments); requestAnimationFrame(() => $$('#page .tblw, #page .hmw').forEach(e => { if (e.scrollWidth > e.clientWidth + 2) { e.tabIndex = 0; e.setAttribute('role', 'region'); const h = e.closest('section, .card'), name = h && h.querySelector('h2, h3') ? h.querySelector('h2, h3').textContent.trim() : ''; e.setAttribute('aria-label', (name ? name + ' · ' : '') + t('Scroll sideways to see more')); } })); return r; };
 </script>
 </body>
 </html>

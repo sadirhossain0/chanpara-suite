@@ -25,7 +25,7 @@ async function clockNow(kind) {
   try {
     const pos = await here(), shop = PREFS.shopLoc;
     const r = await SYNC.http('/rest/v1/rpc/clock', { method: 'POST', body: { p_kind: kind, p_lat: pos ? pos.lat : null, p_lng: pos ? pos.lng : null, p_away: pos && shop ? metres(pos, shop) : null } });
-    toast(t(kind === 'in' ? 'Checked in at {t}' : 'Checked out at {t}', { t: hm(kind === 'in' ? r.inAt : r.outAt) }));
+    done(); toast(t(kind === 'in' ? 'Checked in at {t}' : 'Checked out at {t}', { t: hm(kind === 'in' ? r.inAt : r.outAt) }));
     await meLoad(); SYNC.sync && SYNC.sync();
   } catch (e) {
     const m = String(e.message || '');
@@ -36,7 +36,7 @@ async function clockNow(kind) {
 function staffHome() {
   const today = isoDay();
   if (!SYNC.on()) return `<section class="card clockcard"><span class="kpi-ic">${ic('lock')}</span><h2>${t('Sign in to start')}</h2><p class="muted">${t('Ask the owner for the setup code: in the owner app, Settings → Online database → Copy setup code for staff. Then sign in with your email and password.')}</p><button class="btn pri big" data-act="settings">${ic('unlock')}${t('Sign in')}</button></section>`;
-  if (!ME) { meLoad(); return `<section class="card clockcard"><p class="muted">${t('Loading…')}</p></section>`; }
+  if (!ME) { meLoad(); return `<section class="card"><div class="skel" role="status" aria-label="${t('Loading…')}"><i></i><i></i><i></i><i></i></div></section>`; }
   if (!ME.linked) return `<section class="card clockcard"><span class="kpi-ic" style="--k:var(--warn)">${ic('users')}</span><h2>${t('Almost ready')}</h2><p class="muted">${t('Your login is not linked to your name yet. Ask the owner to open Settings → Team and pick your name next to your email.')}</p><button class="btn" data-act="me-refresh">${ic('refresh')}${t('Check again')}</button></section>`;
   const days = ME.days || [], d = days.find(x => x.date === (ME.today || today)), inNow = d && d.inAt && !d.outAt;
   const mine = store.s.invoices.filter(i => i.date === today && i.by === SYNC.who() && !i.cancelled), sold = mine.reduce((a, i) => a + totals(i).total, 0);
@@ -51,7 +51,7 @@ function staffHome() {
       <div class="card kpi"><div class="kpi-l">${t('Late days')}</div><div class="kpi-v" style="color:${late ? 'var(--bad)' : 'inherit'}">${num(late)}</div><div class="kpi-s">${t('after {t}', { t: PREFS.startTime || '09:00' })}</div></div>
       <div class="card kpi"><div class="kpi-l">${t('Hours worked')}</div><div class="kpi-v">${Math.round(hrs / 3600000)}</div><div class="kpi-s">${t('this month')}</div></div></section>
     <section class="acts">${['sell', 'invoices'].map((k, i) => `<a href="#${k}" class="act ${i ? '' : 'main'}">${ic(i ? 'file' : 'plus')}<b>${t(i ? 'My sales today' : 'New sale')}</b><small>${i ? t('{n} bills · {a}', { n: num(mine.length), a: money(sold) }) : t('Make a bill')}</small></a>`).join('')}</section>
-    <section class="card"><div class="sec-h"><h3>${t('My attendance')}</h3><span class="muted sm">${ymLabel((S.mym || today).slice(0, 7))}</span></div>
+    <section class="card"><div class="sec-h"><h2 class="h3">${t('My attendance')}</h2><span class="muted sm">${ymLabel((S.mym || today).slice(0, 7))}</span></div>
       <div class="tblw"><table class="tbl"><thead><tr><th>${t('Date')}</th><th>${t('In')}</th><th>${t('Out')}</th><th class="r">${t('Hours')}</th></tr></thead><tbody>
       ${[...days].reverse().map(x => `<tr><td>${dayName(new Date(x.date + 'T12:00').getDay(), true)}, ${+x.date.slice(8)}</td><td>${hm(x.inAt)}${isLate(x) ? ` <em class="late">${t('Late')}</em>` : ''}</td><td>${x.outAt ? hm(x.outAt) : x.date === today && x.inAt ? t('working') : '–'}</td><td class="r">${x.inAt ? durT(worked(x)) : x.v === 0 ? t('Absent') : '–'}</td></tr>`).join('') || `<tr><td colspan="4" class="empty">${t('Nothing this month yet.')}</td></tr>`}</tbody></table></div></section>`;
 }

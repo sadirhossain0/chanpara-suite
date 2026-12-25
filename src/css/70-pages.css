@@ -9,7 +9,7 @@
 .slowtag{font-size:12.5px;font-weight:600;color:var(--warn);margin:2px 0}
 .ring{grid-row:1/4;grid-column:2;align-self:start;border-radius:99px;background:var(--good-soft);color:var(--good);padding:4px 11px;white-space:nowrap}
 .ring svg{display:none}
-.ring span{display:block;font:600 13px var(--f-num)} .ring span small{font:500 11px var(--f-ui);color:inherit;opacity:.8}
+.ring span{display:block;font:600 13px var(--f-num)} .ring span small{font:500 11px var(--f-ui);color:inherit}
 .ring.low{background:var(--warn-soft);color:var(--warn)} .ring.out{background:var(--bad-soft);color:var(--bad)}
 .sft{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 16px;margin-top:auto;flex-wrap:wrap}
 .sft .p{font:600 16px var(--f-num)} .sft .p em{font:500 12px var(--f-ui);font-style:normal;color:var(--muted)}
@@ -198,3 +198,4 @@
   .upl{grid-template-columns:84px minmax(0,1fr)} .upl .pic{width:84px}
 }
 @media (max-width:520px){.sfph{height:88px}.sfph.round{flex-basis:88px}}
+@media (max-width:920px){.stafft .att{width:38px;height:38px}}
