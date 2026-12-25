@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.noscroll{overflow:hidden}
+html[data-text="l"] body{zoom:1.12} html[data-text="xl"] body{zoom:1.25}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+td,.num{font-variant-numeric:tabular-nums lining-nums}
+.ic{width:18px;height:18px;flex:none}
+.bn{font-family:var(--f-ui)}
+.muted{color:var(--muted)} .muted.sm{font-size:12.5px;margin:0}
+.disp{font-weight:700}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{display:block;font:700 20px/1 var(--f-ui);transform:translateY(2px)}
+.inl{display:inline-flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.hide-l{display:none}
+.flash{outline:2px solid var(--amb);outline-offset:3px;transition:outline-color 1.2s}
+.print-h{display:none}
+::selection{background:var(--amb);color:var(--amb-ink)}
+@media (prefers-reduced-motion:no-preference){
+  .ov{animation:fade .18s ease}
+  .modal{animation:pop .24s cubic-bezier(.2,.9,.3,1.1)}
+  .drawer{animation:slide .26s cubic-bezier(.2,.8,.2,1)}
+  @keyframes fade{from{opacity:0}}
+  @keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}}
+  @keyframes slide{from{transform:translateX(40px);opacity:0}}
+}

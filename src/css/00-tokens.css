@@ -1,0 +1,29 @@
+/* Chanpara design system ("Night Shift"): charcoal and amber. Dark is the default; light keeps the same amber.
+   One family for English and Bangla (Hind Siliguri). Figures that matter use a monospace for easy reading (JetBrains Mono). */
+:root{
+  --bg:#F5F4F1;--bg2:#ECEAE5;--card:#FFFFFF;--card2:#F7F6F3;--fill:#EFEDE8;
+  --ink:#17191C;--ink2:#3B3F45;--muted:#737880;--line:#E7E4DE;--line2:#D8D4CC;
+  --side:#15181B;--side2:#1E2226;--side3:#2A2410;--side-ink:#ECEAE6;--side-muted:#8A9099;--side-line:#262A2F;
+  --amb:#F5A524;--amb-ink:#1A1408;--amb-text:#A86600;--amb-soft:#FCEFD6;
+  --good:#15803D;--good-soft:#DCF3E4;--warn:#B45309;--warn-soft:#FDF0D8;--bad:#C2410C;--bad-soft:#FDE6DA;
+  --tim:#3B82F6;--fur:#D97706;
+  --sh1:0 1px 2px rgb(20 20 20 / .04);--sh2:0 8px 28px rgb(20 20 20 / .10);--sh3:0 30px 80px rgb(0 0 0 / .35);
+  --r:14px;--r-lg:18px;--r-xl:22px;
+  --f-ui:'Hind Siliguri','Noto Sans Bengali','Nirmala UI',system-ui,sans-serif;
+  --f-num:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --paper:#FFFFFF;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#0F1113;--bg2:#131619;--card:#171A1D;--card2:#1D2125;--fill:#1D2125;
+  --ink:#E8E6E1;--ink2:#C3C7CD;--muted:#8A9099;--line:#24282D;--line2:#30353B;
+  --side:#131619;--side2:#1D2125;--side3:#2A2410;--side-ink:#E8E6E1;--side-muted:#7D838B;--side-line:#24282D;
+  --amb:#F5A524;--amb-ink:#141414;--amb-text:#F5A524;--amb-soft:#2A2410;
+  --good:#4ADE80;--good-soft:#12301F;--warn:#FBBF24;--warn-soft:#33270F;--bad:#FB923C;--bad-soft:#3A1D14;
+  --tim:#60A5FA;--fur:#F5A524;
+  --sh1:none;--sh2:0 10px 30px rgb(0 0 0 / .45);
+  color-scheme:dark;
+}
+/* names the screens already use */
+:root{--acc:var(--amb-text);--acc2:var(--amb-text);--acc-soft:var(--amb-soft);--on:var(--amb-ink);
+  --gold:var(--amb);--gold2:var(--amb-text);--gold-soft:var(--amb-soft);--gold-ink:var(--ink2)}

@@ -1,0 +1,6 @@
+{
+  "version": "2.0",
+  "build": 20,
+  "date": "2026-11-26",
+  "notes": "New look: one clean design, dark by default, home with live figures and the week chart.\nRecords on each device now use the phone's real database, so the app stays fast for years.\nSoftware update in Settings: check, download and install new versions from inside the app.\nStaff form with father's and mother's names, NID, address and photos."
+}
