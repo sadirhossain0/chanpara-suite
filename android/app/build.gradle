@@ -1,0 +1,37 @@
+plugins { id 'com.android.application' }
+
+def ver = new groovy.json.JsonSlurper().parse(rootProject.file('../version.json'))
+
+android {
+    namespace 'com.chanpara.suite'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.chanpara.suite'
+        minSdk 24
+        targetSdk 34
+        versionCode ver.build as int     // same number the app's Software update uses
+        versionName ver.version
+    }
+    // One fixed key, kept with the project, so every future APK installs over the last one.
+    signingConfigs {
+        chanpara { storeFile rootProject.file('chanpara.keystore'); storePassword 'chanpara-app'; keyAlias 'chanpara'; keyPassword 'chanpara-app' }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.chanpara }
+        release { minifyEnabled false; signingConfig signingConfigs.chanpara }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
+}
+
+// Always ship the newest app: copy chanpara-suite.html and its build number into the APK before each build.
+tasks.register('copyWebApp', Copy) {
+    from(rootProject.file('../chanpara-suite.html')) { rename { 'index.html' } }
+    from(rootProject.file('../chanpara-build.txt')) { rename { 'build.txt' } }
+    into(file('src/main/assets/app'))
+}
+preBuild.dependsOn copyWebApp
