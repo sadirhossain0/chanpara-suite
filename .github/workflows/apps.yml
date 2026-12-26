@@ -6,6 +6,11 @@
 name: Build apps
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release tag to make, like v2.1 (leave empty for the "Latest build" pre-release)'
+        required: false
+        default: ''
   push:
     tags: ['v*']
 
@@ -13,7 +18,7 @@ permissions:
   contents: write
 
 env:
-  REL: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest-build' }}
+  REL: ${{ inputs.release || (startsWith(github.ref, 'refs/tags/') && github.ref_name) || 'latest-build' }}
   GH_TOKEN: ${{ github.token }}
 
 jobs:
@@ -25,6 +30,13 @@ jobs:
         run: |
           if [ "$REL" = latest-build ]; then T="Latest build"; P=--prerelease; else T="Chanpara ${REL#v}"; P=; fi
           gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --target "$GITHUB_SHA" $P --title "$T" --notes-file .github/release-notes.md
+      - name: Attach a signed APK from the release-apk branch, if there is one
+        run: |
+          if git fetch -q origin release-apk 2>/dev/null; then
+            git checkout -q FETCH_HEAD -- . && ls Chanpara-*.apk && gh release upload "$REL" Chanpara-*.apk --clobber
+          else echo "no release-apk branch"; fi
+      - name: Remove the old "Latest Mac build" page
+        run: gh release delete mac-latest --yes --cleanup-tag 2>/dev/null || true
 
   mac:
     needs: release
