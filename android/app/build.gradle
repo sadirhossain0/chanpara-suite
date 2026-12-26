@@ -15,13 +15,24 @@ android {
         versionCode ver.build as int     // same number the app's Software update uses
         versionName ver.version
     }
-    // One fixed key, kept with the project, so every future APK installs over the last one.
+    // The signing key is never in the code. It comes from (1) GitHub's secret storage when GitHub builds the app, or
+    // (2) android/keystore.properties on your own computer (not saved in git), with these lines:
+    //     storeFile=/full/path/to/chanpara-release.keystore
+    //     password=the password
+    // Every update must use the same key, or phones refuse to install it over the old app.
+    def keyProps = new Properties()
+    def keyFile = rootProject.file('keystore.properties')
+    if (keyFile.exists()) keyFile.withInputStream { keyProps.load(it) }
+    def keyPath = System.getenv('CHANPARA_KEYSTORE') ?: keyProps.getProperty('storeFile')
+    def keyPass = System.getenv('CHANPARA_KEYSTORE_PASSWORD') ?: keyProps.getProperty('password')
+    def haveKey = keyPath && keyPass && file(keyPath).exists()
     signingConfigs {
-        chanpara { storeFile rootProject.file('chanpara.keystore'); storePassword 'chanpara-app'; keyAlias 'chanpara'; keyPassword 'chanpara-app' }
+        if (haveKey) {
+            chanpara { storeFile file(keyPath); storePassword keyPass; keyAlias 'chanpara'; keyPassword keyPass }
+        }
     }
     buildTypes {
-        debug { signingConfig signingConfigs.chanpara }
-        release { minifyEnabled false; signingConfig signingConfigs.chanpara }
+        release { minifyEnabled false; if (haveKey) signingConfig signingConfigs.chanpara }   // without the key, the release APK is left unsigned
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = '17' }

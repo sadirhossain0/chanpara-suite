@@ -1,17 +1,34 @@
-# Builds the Mac app on GitHub's Mac computers (a Mac app can only be built on a Mac).
-# Start it by hand from the Actions tab ("Run workflow"), or by pushing a tag like v2.1.
-# The .dmg goes on the "Latest Mac build" release (Releases on the repository page), and on the release page for tags.
+# Builds Chanpara for Mac, Linux and Android and puts the files on a GitHub release.
+#   - Push a tag like v2.1  → a "Chanpara 2.1" release with all three apps.
+#   - Actions tab → "Build apps" → Run workflow  → the "Latest build" pre-release is refreshed.
+# Android is built only when the signing key is saved in Settings → Secrets and variables → Actions
+# (ANDROID_KEYSTORE_B64 and ANDROID_KEYSTORE_PASSWORD); without it that job says so and skips.
 name: Build apps
 on:
   workflow_dispatch:
   push:
     tags: ['v*']
 
+permissions:
+  contents: write
+
+env:
+  REL: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest-build' }}
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the release page if it isn't there yet
+        run: |
+          if [ "$REL" = latest-build ]; then T="Latest build"; P=--prerelease; else T="Chanpara ${REL#v}"; P=; fi
+          gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --target "$GITHUB_SHA" $P --title "$T" --notes-file .github/release-notes.md
+
   mac:
+    needs: release
     runs-on: macos-latest
-    permissions:
-      contents: write
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -22,13 +39,47 @@ jobs:
           mac/build/Chanpara.app/Contents/MacOS/Chanpara & PID=$!
           sleep 8
           kill -0 $PID && echo "Chanpara is running" && kill $PID
-      - name: Put the .dmg on the "Latest Mac build" release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - run: gh release upload "$REL" Chanpara-*-mac.dmg --clobber
+
+  linux:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GTK 4 and WebKitGTK
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libwebkitgtk-6.0-dev libgtk-4-dev xvfb imagemagick
+      - name: Build the app and the .deb
+        run: make -C linux deb
+      - name: Run the Linux app checks
+        run: tests/linux/run.sh
+      - run: gh release upload "$REL" Chanpara-*-linux-amd64.deb --clobber
+
+  android:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KEY_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+      CHANPARA_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the signing key is saved
+        id: key
         run: |
-          gh release view mac-latest >/dev/null 2>&1 || gh release create mac-latest --target main --prerelease --title "Latest Mac build" --notes "Built from main by the Build apps workflow. Open the .dmg, drag Chanpara to Applications, then right-click Chanpara and choose Open the first time."
-          gh release upload mac-latest Chanpara-*-mac.dmg --clobber
-      - if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: Chanpara-*-mac.dmg
+          if [ -z "$KEY_B64" ] || [ -z "$CHANPARA_KEYSTORE_PASSWORD" ]; then
+            echo "::notice::Android skipped: save ANDROID_KEYSTORE_B64 and ANDROID_KEYSTORE_PASSWORD under Settings → Secrets and variables → Actions."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.key.outputs.ok == 'true'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - if: steps.key.outputs.ok == 'true'
+        name: Build and sign the APK
+        run: |
+          echo "$KEY_B64" | base64 -d > "$RUNNER_TEMP/chanpara.keystore"
+          export CHANPARA_KEYSTORE="$RUNNER_TEMP/chanpara.keystore"
+          cd android && ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk "../Chanpara-$(node -p "require('../version.json').version").apk"
+      - if: steps.key.outputs.ok == 'true'
+        run: gh release upload "$REL" Chanpara-*.apk --clobber

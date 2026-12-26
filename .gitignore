@@ -17,3 +17,6 @@ server/Chanpara Backup/
 tests/server/sample.json
 *.deb
 *.dmg
+android/keystore.properties
+*.keystore
+*.jks
