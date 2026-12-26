@@ -1115,6 +1115,20 @@ a.kpi:hover .kpi-v{text-decoration:underline;text-underline-offset:3px}
 .drawerc .dl input{min-height:40px}
 label.chk input[type=checkbox]{width:22px;height:22px}
 label.chk{min-height:40px;display:inline-flex;align-items:center;gap:8px}
+/* card buttons: secondary actions are quiet, the main one is a soft amber, so a page of cards isn't a wall of outlines and orange bars */
+.cact .btn:not(.pri),.kc .acts .btn:not(.pri){background:var(--fill);border-color:transparent;color:var(--ink2)}
+.cact .btn:not(.pri):hover,.kc .acts .btn:not(.pri):hover{background:var(--card2);color:var(--ink);border-color:var(--line2)}
+.cact .btn.pri{background:color-mix(in srgb,var(--amb) 16%,transparent);border-color:color-mix(in srgb,var(--amb) 35%,transparent);color:var(--amb-text);filter:none}
+.cact .btn.pri:hover{background:color-mix(in srgb,var(--amb) 26%,transparent)}
+.cst .ok b{color:var(--muted)}   /* nothing owed: no need to shout */
+/* delivery cards: wide enough that their buttons sit on one line */
+@media (min-width:641px){.dvgrid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}}
+/* new sale: the "+" on each wood is quiet until you point at the card (tapping anywhere on the card adds it) */
+.padd{background:rgb(255 255 255 / .9);color:#1A1408;box-shadow:0 2px 8px rgb(0 0 0 / .25)}
+.pcard:hover .padd,.pcard:focus-visible .padd{background:var(--amb)}
+/* small trend lines and meters inside a figure stay within it */
+.kpis>.kpi .spark{width:100%;margin:6px 0 0;height:28px}
+.kpis>.kpi .meterk{margin:8px 0 0;min-width:150px}
 
 /* ---------- printed paper: the invoice, job sheet, statement and price list. Kept exactly as they print today. ---------- */
 .pic{position:relative;justify-self:end;width:200px;aspect-ratio:1;border-radius:50%;overflow:hidden;background-size:cover;background-position:center;display:grid;place-items:center;color:#FFF1DE}
@@ -4211,7 +4225,7 @@ PAGES.deliveries = function () {
   const card = d => { const inv = store.s.invoices.find(i => i.id === d.invoiceId) || { lines: [], customer: {}, no: '' }, late = d.date < today && d.status !== 'delivered', next = d.status === 'scheduled' ? 'Out for delivery' : d.status === 'out' ? 'Mark delivered' : null;
     return kcard(`<div class="kt"><span class="no">${inv.no} · ${bizShort(d.biz)}</span><span class="stp ${late ? 'late' : d.status}">${late ? t('Late') : t(DV_ST.find(s => s[0] === d.status)[1])}</span></div>
       <b>${esc(isWalkIn(inv.customer.name) ? t('Walk-in customer') : cName(inv.customer))}</b>
-      <div class="meta"><span>${ic('clock')}${t(d.slot)}</span><span>${ic('truck')}${esc(d.driver || t('No driver yet'))}</span>${d.phone ? `<span class="ltr">${ic('phone')}${esc(d.phone)}</span>` : ''}${d.charge ? `<span>${ic('cash')}${money(d.charge)}</span>` : ''}</div>
+      <div class="meta"><span>${ic('clock')}${capF(t(d.slot))}</span><span>${ic('truck')}${esc(d.driver || t('No driver yet'))}</span>${d.phone ? `<span class="ltr">${ic('phone')}${esc(d.phone)}</span>` : ''}${d.charge ? `<span>${ic('cash')}${money(d.charge)}</span>` : ''}</div>
       <div class="meta"><span>${ic('pin')}${esc(d.address || '—')}</span></div>
       <div class="kn">${inv.lines.map(l => (l.qty > 1 ? num(l.qty) + ' × ' : '') + esc(lName(l))).join(', ')}${d.note ? ' · <i>' + esc(d.note) + '</i>' : ''}</div>
       <div class="acts">${next ? `<button class="btn sm pri" data-act="dv-next" data-id="${d.id}">${ic('next')}${t(next)}</button>` : ''}${d.status !== 'delivered' && d.phone ? `<button class="btn sm" data-act="dv-tell" data-id="${d.id}">${ic('wa')}${t(d.status === 'out' ? 'On the way message' : 'Confirm time')}</button>` : ''}<button class="btn sm" data-act="dv-edit" data-id="${d.id}" aria-label="${t('Edit')}" title="${t('Edit')}">${ic('edit')}</button><button class="btn sm" data-open="${d.invoiceId}" aria-label="${t('Invoice')}" title="${t('Invoice')}">${ic('file')}</button></div>`); };
