@@ -37,6 +37,25 @@
 .pinin{display:grid;gap:8px;justify-items:center}
 .lockrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card2)}
 .lockrow span{display:grid;gap:2px}
+/* to-do first home */
+.hhome{display:grid;gap:18px;max-width:880px}
+.hstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.hfig{display:flex;align-items:center;min-height:40px;gap:8px;color:var(--muted);text-decoration:none;font-size:14px}
+.hfig b{font:600 17px var(--f-num);color:var(--ink);letter-spacing:-.01em}
+.hfig b.txt{font:600 16px var(--f-ui);letter-spacing:0}
+.hfig b.amb{color:var(--amb-text)} .hfig b.warn{color:var(--warn)}
+.hfig:hover b{text-decoration:underline;text-underline-offset:3px}
+.hstrip-x{margin-left:auto;display:flex;gap:8px}
+.htoday .sec-h{flex-wrap:wrap;gap:10px}
+.htoday .todo{padding:0 20px 12px}
+.htoday .td{grid-template-columns:38px minmax(0,1fr) auto;align-items:center;padding:14px 0}
+.htoday .td>.ic{width:38px;height:38px;padding:9px}
+.htoday .td b{font-size:15px}
+.htoday .td>.btn{grid-column:auto;margin:0}
+.htoday .td.done>.ic{color:var(--good)}
+.htoday .td.done{cursor:default} .htoday .td.done[data-open]{cursor:pointer}
+@media (max-width:640px){.hstrip{gap:6px 18px}.hstrip-x{display:none}.htoday .todo{padding:0 14px 8px}
+  .htoday .td{grid-template-columns:34px minmax(0,1fr)}.htoday .td>.btn{grid-column:2;justify-self:start}}
 /* owner overview pieces */
 .hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:24px 28px;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line)}
 .hero .o1,.hero .o2,.hero .o3,.hero .o4{display:none}

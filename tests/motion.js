@@ -14,8 +14,8 @@ const PAGES = ['home', 'sell', 'invoices', 'deliveries', 'jobs', 'stock', 'custo
     ok(!wide.length, `${name}: all ${PAGES.length} screens open with no sideways scrolling ${wide.join(', ')}`);
     await p.evaluate(() => location.hash = 'home'); await p.waitForTimeout(80);
     ok(await p.evaluate(() => $('#page').classList.contains('enter')), `${name}: changing screen plays the arrival animation`);
-    const kpi = await p.evaluate(() => { const e = $('.kpi-v'); return e ? e.textContent : ''; }); await p.waitForTimeout(900);
-    const kpiEnd = await p.evaluate(() => $('.kpi-v').textContent), kpiReal = await p.evaluate(() => { const st = store.stats(S.biz); return money(st.today); });
+    const kpi = await p.evaluate(() => { const e = $('.hfig b, .kpi-v'); return e ? e.textContent : ''; }); await p.waitForTimeout(900);
+    const kpiEnd = await p.evaluate(() => $('.hfig b, .kpi-v').textContent), kpiReal = await p.evaluate(() => { const st = store.stats(S.biz); return money(st.today); });
     await p.evaluate(() => location.hash = 'stock'); const seen = []; for (let i = 0; i < 12; i++) { seen.push(...await p.evaluate(() => [...document.querySelectorAll('.kpi-v')].map(e => e.textContent))); await p.waitForTimeout(50); }
     ok(!seen.some(x => /-\d|-0/.test(x)), `${name}: counting never shows a minus sign (${seen.length} readings)`);
     await p.evaluate(() => location.hash = 'home'); await p.waitForTimeout(1100);
@@ -55,7 +55,7 @@ const PAGES = ['home', 'sell', 'invoices', 'deliveries', 'jobs', 'stock', 'custo
   const anims = await r.evaluate(() => [...document.querySelectorAll('#page *')].map(e => getComputedStyle(e).animationName).filter(n => n && n !== 'none'));
   ok(anims.length > 0 && anims.every(n => n === 'fadein'), 'reduce motion: screens only fade (' + [...new Set(anims)].join(',') + ')');
   await r.evaluate(() => location.hash = 'home'); await r.waitForTimeout(30);
-  const v = await r.evaluate(() => $('.kpi-v').textContent), real = await r.evaluate(() => money(store.stats(S.biz).today));
+  const v = await r.evaluate(() => $('.hfig b, .kpi-v').textContent), real = await r.evaluate(() => money(store.stats(S.biz).today));
   ok(v === real, 'reduce motion: figures show straight away, no counting');
   await r.click('#setbtn2'); await r.waitForTimeout(60);
   ok(await r.evaluate(() => getComputedStyle($('#ov .modal')).animationName === 'fadein'), 'reduce motion: windows fade instead of sliding');

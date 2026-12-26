@@ -485,6 +485,25 @@ dl.calc dd{margin:0;text-align:right;font-weight:600;font-family:var(--f-num);fo
 .pinin{display:grid;gap:8px;justify-items:center}
 .lockrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card2)}
 .lockrow span{display:grid;gap:2px}
+/* to-do first home */
+.hhome{display:grid;gap:18px;max-width:880px}
+.hstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+.hfig{display:flex;align-items:center;min-height:40px;gap:8px;color:var(--muted);text-decoration:none;font-size:14px}
+.hfig b{font:600 17px var(--f-num);color:var(--ink);letter-spacing:-.01em}
+.hfig b.txt{font:600 16px var(--f-ui);letter-spacing:0}
+.hfig b.amb{color:var(--amb-text)} .hfig b.warn{color:var(--warn)}
+.hfig:hover b{text-decoration:underline;text-underline-offset:3px}
+.hstrip-x{margin-left:auto;display:flex;gap:8px}
+.htoday .sec-h{flex-wrap:wrap;gap:10px}
+.htoday .todo{padding:0 20px 12px}
+.htoday .td{grid-template-columns:38px minmax(0,1fr) auto;align-items:center;padding:14px 0}
+.htoday .td>.ic{width:38px;height:38px;padding:9px}
+.htoday .td b{font-size:15px}
+.htoday .td>.btn{grid-column:auto;margin:0}
+.htoday .td.done>.ic{color:var(--good)}
+.htoday .td.done{cursor:default} .htoday .td.done[data-open]{cursor:pointer}
+@media (max-width:640px){.hstrip{gap:6px 18px}.hstrip-x{display:none}.htoday .todo{padding:0 14px 8px}
+  .htoday .td{grid-template-columns:34px minmax(0,1fr)}.htoday .td>.btn{grid-column:2;justify-self:start}}
 /* owner overview pieces */
 .hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:24px 28px;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line)}
 .hero .o1,.hero .o2,.hero .o3,.hero .o4{display:none}
@@ -1056,6 +1075,26 @@ dl.calc dd{margin:0;text-align:right;font-weight:600;font-family:var(--f-num);fo
   .ov.ghost>.modal,.ov.ghost>.drawer,.toast.ghost,.done.out span{animation:fadeout 140ms linear forwards}
   .skel i{animation:none}
   .pcard:hover{transform:none} .pcard:hover .padd{transform:none}
+}
+
+/* ---------- minimal: figures are a quiet strip, not a wall of boxes (applies to every page) ---------- */
+.kpis,.kpis.three,.kpis.five{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:flex-start}
+.kpis>.kpi.card{background:none;border:0;box-shadow:none;border-radius:0;padding:0;min-width:0;overflow:visible}
+.kpis>.kpi .kpi-top{display:none}
+.kpis>.kpi .kpi-l{padding-right:0;font-size:13px}
+.kpis>.kpi .kpi-v,.kpis.five>.kpi .kpi-v{font-size:20px;margin-top:0}
+.kpis>.kpi .kpi-s{font-size:12px;color:var(--dim,var(--muted))}
+a.kpi:hover .kpi-v{text-decoration:underline;text-underline-offset:3px}
+/* invoice filters: one row of pills */
+.itabs{gap:6px}
+.itab{display:inline-flex;align-items:baseline;gap:7px;border-radius:99px;padding:7px 14px;min-width:0}
+.itab small{font-size:13.5px} .itab b{font-size:14px} .itab em{display:none}
+.itab.on small{color:inherit}
+@media (max-width:640px){
+  .kpis,.kpis.three,.kpis.five{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  .kpis>.kpi .kpi-s{display:none}
+  .kpis>.kpi .kpi-v,.kpis.five>.kpi .kpi-v{font-size:18px}
+  .top .sub{display:none}   /* the Timber / Furniture switch already says which business */
 }
 
 /* ---------- printed paper: the invoice, job sheet, statement and price list. Kept exactly as they print today. ---------- */
@@ -2550,6 +2589,10 @@ const UIBN = {
 
 /* ================= Bangla text for quotes, purchases, staff, price list, owner section and online database ================= */
 Object.assign(UIBN, {
+  // home, to-do first
+  'To collect': 'আদায় বাকি', 'Low stock': 'মাল কম', 'Invoices today': 'আজকের বিল', 'Scan memo': 'মেমো স্ক্যান', 'To do': 'করতে হবে',
+  'Collect from {x}': '{x}-এর কাছে টাকা তুলুন', '{m} due': 'বাকি {m}', 'Bill {n} for {x}': '{x}-এর বিল {n}', 'Delivered to {x}': '{x}-কে ডেলিভারি হয়েছে',
+  'on credit': 'বাকিতে', 'paid': 'পরিশোধিত', 'Nothing finished yet today.': 'আজ এখনও কিছু শেষ হয়নি।', 'All done for today.': 'আজকের সব কাজ শেষ।',
   'A': 'অ', 'P': 'উ', 'A one-page PDF with pictures and prices': 'ছবি ও দামসহ এক পাতার PDF', 'Accept & take advance': 'রাজি হয়েছেন, অগ্রিম নিন', 'Accepted': 'রাজি হয়েছেন', 'Add another item': 'আরেকটি মাল যোগ করুন',
   'Add people in Supabase under Authentication → Add user. They show up here as counter staff. Pick each person\'s role.': 'Supabase-এ লোক যোগ করুন (Authentication → Add user)। তারা এখানে কাউন্টার স্টাফ হিসেবে আসবে; কে কী করতে পারবে বেছে দিন।',
   'Add product photo': 'মালের ছবি দিন', 'Add staff': 'স্টাফ যোগ করুন', 'Add supplier': 'সরবরাহকারী যোগ করুন', 'Add the items, then tap “Save as quote”': 'মাল যোগ করে “কোটেশন হিসেবে রাখুন” চাপুন', 'Advance': 'অগ্রিম',
@@ -3500,7 +3543,9 @@ function bindBars(boxSel, data) {
   box.addEventListener('pointerleave', () => { tip.hidden = true; $$('.bar', box).forEach(x => x.classList.remove('hov')); });
 }
 
-/* ================= home: four figures, quick work, the week and today's to-do ================= */
+/* ================= home: "to-do first" - a quiet strip of figures, then one list of what needs doing today ================= */
+// Big boxes, shortcut tiles, the week chart and recent invoices left Home: they live on Invoices, Reports and the owner Overview.
+let HDUE = [];   // customers shown with a "Remind" button, so the button can find them
 function homeTodo(ws) {
   const today = isoDay(), todo = [];
   store.s.deliveries.filter(d => d.date <= today && d.status !== 'delivered').sort((a, b) => SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot)).forEach(d => { const inv = store.s.invoices.find(i => i.id === d.invoiceId); if (!inv || ws) return;
@@ -3508,36 +3553,39 @@ function homeTodo(ws) {
   if (S.biz === 'timber') store.s.jobs.filter(j => j.status === 'ready').forEach(j => todo.push(`<div class="td">${ic('saw')}<span><b>${t('{x} can pick up their timber', { x: esc(cName(j.customer)) })}</b><small>${j.no} · ${num(j.cft)} ${unitT('CFT')}</small></span><button class="btn sm" data-act="job-tell" data-id="${j.id}">${ic('wa')}${t('Tell customer')}</button></div>`));
   store.s.orders.filter(o => o.status !== 'done' && o.status !== 'ready' && o.due <= plus(today, 2)).forEach(o => todo.push(`<div class="td">${ic('hammer')}<span><b>${esc(o.title)}</b><small>${o.due < today ? `<em class="late">${t('Late')}</em> · ` : ''}${t('Ready by {d}', { d: dateT(o.due) })} · ${esc(o.carpenter || '')} · ${o.no}</small></span><button class="btn sm" data-act="wo-sheet" data-id="${o.id}">${ic('print')}${t('Job sheet')}</button></div>`));
   if (!ws) store.s.quotes.filter(q => q.status === 'open' && q.biz === S.biz && q.valid >= today && q.valid <= plus(today, 3)).forEach(q => todo.push(`<div class="td">${ic('file')}<span><b>${t('Follow up quote {n}', { n: q.no })}</b><small>${esc(cName(q.customer))} · ${t('Valid until')} ${dateT(q.valid)}</small></span><button class="btn sm" data-quote="${q.id}">${t('Open')}</button></div>`));
+  HDUE = [];
+  if (!ws && ownerOpen()) { HDUE = store.customers(S.biz).filter(c => c.due > 0 && !isWalkIn(c.name)).sort((a, b) => b.due - a.due).slice(0, 3);
+    HDUE.forEach((c, k) => todo.push(`<div class="td">${ic('wallet')}<span><b>${t('Collect from {x}', { x: esc(cName(c)) })}</b><small>${t('{m} due', { m: money(c.due) })}${c.phone ? ' · ' + esc(c.phone) : ''}</small></span><button class="btn sm" data-act="home-remind" data-k="${k}">${ic('wa')}${t('Remind')}</button></div>`)); }
   const low = store.stats(S.biz).low.length;
   if (low && !ws) todo.push(`<div class="td">${ic('alert')}<span><b>${t('{n} items running low', { n: low })}</b><small>${t('Order more or receive stock')}</small></span><a class="btn sm" href="#stock">${t('Stock')}</a></div>`);
   return todo;
 }
-function weekCard() {
-  if (!ownerRole()) return '';
-  if (!ownerOpen()) return `<section class="card wkcard"><small>${t('Sales this week')}</small><b>৳ ••••••</b><p class="muted sm" style="margin:6px 0 12px">${t('Only the owner can see money totals.')}</p><a class="btn sm ownbtn" href="#overview">${ic('lock')}${t('Owner section')}</a></section>`;
-  const sr = store.stats(S.biz).series, wk = sr.slice(-7), before = sr.slice(0, 7), sum = a => a.reduce((s, d) => s + d.total, 0), now = sum(wk), prev = sum(before);
-  const pct = prev ? Math.round((now - prev) / prev * 100) : 0, mx = Math.max(1, ...wk.map(d => d.total));
-  return `<section class="card wkcard"><div class="wkh"><small>${t('Sales this week')}</small><a class="lnk ownbtn" href="#overview">${ic('unlock')}${t('Owner section')}</a></div><b>${money(now)}</b>${prev ? `<span class="${pct >= 0 ? 'up' : 'down'}">${pct >= 0 ? '▲' : '▼'} ${t('{n}% on last week', { n: Math.abs(pct) })}</span>` : ''}
-    <div class="wk">${wk.map((d, i) => `<div class="${i === wk.length - 1 ? 'hi' : ''}" title="${dateT(d.day)}: ${money(d.total)}"><i style="height:${Math.max(4, Math.round(d.total / mx * 100))}%"></i><small>${dayName(new Date(d.day + 'T12:00').getDay(), true)}</small></div>`).join('')}</div></section>`;
+// What was finished today: bills made and deliveries handed over.
+function homeDone(ws) {
+  const today = isoDay(), done = [], own = ownerOpen() && !ws;
+  if (!ws) store.invoices(S.biz).filter(i => i.date === today && i.status !== 'cancelled').forEach(i => done.push(`<div class="td done" data-open="${i.id}">${ic('check')}<span><b>${t('Bill {n} for {x}', { n: i.no, x: esc(isWalkIn(i.customer.name) ? t('Walk-in customer') : cName(i.customer)) })}</b><small>${own ? money(totals(i).total) + ' · ' : ''}${totals(i).due > 0 ? t('on credit') : t('paid')}</small></span></div>`));
+  if (!ws) store.s.deliveries.filter(d => d.status === 'delivered' && d.date === today).forEach(d => { const inv = store.s.invoices.find(i => i.id === d.invoiceId); if (inv) done.push(`<div class="td done">${ic('check')}<span><b>${t('Delivered to {x}', { x: esc(cName(inv.customer)) })}</b><small>${d.deliveredAt ? d.deliveredAt + ' · ' : ''}${inv.no}</small></span></div>`); });
+  return done;
 }
 PAGES.home = function () {
   const bd = badges(), ws = roleNow() === 'workshop', own = ownerOpen() && !ws, st = store.stats(S.biz);
-  const tile = (href, icn, label, sub, cls = '', act = '') => `<${href ? `a href="#${href}"` : `button data-act="${act}"`} class="act ${cls}">${ic(icn)}<b>${label}</b><small>${sub || '&nbsp;'}</small></${href ? 'a' : 'button'}>`;
-  const kpi = (l, v, s, k, icn, href) => `<a class="card kpi" href="#${href}" style="text-decoration:none;color:inherit"><div class="kpi-top"><span class="kpi-ic" style="--k:${k}">${ic(icn)}</span></div><div class="kpi-l">${l}</div><div class="kpi-v">${v}</div><div class="kpi-s">${s}</div></a>`;
-  const lowNames = st.low.slice(0, 2).map(it => iName(it)).join(', ');
-  const kpis = `<section class="kpis">${own ? kpi(t("Today's sales"), money(st.today), t('{n} invoices', { n: st.todayN }), 'var(--amb)', 'cash', 'invoices') : kpi(t('Invoices today'), num(st.todayN), t('made so far'), 'var(--amb)', 'file', 'invoices')}
-    ${own ? kpi(t('To collect'), money(st.due), t('{n} customers', { n: bd.customers }), 'var(--bad)', 'wallet', 'customers') : kpi(t('Deliveries'), num(bd.deliveries), t('to do today'), 'var(--tim)', 'truck', 'deliveries')}
-    ${kpi(t(navLabel('jobs')), num(bd.jobs || 0), t(S.biz === 'timber' ? 'ready for pickup' : 'due in the next 2 days'), 'var(--good)', navIcon('jobs'), 'jobs')}
-    ${kpi(t('Low stock'), t('{n} items', { n: st.low.length }), lowNames ? esc(lowNames) : t('All good'), 'var(--warn)', 'alert', 'stock')}</section>`;
-  const acts = `<section class="acts">${ws ? tile('jobs', navIcon('jobs'), t(navLabel('jobs')), t('{n} need attention', { n: bd.jobs || 0 }), 'main') + tile('stock', 'box', t('Stock'), t('Check or receive stock'))
-    : tile('sell', 'plus', t('New sale'), t('Make a bill'), 'main') + tile('customers', 'wallet', t('Collect a due'), bd.customers ? t('{n} customers owe money', { n: bd.customers }) : '') + tile('jobs', navIcon('jobs'), t(navLabel('jobs')), bd.jobs ? t('{n} need attention', { n: bd.jobs }) : '')
-      + tile('deliveries', 'truck', t('Deliveries'), bd.deliveries ? t('{n} to do today', { n: bd.deliveries }) : t('Nothing due today')) + tile('stock', 'recv', t('Stock'), t('Check or receive stock')) + tile('', 'search', t('Search'), t('Customer, invoice, item, setting…'), '', 'search')}</section>`;
-  const more = ws ? '' : `<div class="moretools"><span>${t('More tools')}</span><button data-act="go-quote">${ic('file')}${t('Make a quote')}</button><button data-act="scan-memo">${ic('image')}${t('Scan paper memo')}</button><a href="#logbook">${ic('ruler')}${t('Log book')}</a><a href="#catalogue">${ic('share')}${t('Price list')}</a></div>`;
-  const todo = homeTodo(ws);
-  const recent = ws ? '' : `<section class="card recent"><div class="sec-h"><h2 class="h3">${t('Recent invoices')}</h2><a class="lnk" href="#invoices">${t('All invoices')} ${ic('chev')}</a></div>${invTable(store.invoices(S.biz).slice(0, 5))}</section>`;
-  return `<div class="homeg"><div class="hmain">${kpis}${acts}${more}${recent}</div>
-    <aside class="hrail">${ws ? '' : weekCard()}<section class="card todocard"><div class="sec-h"><h2 class="h3">${t("Today's to-do")}</h2>${todo.length ? `<span class="hcount">${num(todo.length)}</span>` : ''}</div><div class="todo">${todo.join('') || `<p class="empty">${t('Nothing pending.')}</p>`}</div></section></aside></div>`;
+  const fig = (l, v, href, cls = '') => `<a class="hfig" href="#${href}"><span>${l}</span><b class="${cls}">${v}</b></a>`;
+  const strip = `<div class="hstrip">${ws ? fig(t(navLabel('jobs')), num(bd.jobs || 0), 'jobs') + fig(t('Low stock'), t('{n} items', { n: st.low.length }), 'stock', st.low.length ? 'warn txt' : 'txt')
+    : (own ? fig(t('Sales today'), money(st.today), 'invoices') + fig(t('To collect'), money(st.due), 'customers', st.due ? 'amb' : '') : fig(t('Invoices today'), num(st.todayN), 'invoices') + fig(t('Deliveries'), num(bd.deliveries || 0), 'deliveries'))
+      + fig(t('Low stock'), t('{n} items', { n: st.low.length }), 'stock', st.low.length ? 'warn txt' : 'txt')}
+    ${ws ? '' : `<span class="hstrip-x"><button class="btn sm" data-act="scan-memo">${ic('image')}${t('Scan memo')}</button><button class="btn sm" data-act="go-quote">${ic('file')}${t('Quote')}</button></span>`}</div>`;
+  const todo = homeTodo(ws), done = homeDone(ws), tab = S.htab === 'done' ? 'done' : 'todo', list = tab === 'done' ? done : todo;
+  const seg = `<div class="seg2 htabs" role="tablist">${[['todo', 'To do', todo.length], ['done', 'Done', done.length]].map(([k, l, n]) => `<button role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-act="htab" data-k="${k}">${t(l)} <span class="hcount">${num(n)}</span></button>`).join('')}</div>`;
+  const empty = tab === 'done' ? t('Nothing finished yet today.') : t('All done for today.');
+  return `<div class="hhome">${strip}<section class="card htoday"><div class="sec-h"><h2 class="h3">${t('Today')}</h2>${seg}</div>
+    <div class="todo">${list.join('') || `<p class="empty">${empty}</p>`}</div></section></div>`;
 };
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  if (a.dataset.act === 'htab') { S.htab = a.dataset.k; render(); }
+  if (a.dataset.act === 'home-remind') { const cu = HDUE[+a.dataset.k]; if (!cu) return;
+    waBn(cu.phone, `প্রিয় ${cu.nameBn || toBangla(cu.name)},\n${BIZ[S.biz].bn}-এ আপনার বাকি ${toBn(money(cu.due))}। সুবিধামতো সময়ে পরিশোধ করার অনুরোধ রইল।\nধন্যবাদ। মোবাঃ ${toBn(OWNER.mobile)}`); }
+});
 
 /* ================= owner overview (the full dashboard) ================= */
 PAGES.overview = function () {
@@ -6613,7 +6661,7 @@ render = function () {
   if (changed) {
     const p = $('#page'); replay(p, 'enter'); replay($('#top'), 'enter');
     clearTimeout(MOTION.t); MOTION.t = setTimeout(() => { p.classList.remove('enter'); $('#top').classList.remove('enter'); }, 900);
-    if (!lessMotion()) countUp($$('#page .kpi-v, #page .wkcard > b'));
+    if (!lessMotion()) countUp($$('#page .kpi-v, #page .hfig b:not(.txt)'));
   }
   return r;
 };

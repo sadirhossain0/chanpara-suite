@@ -20,7 +20,7 @@ render = function () {
   if (changed) {
     const p = $('#page'); replay(p, 'enter'); replay($('#top'), 'enter');
     clearTimeout(MOTION.t); MOTION.t = setTimeout(() => { p.classList.remove('enter'); $('#top').classList.remove('enter'); }, 900);
-    if (!lessMotion()) countUp($$('#page .kpi-v, #page .wkcard > b'));
+    if (!lessMotion()) countUp($$('#page .kpi-v, #page .hfig b:not(.txt)'));
   }
   return r;
 };

@@ -1,0 +1,19 @@
+/* ---------- minimal: figures are a quiet strip, not a wall of boxes (applies to every page) ---------- */
+.kpis,.kpis.three,.kpis.five{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:flex-start}
+.kpis>.kpi.card{background:none;border:0;box-shadow:none;border-radius:0;padding:0;min-width:0;overflow:visible}
+.kpis>.kpi .kpi-top{display:none}
+.kpis>.kpi .kpi-l{padding-right:0;font-size:13px}
+.kpis>.kpi .kpi-v,.kpis.five>.kpi .kpi-v{font-size:20px;margin-top:0}
+.kpis>.kpi .kpi-s{font-size:12px;color:var(--dim,var(--muted))}
+a.kpi:hover .kpi-v{text-decoration:underline;text-underline-offset:3px}
+/* invoice filters: one row of pills */
+.itabs{gap:6px}
+.itab{display:inline-flex;align-items:baseline;gap:7px;border-radius:99px;padding:7px 14px;min-width:0}
+.itab small{font-size:13.5px} .itab b{font-size:14px} .itab em{display:none}
+.itab.on small{color:inherit}
+@media (max-width:640px){
+  .kpis,.kpis.three,.kpis.five{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+  .kpis>.kpi .kpi-s{display:none}
+  .kpis>.kpi .kpi-v,.kpis.five>.kpi .kpi-v{font-size:18px}
+  .top .sub{display:none}   /* the Timber / Furniture switch already says which business */
+}
