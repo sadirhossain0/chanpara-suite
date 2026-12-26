@@ -12,3 +12,6 @@ android/local.properties
 android/.gradle/
 android/app/build/
 android/build/
+server/config.json
+server/Chanpara Backup/
+tests/server/sample.json

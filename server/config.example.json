@@ -1,0 +1,10 @@
+{
+  "supabaseUrl": "https://YOUR-PROJECT.supabase.co",
+  "anonKey": "paste the anon public key from Supabase → Project settings → API",
+  "email": "owner@yourshop.com",
+  "password": "the owner's password in the app",
+  "folder": "C:/Users/YOU/Google Drive/My Drive/Chanpara Backup",
+  "pollSeconds": 10,
+  "port": 8080,
+  "serveApp": true
+}
