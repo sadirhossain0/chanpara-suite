@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;font-variant-numeric:tabular-nums}
 body.noscroll{overflow:hidden}
 html[data-text="l"] body{zoom:1.12} html[data-text="xl"] body{zoom:1.25}
 button,input,select,textarea{font:inherit;color:inherit}

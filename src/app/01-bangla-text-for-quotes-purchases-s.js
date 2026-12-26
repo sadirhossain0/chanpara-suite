@@ -3,7 +3,7 @@ Object.assign(UIBN, {
   // home, to-do first
   'To collect': 'আদায় বাকি', 'Low stock': 'মাল কম', 'Invoices today': 'আজকের বিল', 'Scan memo': 'মেমো স্ক্যান', 'To do': 'করতে হবে',
   'Collect from {x}': '{x}-এর কাছে টাকা তুলুন', '{m} due': 'বাকি {m}', 'Bill {n} for {x}': '{x}-এর বিল {n}', 'Delivered to {x}': '{x}-কে ডেলিভারি হয়েছে',
-  'on credit': 'বাকিতে', 'paid': 'পরিশোধিত', 'Nothing finished yet today.': 'আজ এখনও কিছু শেষ হয়নি।', 'All done for today.': 'আজকের সব কাজ শেষ।',
+  'Finished': 'শেষ', 'on credit': 'বাকিতে', 'paid': 'পরিশোধিত', 'Nothing finished yet today.': 'আজ এখনও কিছু শেষ হয়নি।', 'All done for today.': 'আজকের সব কাজ শেষ।',
   'A': 'অ', 'P': 'উ', 'A one-page PDF with pictures and prices': 'ছবি ও দামসহ এক পাতার PDF', 'Accept & take advance': 'রাজি হয়েছেন, অগ্রিম নিন', 'Accepted': 'রাজি হয়েছেন', 'Add another item': 'আরেকটি মাল যোগ করুন',
   'Add people in Supabase under Authentication → Add user. They show up here as counter staff. Pick each person\'s role.': 'Supabase-এ লোক যোগ করুন (Authentication → Add user)। তারা এখানে কাউন্টার স্টাফ হিসেবে আসবে; কে কী করতে পারবে বেছে দিন।',
   'Add product photo': 'মালের ছবি দিন', 'Add staff': 'স্টাফ যোগ করুন', 'Add supplier': 'সরবরাহকারী যোগ করুন', 'Add the items, then tap “Save as quote”': 'মাল যোগ করে “কোটেশন হিসেবে রাখুন” চাপুন', 'Advance': 'অগ্রিম',

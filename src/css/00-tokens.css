@@ -10,7 +10,7 @@
   --sh1:0 1px 2px rgb(20 20 20 / .04);--sh2:0 8px 28px rgb(20 20 20 / .10);--sh3:0 30px 80px rgb(0 0 0 / .35);
   --r:14px;--r-lg:18px;--r-xl:22px;
   --f-ui:'Hind Siliguri','Noto Sans Bengali','Nirmala UI',system-ui,sans-serif;
-  --f-num:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --f-num:'Chanpara Num','Hind Siliguri',system-ui,sans-serif;
   --paper:#FFFFFF;
   color-scheme:light;
 }

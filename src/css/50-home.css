@@ -38,7 +38,7 @@
 .lockrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card2)}
 .lockrow span{display:grid;gap:2px}
 /* to-do first home */
-.hhome{display:grid;gap:18px;max-width:880px}
+.hhome{display:grid;gap:18px}
 .hstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
 .hfig{display:flex;align-items:center;min-height:40px;gap:8px;color:var(--muted);text-decoration:none;font-size:14px}
 .hfig b{font:600 17px var(--f-num);color:var(--ink);letter-spacing:-.01em}
@@ -53,8 +53,13 @@
 .htoday .td b{font-size:15px}
 .htoday .td>.btn{grid-column:auto;margin:0}
 .htoday .td.done>.ic{color:var(--good)}
+.htoday .td.k-dv>.ic{color:var(--tim,#6FA8FF);background:color-mix(in srgb,var(--tim,#6FA8FF) 13%,transparent)}
+.htoday .td.k-sw>.ic,.htoday .td.k-wo>.ic{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+.htoday .td.k-du>.ic,.htoday .td.k-qt>.ic{color:var(--amb-text);background:color-mix(in srgb,var(--amb) 13%,transparent)}
+.htoday .td.k-lo>.ic{color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,transparent)}
 .htoday .td.done{cursor:default} .htoday .td.done[data-open]{cursor:pointer}
-@media (max-width:640px){.hstrip{gap:6px 18px}.hstrip-x{display:none}.htoday .todo{padding:0 14px 8px}
+@media (max-width:640px){.hstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}.hstrip-x{display:none}
+  .hfig{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;font-size:12.5px;min-height:44px}.hfig b{font-size:16px}.hfig b.txt{font-size:15px}.htoday .todo{padding:0 14px 8px}
   .htoday .td{grid-template-columns:34px minmax(0,1fr)}.htoday .td>.btn{grid-column:2;justify-self:start}}
 /* owner overview pieces */
 .hero{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:24px 28px;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line)}

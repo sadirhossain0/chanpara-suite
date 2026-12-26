@@ -17,3 +17,7 @@ a.kpi:hover .kpi-v{text-decoration:underline;text-underline-offset:3px}
   .kpis>.kpi .kpi-v,.kpis.five>.kpi .kpi-v{font-size:18px}
   .top .sub{display:none}   /* the Timber / Furniture switch already says which business */
 }
+/* comfortable tap sizes */
+.drawerc .dl input{min-height:40px}
+label.chk input[type=checkbox]{width:22px;height:22px}
+label.chk{min-height:40px;display:inline-flex;align-items:center;gap:8px}
