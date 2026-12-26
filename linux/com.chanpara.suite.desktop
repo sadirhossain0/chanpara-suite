@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Chanpara
+Name[bn]=চানপাড়া
+Comment=Invoices, stock and staff for Chanpara
+Exec=chanpara
+Icon=com.chanpara.suite
+Terminal=false
+Categories=Office;Finance;
+StartupWMClass=com.chanpara.suite

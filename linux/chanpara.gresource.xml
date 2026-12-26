@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/com/chanpara/suite">
+    <file alias="index.html">../chanpara-suite.html</file>
+    <file alias="build.txt">../chanpara-build.txt</file>
+  </gresource>
+</gresources>

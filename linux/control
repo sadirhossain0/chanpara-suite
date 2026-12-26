@@ -1,0 +1,11 @@
+Package: chanpara
+Version: @VERSION@
+Section: office
+Priority: optional
+Architecture: amd64
+Installed-Size: @SIZE@
+Depends: libgtk-4-1 (>= 4.10), libwebkitgtk-6.0-4 (>= 2.40)
+Maintainer: Chanpara <dev@example.invalid>
+Description: Chanpara invoicing and shop app
+ Sales, invoices, stock, customers, staff and reports for
+ M/S Chanpara Timber & Saw Mill and M/S Chanpara Door & Furniture.

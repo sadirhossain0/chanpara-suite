@@ -1,4 +1,7 @@
-plugins { id 'com.android.application' }
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
 
 def ver = new groovy.json.JsonSlurper().parse(rootProject.file('../version.json'))
 
@@ -21,6 +24,7 @@ android {
         release { minifyEnabled false; signingConfig signingConfigs.chanpara }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
 }
 
 dependencies {

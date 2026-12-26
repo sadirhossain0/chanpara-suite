@@ -7,7 +7,8 @@ try { Object.assign(UPD, JSON.parse(localStorage.getItem('chanpara-update') || '
 const updSave = () => { try { localStorage.setItem('chanpara-update', JSON.stringify({ latest: UPD.latest, checked: UPD.checked })); } catch (e) {} };
 const verName = (v = APP_VER) => `${v.version} (${t('build {n}', { n: v.build })})`;
 const updNewer = () => !!(UPD.latest && +UPD.latest.build > APP_VER.build);
-const inApp = () => !!(window.AndroidBridge && window.AndroidBridge.installUpdate);
+const NATIVE_APP = () => window.AndroidBridge || window.ChanparaNative; // the Android, Mac or Linux app
+const inApp = () => !!(NATIVE_APP() && NATIVE_APP().installUpdate);
 const sizeT = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
 async function updCheck(quiet) {
   if (!SYNC.on()) { UPD.err = 'offline'; return false; }
@@ -55,7 +56,7 @@ async function updInstall() {
     store.flush && await store.flush();
     if (inApp()) {
       if (btn) btn.innerHTML = ic('refresh') + t('Installing…');
-      const ok = window.AndroidBridge.installUpdate(r.html, +r.build);
+      const ok = await NATIVE_APP().installUpdate(r.html, +r.build);
       if (!ok) throw new Error(t('Could not install the update'));
       return; // the app restarts on the new version
     }

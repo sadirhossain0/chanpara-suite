@@ -15,3 +15,5 @@ android/build/
 server/config.json
 server/Chanpara Backup/
 tests/server/sample.json
+*.deb
+*.dmg
