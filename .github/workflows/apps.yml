@@ -64,7 +64,10 @@ jobs:
       - name: Build the app and the .deb
         run: make -C linux deb
       - name: Run the Linux app checks
-        run: tests/linux/run.sh
+        run: |
+          # Ubuntu 24.04 runners block the user namespaces WebKit's sandbox uses; allow them on this test machine.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          tests/linux/run.sh
       - run: gh release upload "$REL" Chanpara-*-linux-amd64.deb --clobber
 
   android:
