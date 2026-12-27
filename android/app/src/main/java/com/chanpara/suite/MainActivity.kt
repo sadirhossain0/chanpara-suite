@@ -134,10 +134,18 @@ class MainActivity : Activity() {
         assets.open("app/build.txt").bufferedReader().use { it.readText().trim().toInt() }
     } catch (e: Exception) { 0 }
 
+    /* auto rollback: a new version counts its starts ("updateTrial") until the page says it opened fine (-1).
+       Two starts without that and it is put aside, so the app goes back to the version it came with. */
     private fun startUrl(): String {
-        val installed = prefs().getInt("updateBuild", 0)
+        val p = prefs()
+        val installed = p.getInt("updateBuild", 0)
         val have = File(updateDir(), "index.html").exists()
-        return if (have && installed > bundledBuild()) UPDATED else START
+        if (!have || installed <= bundledBuild()) return START
+        val trial = p.getInt("updateTrial", -1)
+        if (trial < 0) return UPDATED
+        if (trial < 2) { p.edit().putInt("updateTrial", trial + 1).apply(); return UPDATED }
+        p.edit().putInt("rolledBack", installed).putInt("updateBuild", 0).putInt("updateTrial", -1).apply()
+        return START
     }
 
     /* ---------- photos: camera or gallery ---------- */
@@ -200,6 +208,13 @@ class MainActivity : Activity() {
     private inner class Bridge {
         @JavascriptInterface fun appBuild(): Int = bundledBuild()
 
+        /** The page opened fine: keep this version. Returns the build that had to be put aside earlier, or 0. */
+        @JavascriptInterface fun updateOk(): Int {
+            val p = prefs(); val rolled = p.getInt("rolledBack", 0)
+            p.edit().putInt("updateTrial", -1).remove("rolledBack").apply()
+            return rolled
+        }
+
         @JavascriptInterface fun installUpdate(html: String, build: Int): Boolean = try {
             val dir = updateDir()
             val tmp = File(dir, "index.html.part")
@@ -207,7 +222,7 @@ class MainActivity : Activity() {
             tmp.writeText(html, Charsets.UTF_8)
             if (dest.exists()) dest.delete()
             if (!tmp.renameTo(dest)) throw IOException("rename failed")
-            prefs().edit().putInt("updateBuild", build).apply()
+            prefs().edit().putInt("updateBuild", build).putInt("updateTrial", 0).apply()
             runOnUiThread {
                 Toast.makeText(this@MainActivity, "Chanpara updated", Toast.LENGTH_SHORT).show()
                 web.clearCache(false)

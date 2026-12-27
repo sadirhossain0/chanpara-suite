@@ -28,7 +28,7 @@ document.addEventListener('click', e => {
   const gi = x.closest('[data-goitem]'); if (gi) { $('#gres').hidden = true; $('#gq').value = ''; S.sf = 'all'; location.hash = 'stock'; setTimeout(() => receiveModal(gi.dataset.goitem), 60); return; }
   const ad = x.closest('[data-add]'); if (ad) { addItem(ad.dataset.add); return; }
   const filt = [['cat', 'cat'], ['istat', 'istat'], ['sf', 'sf'], ['cf', 'cf'], ['er', 'er'], ['ef', 'ef'], ['dv', 'dv'], ['df', 'df'], ['cs', 'cscope']];
-  for (const [attr, key] of filt) { const el = x.closest(`[data-${attr}]`); if (el && !el.matches('[data-act]')) { S[key] = el.dataset[attr]; if (attr === 'cat') { $$('[data-cat]').forEach(b => b.classList.toggle('on', b === el)); $('#pgrid').innerHTML = catalog(); } else render(); return; } }
+  for (const [attr, key] of filt) { const el = x.closest(`[data-${attr}]`); if (el && !el.matches('[data-act]')) { S[key] = el.dataset[attr]; if (attr === 'istat') S.ilim = 50; if (attr === 'cat') { $$('[data-cat]').forEach(b => b.classList.toggle('on', b === el)); $('#pgrid').innerHTML = catalog(); } else render(); return; } }
   const rr = x.closest('[data-rr]'); if (rr) { S.rr = +rr.dataset.rr; render(); return; }
   const rs = x.closest('[data-rs]'); if (rs) { S.rscope = rs.dataset.rs; render(); return; }
   const il = x.closest('[data-ilang]'); if (il) { const inv = store.s.invoices.find(v => v.id === S.openId); if (inv) { inv.lang = il.dataset.ilang; store.save(); refreshDoc(); $$('[data-ilang]').forEach(b => b.classList.toggle('on', b === il)); } return; }
@@ -141,7 +141,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('input', e => {
   const el = e.target, c = carts[S.biz];
   if (el.id === 'gq') return gsearch(el.value);
-  if (el.id === 'iq') { S.iq = el.value; $('#ilist').innerHTML = ilistHtml(); return; }
+  if (el.id === 'iq') { S.iq = el.value; S.ilim = 50; $('#ilist').innerHTML = ilistHtml(); return; }
   if (el.id === 'ps') { S.ps = el.value; $('#pgrid').innerHTML = catalog(); return; }
   if (el.dataset.s !== undefined && S.sheet) { S.sheet[el.dataset.s] = el.value; const it = store.item(S.sheet.itemId), v = sheetCFT(S.sheet); $('#sv').textContent = num(v) + ' ' + unitT('CFT'); $('#sa').textContent = money(v * it.rate); return; }
   if (el.id === 'rq') { const it = store.item($('[data-act=rcv-ok]').dataset.id); $('#rqa').textContent = num(it.stock + n0(el.value)) + ' ' + unitT(it.unit); return; }

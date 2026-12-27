@@ -9,6 +9,7 @@
  * Downloads/Chanpara, opening links in the browser or WhatsApp, copying, printing and installing updates.
  */
 #include <gtk/gtk.h>
+#include <glib/gstdio.h>
 #include <webkit/webkit.h>
 #include <string.h>
 #include <stdlib.h>
@@ -25,7 +26,8 @@ static const char *BRIDGE_JS =
   "    copy: text => call('copy', text),"
   "    print: title => call('print', title),"
   "    appBuild: () => call('appBuild'),"
-  "    installUpdate: (html, build) => call('installUpdate', html, String(build)) };"
+  "    installUpdate: (html, build) => call('installUpdate', html, String(build)),"
+  "    updateOk: () => call('updateOk') };"
   "})();";
 
 typedef struct {
@@ -53,11 +55,22 @@ static long installed_build(void) {
   return g_file_get_contents(p, &s, NULL, NULL) ? atol(s) : 0;
 }
 
+/* auto rollback: a new version counts its starts in update/trial until the page says it opened fine ("ok").
+   Two starts without that and it is put aside, so the app goes back to the version it came with. */
 static GBytes *page_bytes(void) {
-  g_autofree char *p = update_path("index.html");
+  g_autofree char *p = update_path("index.html"), *tp = update_path("trial");
   if (installed_build() > bundled_build() && g_file_test(p, G_FILE_TEST_EXISTS)) {
-    char *s = NULL; gsize n = 0;
-    if (g_file_get_contents(p, &s, &n, NULL)) return g_bytes_new_take(s, n);
+    g_autofree char *trial = NULL;
+    gboolean has = g_file_get_contents(tp, &trial, NULL, NULL);
+    long tries = has ? atol(trial) : 0;
+    if (!has || g_str_has_prefix(trial, "ok") || tries < 2) {
+      if (has && !g_str_has_prefix(trial, "ok")) { g_autofree char *nx = g_strdup_printf("%ld", tries + 1); g_file_set_contents(tp, nx, -1, NULL); }
+      char *s = NULL; gsize n = 0;
+      if (g_file_get_contents(p, &s, &n, NULL)) return g_bytes_new_take(s, n);
+    } else {
+      g_autofree char *rp = update_path("rolledback"), *bp = update_path("build.txt"), *num = g_strdup_printf("%ld", installed_build());
+      g_file_set_contents(rp, num, -1, NULL); g_remove(bp); g_remove(tp);
+    }
   }
   return g_resources_lookup_data("/com/chanpara/suite/index.html", 0, NULL);
 }
@@ -104,6 +117,7 @@ static gboolean install_update(const char *html, const char *build) {
   g_autofree char *page = update_path("index.html"), *num = update_path("build.txt");
   if (!g_file_set_contents(page, html, -1, NULL)) return FALSE;   /* written to a temporary file, then renamed */
   if (!g_file_set_contents(num, build ? build : "0", -1, NULL)) return FALSE;
+  { g_autofree char *tp = update_path("trial"); g_file_set_contents(tp, "0", -1, NULL); }
   webkit_web_view_load_uri(app.view, START_URI);                   /* restart on the new version */
   return TRUE;
 }
@@ -136,6 +150,11 @@ static gboolean on_message(WebKitUserContentManager *m, JSCValue *msg, WebKitScr
   } else if (!g_strcmp0(cmd, "installUpdate")) {
     g_autofree char *html = arg_str(args, 0), *build = arg_str(args, 1);
     result = jsc_value_new_boolean(ctx, install_update(html, build));
+  } else if (!g_strcmp0(cmd, "updateOk")) {   /* the page opened fine: keep this version; tell it if an earlier one was put aside */
+    g_autofree char *tp = update_path("trial"), *rp = update_path("rolledback"), *r = NULL;
+    if (g_file_test(tp, G_FILE_TEST_EXISTS)) g_file_set_contents(tp, "ok", -1, NULL);
+    long rolled = g_file_get_contents(rp, &r, NULL, NULL) ? atol(r) : 0; g_remove(rp);
+    result = jsc_value_new_number(ctx, (double) rolled);
   } else if (!g_strcmp0(cmd, "selftestDone") && g_getenv("CHANPARA_SELFTEST")) {  /* used only by tests/linux */
     g_autofree char *out = arg_str(args, 0);
     g_print("SELFTEST %s\n", out ? out : "{}");

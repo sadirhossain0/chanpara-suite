@@ -32,7 +32,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
   switch (a.dataset.act) {
     case 'pay-edit': { const id = a.dataset.id, k = +a.dataset.k; needPin(() => payEditModal(id, k), t('Needed to change a payment')); break; }
-    case 'apin-ok': { if (pinOk($('#apin').value)) pinDone(); else { $('#apinerr').textContent = t('Wrong PIN. Try again.'); $('#apin').value = ''; $('#apin').focus(); } break; }
+    case 'apin-ok': { if (pinOk($('#apin').value)) pinDone(); else { $('#apinerr').textContent = pinErr(); $('#apin').value = ''; $('#apin').focus(); } break; }
     case 'apin-new': { const v = $('#apin').value.trim(); if (!/^\d{4,8}$/.test(v)) { $('#apinerr').textContent = t('Use 4 to 8 digits'); break; } if (v !== $('#apin2').value.trim()) { $('#apinerr').textContent = t('The two PINs are not the same.'); break; } PREFS.pin = pinHash(v); savePrefs(); toast(t('Admin PIN saved')); pinDone(); break; }
     case 'pe-save': {
       const pe = S.pe, amt = Math.round(n0($('#pe-a').value)), d = $('#pe-d').value, err = $('#pe-err');

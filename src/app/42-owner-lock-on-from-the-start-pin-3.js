@@ -23,7 +23,7 @@ document.addEventListener('click', e => {
     }
     case 'pc-save': {
       const err = $('#pc-err'), nw = $('#pc-new').value.trim(), rep = $('#pc-rep').value.trim(), change = a.dataset.mode === 'change';
-      if (change && !pinOk($('#pc-old').value.trim())) { err.textContent = t('The current PIN is wrong.'); $('#pc-old').value = ''; $('#pc-old').focus(); break; }
+      if (change && !pinOk($('#pc-old').value.trim())) { err.textContent = pinErr('The current PIN is wrong.'); $('#pc-old').value = ''; $('#pc-old').focus(); break; }
       if (!/^\d{4,8}$/.test(nw)) { err.textContent = t('Use 4 to 8 digits'); break; }
       if (nw !== rep) { err.textContent = t('The two PINs are not the same.'); break; }
       PREFS.pin = pinHash(nw); try { localStorage.removeItem(PIN_KEY); } catch (er) {} savePrefs();

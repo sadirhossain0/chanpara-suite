@@ -20,7 +20,8 @@ let bridgeJS = """
     copy: text => call('copy', text),
     print: title => call('print', title),
     appBuild: () => call('appBuild'),
-    installUpdate: (html, build) => call('installUpdate', html, String(build)) };
+    installUpdate: (html, build) => call('installUpdate', html, String(build)),
+    updateOk: () => call('updateOk') };
 })();
 """
 
@@ -40,9 +41,22 @@ enum Store {
     static var bundledBuild: Int { number(at: Bundle.main.url(forResource: "build", withExtension: "txt")) }
     static var installedBuild: Int { number(at: updateDir.appendingPathComponent("build.txt")) }
 
+    /* auto rollback: a new version counts its starts in update/trial until the page says it opened fine ("ok").
+       Two starts without that and it is put aside, so the app goes back to the version it came with. */
+    static var trialFile: URL { updateDir.appendingPathComponent("trial") }
+    static var rolledFile: URL { updateDir.appendingPathComponent("rolledback") }
+    static func text(_ u: URL) -> String { ((try? String(contentsOf: u, encoding: .utf8)) ?? "").trimmingCharacters(in: .whitespacesAndNewlines) }
     static func page() -> Data? {
         let updated = updateDir.appendingPathComponent("index.html")
-        if installedBuild > bundledBuild, let d = try? Data(contentsOf: updated) { return d }
+        if installedBuild > bundledBuild, let d = try? Data(contentsOf: updated) {
+            let trial = text(trialFile)
+            if trial == "ok" || trial.isEmpty && !FileManager.default.fileExists(atPath: trialFile.path) { return d }
+            let n = Int(trial) ?? 0
+            if n < 2 { try? String(n + 1).write(to: trialFile, atomically: true, encoding: .utf8); return d }
+            try? String(installedBuild).write(to: rolledFile, atomically: true, encoding: .utf8)
+            try? FileManager.default.removeItem(at: updateDir.appendingPathComponent("build.txt"))
+            try? FileManager.default.removeItem(at: trialFile)
+        }
         guard let url = Bundle.main.url(forResource: "index", withExtension: "html") else { return nil }
         return try? Data(contentsOf: url)
     }
@@ -53,6 +67,7 @@ enum Store {
             try FileManager.default.createDirectory(at: updateDir, withIntermediateDirectories: true)
             try html.write(to: updateDir.appendingPathComponent("index.html"), atomically: true, encoding: .utf8)
             try build.write(to: updateDir.appendingPathComponent("build.txt"), atomically: true, encoding: .utf8)
+            try "0".write(to: trialFile, atomically: true, encoding: .utf8)
             return true
         } catch { return false }
     }
@@ -147,6 +162,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         case "installUpdate":
             let ok = Store.install(html: s(0), build: s(1)); replyHandler(ok, nil)
             if ok { DispatchQueue.main.async { self.web.load(URLRequest(url: startURL)) } }   // restart on the new version
+        case "updateOk":   // the page opened fine: keep this version; tell it if an earlier one had to be put aside
+            if FileManager.default.fileExists(atPath: Store.trialFile.path) { try? "ok".write(to: Store.trialFile, atomically: true, encoding: .utf8) }
+            let rolled = Int(Store.text(Store.rolledFile)) ?? 0
+            try? FileManager.default.removeItem(at: Store.rolledFile); replyHandler(rolled, nil)
         default: replyHandler(nil, nil)
         }
     }

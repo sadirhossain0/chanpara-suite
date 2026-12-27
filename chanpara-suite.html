@@ -1129,6 +1129,8 @@ label.chk{min-height:40px;display:inline-flex;align-items:center;gap:8px}
 /* small trend lines and meters inside a figure stay within it */
 .kpis>.kpi .spark{width:100%;margin:6px 0 0;height:28px}
 .kpis>.kpi .meterk{margin:8px 0 0;min-width:150px}
+/* "Show more" under long lists */
+.more-row{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;border-top:1px solid var(--line)}
 
 /* ---------- printed paper: the invoice, job sheet, statement and price list. Kept exactly as they print today. ---------- */
 .pic{position:relative;justify-self:end;width:200px;aspect-ratio:1;border-radius:50%;overflow:hidden;background-size:cover;background-position:center;display:grid;place-items:center;color:#FFF1DE}
@@ -2625,7 +2627,7 @@ Object.assign(UIBN, {
   // home, to-do first
   'To collect': 'আদায় বাকি', 'Low stock': 'মাল কম', 'Invoices today': 'আজকের বিল', 'Scan memo': 'মেমো স্ক্যান', 'To do': 'করতে হবে',
   'Collect from {x}': '{x}-এর কাছে টাকা তুলুন', '{m} due': 'বাকি {m}', 'Bill {n} for {x}': '{x}-এর বিল {n}', 'Delivered to {x}': '{x}-কে ডেলিভারি হয়েছে',
-  'Finished': 'শেষ', 'on credit': 'বাকিতে', 'paid': 'পরিশোধিত', 'Nothing finished yet today.': 'আজ এখনও কিছু শেষ হয়নি।', 'All done for today.': 'আজকের সব কাজ শেষ।',
+  'Finished': 'শেষ', 'Show {n} more': 'আরও {n}টি দেখুন', '{a} of {b}': '{b}টির মধ্যে {a}টি', 'Too many wrong tries. Wait {s} seconds.': 'অনেকবার ভুল হয়েছে। {s} সেকেন্ড অপেক্ষা করুন।', 'Version build {n} did not open properly, so Chanpara went back to the earlier version. Your records are safe.': 'নতুন ভার্সন (বিল্ড {n}) ঠিকমতো খোলেনি, তাই চানপাড়া আগের ভার্সনে ফিরে গেছে। আপনার সব হিসাব ঠিক আছে।', 'on credit': 'বাকিতে', 'paid': 'পরিশোধিত', 'Nothing finished yet today.': 'আজ এখনও কিছু শেষ হয়নি।', 'All done for today.': 'আজকের সব কাজ শেষ।',
   'A': 'অ', 'P': 'উ', 'A one-page PDF with pictures and prices': 'ছবি ও দামসহ এক পাতার PDF', 'Accept & take advance': 'রাজি হয়েছেন, অগ্রিম নিন', 'Accepted': 'রাজি হয়েছেন', 'Add another item': 'আরেকটি মাল যোগ করুন',
   'Add people in Supabase under Authentication → Add user. They show up here as counter staff. Pick each person\'s role.': 'Supabase-এ লোক যোগ করুন (Authentication → Add user)। তারা এখানে কাউন্টার স্টাফ হিসেবে আসবে; কে কী করতে পারবে বেছে দিন।',
   'Add product photo': 'মালের ছবি দিন', 'Add staff': 'স্টাফ যোগ করুন', 'Add supplier': 'সরবরাহকারী যোগ করুন', 'Add the items, then tap “Save as quote”': 'মাল যোগ করে “কোটেশন হিসেবে রাখুন” চাপুন', 'Advance': 'অগ্রিম',
@@ -3436,7 +3438,17 @@ const DEFAULT_PIN = '3669';
 const pinStored = () => { if (typeof PREFS.pin === 'string') return PREFS.pin; try { const old = localStorage.getItem(PIN_KEY); if (old) return old; } catch (e) {} return pinHash(DEFAULT_PIN); };
 const pinIsDefault = () => pinSet() && pinStored() === pinHash(DEFAULT_PIN);
 const pinSet = () => !!pinStored();
-const pinOk = v => !!v && pinHash(v) === pinStored();
+/* wrong PIN tries are counted (kept across restarts): after 5, wait 30 s, doubling each time up to 15 min */
+const PINT = (() => { try { return JSON.parse(localStorage.getItem('chanpara-pin-tries')) || { n: 0, until: 0 }; } catch (e) { return { n: 0, until: 0 }; } })();
+const pinWait = () => Math.max(0, Math.ceil((PINT.until - Date.now()) / 1000));
+const pinOk = v => {
+  if (!v || pinWait()) return false;
+  const ok = pinHash(v) === pinStored();
+  PINT.n = ok ? 0 : PINT.n + 1; PINT.until = !ok && PINT.n >= 5 ? Date.now() + Math.min(900, 30 * 2 ** (PINT.n - 5)) * 1000 : 0;
+  try { localStorage.setItem('chanpara-pin-tries', JSON.stringify(PINT)); } catch (e) {}
+  return ok;
+};
+const pinErr = (msg = 'Wrong PIN. Try again.') => pinWait() ? t('Too many wrong tries. Wait {s} seconds.', { s: pinWait() }) : t(msg);
 const roleNow = () => SYNC.role();
 const roleNav = () => roleNow() === 'workshop' ? ['home', 'jobs', 'stock'] : roleNow() === 'counter' ? ['home', 'sell', 'invoices', 'deliveries', 'jobs', 'stock', 'customers'] : NAV.map(n => n[0]);
 const ownerRole = () => ['owner', 'manager'].includes(roleNow());
@@ -3685,7 +3697,10 @@ function invTable(list) {
     return `<tr data-open="${i.id}" tabindex="0"><td class="no">${i.no}<small>${dateT(i.date)}</small></td><td><div class="who">${avatar(i.customer.name)}<div><b>${esc(isWalkIn(i.customer.name) ? t('Walk-in customer') : cName(i.customer))}</b><small>${esc(i.customer.phone)}</small></div></div></td><td class="hide-s">${itemsSummary(i)}${dv ? ` <span class="mini">${ic('truck')}</span>` : ''}${(i.designs || []).length ? ` <span class="mini">${ic('image')}</span>` : ''}</td><td class="r amt">${money(x.total)}</td><td class="r hide-s">${x.due ? `<b style="color:var(--bad)">${money(x.due)}</b>` : '<span class="muted">–</span>'}</td><td><span class="pill ${x.status}">${STATUS[x.status][S.ui]}</span></td><td class="hide-s chev">${ic('chev')}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function ilistHtml() {
-  if (S.istat !== 'quotes') return invTable(invFiltered());
+  if (S.istat !== 'quotes') { // 50 at a time, so a long history stays quick on a phone
+    const list = invFiltered(), lim = S.ilim || 50, rest = list.length - lim;
+    return invTable(list.slice(0, lim)) + (rest > 0 ? `<div class="more-row"><button class="btn" data-act="inv-more">${t('Show {n} more', { n: Math.min(50, rest) })}</button><small class="muted">${t('{a} of {b}', { a: lim, b: list.length })}</small></div>` : '');
+  }
   const q = S.iq.trim().toLowerCase();
   return quotesTable(store.s.quotes.filter(x => x.biz === S.biz && (!q || (x.no + ' ' + x.customer.name + ' ' + (x.customer.phone || '')).toLowerCase().includes(q))).sort((a, b) => b.date.localeCompare(a.date) || b.no.localeCompare(a.no)));
 }
@@ -3703,6 +3718,7 @@ PAGES.invoices = function () {
     <label class="fs">${ic('search')}<input id="iq" type="search" placeholder="${t('Name, mobile, invoice no. or item')}" value="${esc(S.iq)}" aria-label="${t('Search invoices')}"></label><button class="btn" data-act="scan-memo">${ic('image')}${t('Scan paper memo')}</button></div>
     <section class="card" id="ilist">${ilistHtml()}</section>`;
 };
+document.addEventListener('click', e => { const a = e.target.closest('[data-act=inv-more]'); if (!a) return; S.ilim = (S.ilim || 50) + 50; const el = $('#ilist'); if (el) el.innerHTML = ilistHtml(); });
 
 /* ================= the invoice paper (Bangla or English, prints well in black and white) ================= */
 const DT = {
@@ -4406,7 +4422,8 @@ function firstConnectModal() {
     <div class="mb"><button class="choice" data-act="ol-first" data-mode="clean"><b>${t('Start clean (recommended)')}</b><small>${t('Keeps your products and prices. Clears the sample sales, customers, expenses and staff. Stock starts at 0, ready for your real counts.')}</small></button>
       <button class="choice" data-act="ol-first" data-mode="all"><b>${t('Upload everything on this device')}</b><small>${t('Use this only if you have already been entering real sales on this device.')}</small></button><p class="berr" id="ol-ferr" style="padding:0"></p></div></div>`);
 }
-function readImage(file, max = 1200) { return new Promise(res => { const rd = new FileReader(); rd.onload = () => { const img = new Image(); img.onload = () => { const sc = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); res(cv.toDataURL('image/jpeg', .82)); }; img.onerror = () => res(null); img.src = rd.result; }; rd.onerror = () => res(null); rd.readAsDataURL(file); }); }
+// photos are saved as WebP (about a third smaller) where the device can make it, otherwise JPEG
+function readImage(file, max = 1200) { return new Promise(res => { const rd = new FileReader(); rd.onload = () => { const img = new Image(); img.onload = () => { const sc = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement('canvas'); cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); const w = cv.toDataURL('image/webp', .8); res(w.startsWith('data:image/webp') ? w : cv.toDataURL('image/jpeg', .82)); }; img.onerror = () => res(null); img.src = rd.result; }; rd.onerror = () => res(null); rd.readAsDataURL(file); }); }
 $('#photoin').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0], b = S.photoBiz; e.target.value = ''; if (!f || !b) return;
   const data = await readImage(f, 720); if (!data) return toast(t('That file is not a picture.'));
@@ -4482,7 +4499,7 @@ document.addEventListener('click', e => {
   const gi = x.closest('[data-goitem]'); if (gi) { $('#gres').hidden = true; $('#gq').value = ''; S.sf = 'all'; location.hash = 'stock'; setTimeout(() => receiveModal(gi.dataset.goitem), 60); return; }
   const ad = x.closest('[data-add]'); if (ad) { addItem(ad.dataset.add); return; }
   const filt = [['cat', 'cat'], ['istat', 'istat'], ['sf', 'sf'], ['cf', 'cf'], ['er', 'er'], ['ef', 'ef'], ['dv', 'dv'], ['df', 'df'], ['cs', 'cscope']];
-  for (const [attr, key] of filt) { const el = x.closest(`[data-${attr}]`); if (el && !el.matches('[data-act]')) { S[key] = el.dataset[attr]; if (attr === 'cat') { $$('[data-cat]').forEach(b => b.classList.toggle('on', b === el)); $('#pgrid').innerHTML = catalog(); } else render(); return; } }
+  for (const [attr, key] of filt) { const el = x.closest(`[data-${attr}]`); if (el && !el.matches('[data-act]')) { S[key] = el.dataset[attr]; if (attr === 'istat') S.ilim = 50; if (attr === 'cat') { $$('[data-cat]').forEach(b => b.classList.toggle('on', b === el)); $('#pgrid').innerHTML = catalog(); } else render(); return; } }
   const rr = x.closest('[data-rr]'); if (rr) { S.rr = +rr.dataset.rr; render(); return; }
   const rs = x.closest('[data-rs]'); if (rs) { S.rscope = rs.dataset.rs; render(); return; }
   const il = x.closest('[data-ilang]'); if (il) { const inv = store.s.invoices.find(v => v.id === S.openId); if (inv) { inv.lang = il.dataset.ilang; store.save(); refreshDoc(); $$('[data-ilang]').forEach(b => b.classList.toggle('on', b === il)); } return; }
@@ -4595,7 +4612,7 @@ document.addEventListener('keydown', e => {
 document.addEventListener('input', e => {
   const el = e.target, c = carts[S.biz];
   if (el.id === 'gq') return gsearch(el.value);
-  if (el.id === 'iq') { S.iq = el.value; $('#ilist').innerHTML = ilistHtml(); return; }
+  if (el.id === 'iq') { S.iq = el.value; S.ilim = 50; $('#ilist').innerHTML = ilistHtml(); return; }
   if (el.id === 'ps') { S.ps = el.value; $('#pgrid').innerHTML = catalog(); return; }
   if (el.dataset.s !== undefined && S.sheet) { S.sheet[el.dataset.s] = el.value; const it = store.item(S.sheet.itemId), v = sheetCFT(S.sheet); $('#sv').textContent = num(v) + ' ' + unitT('CFT'); $('#sa').textContent = money(v * it.rate); return; }
   if (el.id === 'rq') { const it = store.item($('[data-act=rcv-ok]').dataset.id); $('#rqa').textContent = num(it.stock + n0(el.value)) + ' ' + unitT(it.unit); return; }
@@ -5101,7 +5118,7 @@ document.addEventListener('click', async e => {
     case 'cat-pdf': catalogueSend('pdf'); break;
     case 'cat-pdf-wa': catalogueSend('wa'); break;
     case 'lock': S.unlocked = false; render(); break;
-    case 'unlock': { const v = $('#pinin').value; if (pinOk(v)) { S.unlocked = true; S.lastAct = Date.now(); render(); } else { $('#pinerr').textContent = t('Wrong PIN. Try again.'); $('#pinin').value = ''; } break; }
+    case 'unlock': { const v = $('#pinin').value; if (pinOk(v)) { S.unlocked = true; S.lastAct = Date.now(); render(); } else { $('#pinerr').textContent = pinErr(); $('#pinin').value = ''; } break; }
     case 'pin-set': { const v = $('#pinnew').value.trim(); if (!/^\d{4,8}$/.test(v)) { toast(t('Use 4 to 8 digits')); break; } PREFS.pin = pinHash(v); try { localStorage.removeItem(PIN_KEY); } catch (er) {} savePrefs(); logIt('pin', t('Admin PIN set or changed')); S.unlocked = true; S.lastAct = Date.now(); settingsModal(); render(); toast(t(SYNC.on() ? 'Admin PIN saved. It works on every phone and computer.' : 'Admin PIN saved')); break; }
     case 'pin-clear': PREFS.pin = ''; try { localStorage.removeItem(PIN_KEY); } catch (er) {} savePrefs(); logIt('pin', t('Admin PIN removed')); settingsModal(); render(); toast(t('Admin PIN removed')); break;
     case 'ol-connect': {
@@ -5488,7 +5505,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('[data-act]'); if (!a) return;
   switch (a.dataset.act) {
     case 'pay-edit': { const id = a.dataset.id, k = +a.dataset.k; needPin(() => payEditModal(id, k), t('Needed to change a payment')); break; }
-    case 'apin-ok': { if (pinOk($('#apin').value)) pinDone(); else { $('#apinerr').textContent = t('Wrong PIN. Try again.'); $('#apin').value = ''; $('#apin').focus(); } break; }
+    case 'apin-ok': { if (pinOk($('#apin').value)) pinDone(); else { $('#apinerr').textContent = pinErr(); $('#apin').value = ''; $('#apin').focus(); } break; }
     case 'apin-new': { const v = $('#apin').value.trim(); if (!/^\d{4,8}$/.test(v)) { $('#apinerr').textContent = t('Use 4 to 8 digits'); break; } if (v !== $('#apin2').value.trim()) { $('#apinerr').textContent = t('The two PINs are not the same.'); break; } PREFS.pin = pinHash(v); savePrefs(); toast(t('Admin PIN saved')); pinDone(); break; }
     case 'pe-save': {
       const pe = S.pe, amt = Math.round(n0($('#pe-a').value)), d = $('#pe-d').value, err = $('#pe-err');
@@ -6219,7 +6236,7 @@ document.addEventListener('click', e => {
     }
     case 'pc-save': {
       const err = $('#pc-err'), nw = $('#pc-new').value.trim(), rep = $('#pc-rep').value.trim(), change = a.dataset.mode === 'change';
-      if (change && !pinOk($('#pc-old').value.trim())) { err.textContent = t('The current PIN is wrong.'); $('#pc-old').value = ''; $('#pc-old').focus(); break; }
+      if (change && !pinOk($('#pc-old').value.trim())) { err.textContent = pinErr('The current PIN is wrong.'); $('#pc-old').value = ''; $('#pc-old').focus(); break; }
       if (!/^\d{4,8}$/.test(nw)) { err.textContent = t('Use 4 to 8 digits'); break; }
       if (nw !== rep) { err.textContent = t('The two PINs are not the same.'); break; }
       PREFS.pin = pinHash(nw); try { localStorage.removeItem(PIN_KEY); } catch (er) {} savePrefs();
@@ -6753,6 +6770,19 @@ renderBill = function () {
 /* tables and grids that scroll sideways can be reached and scrolled with the keyboard */
 const _render2 = render;
 render = function () { const r = _render2.apply(this, arguments); requestAnimationFrame(() => $$('#page .tblw, #page .hmw').forEach(e => { if (e.scrollWidth > e.clientWidth + 2) { e.tabIndex = 0; e.setAttribute('role', 'region'); const h = e.closest('section, .card'), name = h && h.querySelector('h2, h3') ? h.querySelector('h2, h3').textContent.trim() : ''; e.setAttribute('aria-label', (name ? name + ' · ' : '') + t('Scroll sideways to see more')); } })); return r; };
+
+/* ================= auto rollback, the app's half =================
+   This is the last part of the app, so it only runs if everything before it loaded. Once a screen has been drawn
+   it tells the Android, Mac or Linux app "this version opened fine". If a new version never says that, the app
+   puts it aside after two tries and goes back to the version it came with — then says so here. */
+setTimeout(async () => {
+  const N = window.AndroidBridge || window.ChanparaNative;
+  if (!N || !N.updateOk) return;
+  try {
+    const r = +(await N.updateOk()) || 0;
+    if (r > 0) toast(t('Version build {n} did not open properly, so Chanpara went back to the earlier version. Your records are safe.', { n: r }));
+  } catch (e) {}
+}, 2500);
 </script>
 </body>
 </html>

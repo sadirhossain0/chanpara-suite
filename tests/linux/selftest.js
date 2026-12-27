@@ -12,13 +12,14 @@
     R.bridge = !!window.ChanparaNative && window.ChanparaNative.platform;
     R.desktopMode = document.documentElement.classList.contains('in-desktop');
     R.storage = store.mode();
+    R.updatedPage = !!document.querySelector('meta[name=selftest-updated]');
     R.screen = ($('#page') || {}).innerText ? $('#page').innerText.length > 100 : false;
     if (phase === 1) {
       R.build = await ChanparaNative.appBuild();
       R.saved = await ChanparaNative.saveFile('selftest receipt.txt', 'text/plain', btoa('hello from Chanpara'));
       try { const r = await fetch('http://127.0.0.1:54399/rest/v1/ping', { headers: { apikey: 'anon', Authorization: 'Bearer x' } }); R.online = r.ok && (await r.text()) === 'pong'; } catch (e) { R.online = 'failed: ' + e.message; }
       store.s.expenses.push({ id: 'selftest-exp', date: '2026-12-26', amount: 777, note: 'Selftest tea', biz: 'timber', cat: 'Tea' }); store.save(true); await store.flush();
-      localStorage.setItem('selftest-phase', '2');
+      if (!R.updatedPage) localStorage.setItem('selftest-phase', '2');   // later starts (after the update) only check the basics
     } else if (phase === 2) {
       R.keptAfterRestart = store.s.expenses.some(e => e.id === 'selftest-exp');
       localStorage.setItem('selftest-phase', '3');

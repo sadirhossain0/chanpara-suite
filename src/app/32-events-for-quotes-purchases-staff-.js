@@ -49,7 +49,7 @@ document.addEventListener('click', async e => {
     case 'cat-pdf': catalogueSend('pdf'); break;
     case 'cat-pdf-wa': catalogueSend('wa'); break;
     case 'lock': S.unlocked = false; render(); break;
-    case 'unlock': { const v = $('#pinin').value; if (pinOk(v)) { S.unlocked = true; S.lastAct = Date.now(); render(); } else { $('#pinerr').textContent = t('Wrong PIN. Try again.'); $('#pinin').value = ''; } break; }
+    case 'unlock': { const v = $('#pinin').value; if (pinOk(v)) { S.unlocked = true; S.lastAct = Date.now(); render(); } else { $('#pinerr').textContent = pinErr(); $('#pinin').value = ''; } break; }
     case 'pin-set': { const v = $('#pinnew').value.trim(); if (!/^\d{4,8}$/.test(v)) { toast(t('Use 4 to 8 digits')); break; } PREFS.pin = pinHash(v); try { localStorage.removeItem(PIN_KEY); } catch (er) {} savePrefs(); logIt('pin', t('Admin PIN set or changed')); S.unlocked = true; S.lastAct = Date.now(); settingsModal(); render(); toast(t(SYNC.on() ? 'Admin PIN saved. It works on every phone and computer.' : 'Admin PIN saved')); break; }
     case 'pin-clear': PREFS.pin = ''; try { localStorage.removeItem(PIN_KEY); } catch (er) {} savePrefs(); logIt('pin', t('Admin PIN removed')); settingsModal(); render(); toast(t('Admin PIN removed')); break;
     case 'ol-connect': {

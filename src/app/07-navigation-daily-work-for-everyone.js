@@ -11,7 +11,17 @@ const DEFAULT_PIN = '3669';
 const pinStored = () => { if (typeof PREFS.pin === 'string') return PREFS.pin; try { const old = localStorage.getItem(PIN_KEY); if (old) return old; } catch (e) {} return pinHash(DEFAULT_PIN); };
 const pinIsDefault = () => pinSet() && pinStored() === pinHash(DEFAULT_PIN);
 const pinSet = () => !!pinStored();
-const pinOk = v => !!v && pinHash(v) === pinStored();
+/* wrong PIN tries are counted (kept across restarts): after 5, wait 30 s, doubling each time up to 15 min */
+const PINT = (() => { try { return JSON.parse(localStorage.getItem('chanpara-pin-tries')) || { n: 0, until: 0 }; } catch (e) { return { n: 0, until: 0 }; } })();
+const pinWait = () => Math.max(0, Math.ceil((PINT.until - Date.now()) / 1000));
+const pinOk = v => {
+  if (!v || pinWait()) return false;
+  const ok = pinHash(v) === pinStored();
+  PINT.n = ok ? 0 : PINT.n + 1; PINT.until = !ok && PINT.n >= 5 ? Date.now() + Math.min(900, 30 * 2 ** (PINT.n - 5)) * 1000 : 0;
+  try { localStorage.setItem('chanpara-pin-tries', JSON.stringify(PINT)); } catch (e) {}
+  return ok;
+};
+const pinErr = (msg = 'Wrong PIN. Try again.') => pinWait() ? t('Too many wrong tries. Wait {s} seconds.', { s: pinWait() }) : t(msg);
 const roleNow = () => SYNC.role();
 const roleNav = () => roleNow() === 'workshop' ? ['home', 'jobs', 'stock'] : roleNow() === 'counter' ? ['home', 'sell', 'invoices', 'deliveries', 'jobs', 'stock', 'customers'] : NAV.map(n => n[0]);
 const ownerRole = () => ['owner', 'manager'].includes(roleNow());

@@ -6,7 +6,10 @@ function invTable(list) {
     return `<tr data-open="${i.id}" tabindex="0"><td class="no">${i.no}<small>${dateT(i.date)}</small></td><td><div class="who">${avatar(i.customer.name)}<div><b>${esc(isWalkIn(i.customer.name) ? t('Walk-in customer') : cName(i.customer))}</b><small>${esc(i.customer.phone)}</small></div></div></td><td class="hide-s">${itemsSummary(i)}${dv ? ` <span class="mini">${ic('truck')}</span>` : ''}${(i.designs || []).length ? ` <span class="mini">${ic('image')}</span>` : ''}</td><td class="r amt">${money(x.total)}</td><td class="r hide-s">${x.due ? `<b style="color:var(--bad)">${money(x.due)}</b>` : '<span class="muted">–</span>'}</td><td><span class="pill ${x.status}">${STATUS[x.status][S.ui]}</span></td><td class="hide-s chev">${ic('chev')}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 function ilistHtml() {
-  if (S.istat !== 'quotes') return invTable(invFiltered());
+  if (S.istat !== 'quotes') { // 50 at a time, so a long history stays quick on a phone
+    const list = invFiltered(), lim = S.ilim || 50, rest = list.length - lim;
+    return invTable(list.slice(0, lim)) + (rest > 0 ? `<div class="more-row"><button class="btn" data-act="inv-more">${t('Show {n} more', { n: Math.min(50, rest) })}</button><small class="muted">${t('{a} of {b}', { a: lim, b: list.length })}</small></div>` : '');
+  }
   const q = S.iq.trim().toLowerCase();
   return quotesTable(store.s.quotes.filter(x => x.biz === S.biz && (!q || (x.no + ' ' + x.customer.name + ' ' + (x.customer.phone || '')).toLowerCase().includes(q))).sort((a, b) => b.date.localeCompare(a.date) || b.no.localeCompare(a.no)));
 }
@@ -24,3 +27,4 @@ PAGES.invoices = function () {
     <label class="fs">${ic('search')}<input id="iq" type="search" placeholder="${t('Name, mobile, invoice no. or item')}" value="${esc(S.iq)}" aria-label="${t('Search invoices')}"></label><button class="btn" data-act="scan-memo">${ic('image')}${t('Scan paper memo')}</button></div>
     <section class="card" id="ilist">${ilistHtml()}</section>`;
 };
+document.addEventListener('click', e => { const a = e.target.closest('[data-act=inv-more]'); if (!a) return; S.ilim = (S.ilim || 50) + 50; const el = $('#ilist'); if (el) el.innerHTML = ilistHtml(); });

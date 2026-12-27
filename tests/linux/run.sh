@@ -27,6 +27,10 @@ ok "Software update installs and the app restarts on it" "$(j "$r2" updated)" "t
 ok "the update is kept on disk" "$(cat "$T/data/update/build.txt" 2>/dev/null)" "99"
 r3=$(run "$T/shot.png" 6); echo "after update, normal start: $r3"
 ok "after the update it keeps starting on the new version" "$(grep -c selftest-updated "$T/data/update/index.html")" "1"
+echo 2 > "$T/data/update/trial"   # pretend the new version failed to open twice
+r4=$(run); echo "after two failed starts: $r4"
+ok "a new version that keeps failing is put aside (auto rollback)" "$(j "$r4" updatedPage)" "false"
+ok "the app is back on the version it came with" "$(test -e "$T/data/update/build.txt" && echo kept || echo removed)" "removed"
 mkdir -p ../out && cp "$T/shot.png" ../out/linux-app.png 2>/dev/null
 kill $MOCK 2>/dev/null
 echo; echo "$pass passed, $fail failed  (test files in $T)"; [ $fail -eq 0 ]
